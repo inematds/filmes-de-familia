@@ -1,0 +1,30 @@
+[
+ {
+  "saida": "quadros/ficha/c-dora85.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nCharacter portrait, three-quarter view, waist up, plain soft grey background, even light: DORA at 85: very small and thin, warm brown skin with deep soft wrinkles, short snow-white curly hair, a small beauty mark on her left cheek, small round gold earrings, plain white cotton dress under a light grey knitted cardigan. The SAME woman as in the reference picture, fifty-five years older: same bone structure, same nose, same eyes. Tender, fragile, bright eyes.",
+  "refs": [
+   "quadros/ficha/c-dora30.png"
+  ]
+ },
+ {
+  "saida": "quadros/ficha/c-caio9.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nCharacter portrait, full body, plain soft grey background, even light: CAIO at 9: a skinny boy with long legs, warm brown skin, short black curls, white t-shirt, dark navy shorts, worn leather sandals. The SAME boy as in the reference picture, six years older. Laughing.",
+  "refs": [
+   "quadros/ficha/c-caio3.png"
+  ]
+ },
+ {
+  "saida": "quadros/ficha/c-caio56.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nCharacter portrait, three-quarter view, waist up, plain soft grey background, even light: CAIO at 56: a sturdy man, warm brown skin, short curly salt-and-pepper hair, short grey beard, tired kind eyes, dark navy linen shirt with rolled sleeves over a white t-shirt, beige trousers. The SAME person as the boy in the reference picture, now a grown man of 56: same eyes and same nose. Gentle, moved expression.",
+  "refs": [
+   "quadros/ficha/c-caio3.png"
+  ]
+ },
+ {
+  "saida": "quadros/ficha/c-alto.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nPlace study, nobody in it, seen from behind the viewpoint: the top of the green hill, one small wind-bent tree at the right, one low stone bench at the left, short grass, and in front, far below, the immense silver-blue sea and an empty road along the shore. Clear neutral daylight.",
+  "refs": [
+   "quadros/ficha/c-escada.png"
+  ]
+ }
+]

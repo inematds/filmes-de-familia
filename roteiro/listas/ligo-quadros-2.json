@@ -1,0 +1,44 @@
+[
+ {
+  "saida": "quadros/L04.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nExtreme close-up of the same office desk: a woman's hand with a charcoal sleeve closes over a mobile phone whose blank screen glows plain cobalt blue, about to turn it face down on the desk. The edge of a cobalt-blue silk scarf at the border of the picture. Cold laptop light. The screen shows only plain blue light.",
+  "refs": [
+   "quadros/ficha/l-hel.png",
+   "quadros/L03.png"
+  ]
+ },
+ {
+  "saida": "quadros/L12.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nClose-up by a kitchen window with rain running down the glass, grey light: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a plain light grey sweater, holds the mobile phone at her ear and listens, with worry starting behind her round glasses.",
+  "refs": [
+   "quadros/ficha/l-hel.png",
+   "quadros/L11.png"
+  ]
+ },
+ {
+  "saida": "quadros/L15.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nThe same living room as in the reference pictures: plain empty WHITE walls, grey wooden floor, no pictures and no other furniture. Grey rainy light. In the foreground, seen from behind, the EMPTY worn grey armchair and the cobalt-blue telephone on the small round table. Behind them, in the open grey wooden front door with the rain outside, HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a dark grey raincoat over a light grey sweater, a cobalt-blue silk scarf around her neck, soaked by the rain, has stopped and stares at the empty armchair.",
+  "refs": [
+   "quadros/ficha/l-sala.png",
+   "quadros/L13.png",
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L18.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nFrom inside the dark living room, over the shoulder of HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a dark grey raincoat over a light grey sweater, a cobalt-blue silk scarf around her neck, soaked by the rain, seen from behind as a dark silhouette with one hand on the frame of a wide open back door. Outside, in bright clean light after the storm: the muddy yard, the wooden telephone pole broken and fallen on the ground, and in the centre of the open door, small and far away, the old man of the first reference picture: soaked white shirt, grey knitted vest, big white moustache. He stands beside the pole and presses together, in front of his chest, the two ends of a cobalt-blue wire, one end in each fist; the blue wire hangs down from both his hands to the ground.",
+  "refs": [
+   "quadros/L19.png",
+   "quadros/ficha/l-quintal.png",
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L20.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nThe same muddy yard and the same light, medium shot in three-quarter view: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a dark grey raincoat over a light grey sweater, a cobalt-blue silk scarf around her neck, soaked by the rain, has just thrown her arms around her father and hugs him tightly, her face on his shoulder, crying. The old man, soaked, big white moustache, eyebrows raised in surprise, still holds the two ends of the broken cobalt-blue wire in his hands behind her back.",
+  "refs": [
+   "quadros/ficha/l-hel.png",
+   "quadros/L19.png"
+  ]
+ }
+]

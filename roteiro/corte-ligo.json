@@ -1,0 +1,248 @@
+{
+ "filme": "ligo",
+ "musica": "chasing-daylight.mp3",
+ "motor": "magnific",
+ "alvo": -34,
+ "musicas": [
+  {
+   "de": 0,
+   "ini": 0,
+   "dur": 39.5,
+   "entra": 0.6,
+   "sai": 4.0,
+   "ganho": 0.95
+  },
+  {
+   "de": 137.4,
+   "ini": 58.5,
+   "dur": 37.9,
+   "entra": 2.8,
+   "sai": 3.5,
+   "ganho": 1.0,
+   "curva": [
+    [
+     0,
+     0.55
+    ],
+    [
+     8,
+     0.72
+    ],
+    [
+     15.0,
+     1.0
+    ],
+    [
+     26.1,
+     1.0
+    ],
+    [
+     37.9,
+     0.95
+    ]
+   ]
+  }
+ ],
+ "itens": [
+  {
+   "id": "L01",
+   "dur": 5.6,
+   "de": 0.2,
+   "entra_preto": 0.8
+  },
+  {
+   "id": "L02",
+   "dur": 3.8,
+   "de": 0.2,
+   "alvo": -31
+  },
+  {
+   "id": "L03",
+   "dur": 3.8,
+   "de": 0.2,
+   "alvo": -33
+  },
+  {
+   "id": "L04",
+   "dur": 3.6,
+   "de": 0.2,
+   "sons": [
+    {
+     "som": "vibra",
+     "ini": 0,
+     "dur": 0.6,
+     "g": 0.12
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "dur": 4.2,
+   "de": 0.7,
+   "sons": [
+    {
+     "som": "chamando",
+     "ini": 0.1,
+     "dur": 1.1,
+     "g": 0.05
+    }
+   ],
+   "alvo": -33
+  },
+  {
+   "id": "L06",
+   "dur": 3.6,
+   "de": 0.2,
+   "som": [
+    "magnific"
+   ]
+  },
+  {
+   "id": "L07",
+   "dur": 4.2,
+   "de": 0.7,
+   "amb": "chuva",
+   "amb_g": 0.08,
+   "sons": [
+    {
+     "som": "vibra",
+     "ini": 0.4,
+     "dur": 2,
+     "g": 0.14,
+     "so": [
+      "agnes"
+     ]
+    }
+   ],
+   "alvo": -31
+  },
+  {
+   "id": "L08",
+   "dur": 3.6,
+   "de": 0.2,
+   "amb": "chuva",
+   "amb_g": 0.05
+  },
+  {
+   "id": "L09",
+   "dur": 3.8,
+   "de": 0.2
+  },
+  {
+   "id": "L10",
+   "dur": 4.0,
+   "de": 0.2,
+   "amb": "tempestade",
+   "amb_g": 0.3,
+   "alvo": -20
+  },
+  {
+   "id": "L11",
+   "dur": 4.2,
+   "de": 0.2,
+   "amb": "chuva",
+   "amb_g": 0.06,
+   "alvo": -29
+  },
+  {
+   "id": "L12",
+   "dur": 4.2,
+   "de": 0.2,
+   "amb": "chuva",
+   "amb_g": 0.05,
+   "sons": [
+    {
+     "som": "chamando",
+     "ini": 0.4,
+     "dur": 14,
+     "g": 0.1
+    }
+   ],
+   "alvo": -29,
+   "som": false
+  },
+  {
+   "id": "L13",
+   "dur": 4.0,
+   "de": 0.2,
+   "amb": "chuva",
+   "amb_g": 0.07,
+   "sons": [
+    {
+     "som": "vento",
+     "ini": 0,
+     "dur": 4.2,
+     "g": 0.07,
+     "sai": 0.3
+    }
+   ],
+   "alvo": -28,
+   "som": false
+  },
+  {
+   "id": "L14",
+   "dur": 3.6,
+   "de": 0.25,
+   "amb": "chuva",
+   "amb_g": 0.16,
+   "alvo": -25,
+   "vel": 1.3
+  },
+  {
+   "id": "L15",
+   "dur": 3.8,
+   "de": 1.15,
+   "amb": "chuva",
+   "amb_g": 0.09,
+   "alvo": -29,
+   "dur@agnes": 4.0
+  },
+  {
+   "id": "L16",
+   "dur": 5.5,
+   "de": 0,
+   "amb": "chuva",
+   "amb_g": 0.03,
+   "alvo": -33,
+   "dur@agnes": 5.3,
+   "vel@agnes": 0.975
+  },
+  {
+   "id": "L17",
+   "dur": 4.2,
+   "de": 0.7
+  },
+  {
+   "id": "L18",
+   "dur": 3.8,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "L19",
+   "dur": 5.3,
+   "de": 0,
+   "amb": "vento"
+  },
+  {
+   "id": "L20",
+   "dur": 5.8,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "L21",
+   "dur": 5.6,
+   "de": 0.2,
+   "funde": 0.8,
+   "amb": "vento",
+   "som": false,
+   "amb_g": 0.05
+  },
+  {
+   "id": "UL",
+   "dur": 6.2,
+   "funde": 0.8
+  }
+ ]
+}

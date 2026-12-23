@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filmes de Família: cuenta la historia de quien te cuidó</title>
+<meta name="description" content="Cuenta en pocas frases la historia de quien te cuidó. La IA la convierte en un corto animado. Mira los tres cortos y descubre cómo se hicieron, cuánto costaron y qué salió mal.">
+<meta property="og:title" content="Cuenta la historia de quien te cuidó">
+<meta property="og:description" content="La abuela, la mamá y el papá en tres cortos hechos con IA. La guía y el kit están gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/filmes-de-familia/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/filmes-de-familia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/filmes-de-familia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/filmes-de-familia/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* ===== Filmes de Família: o que não existe no modelo ===== */
+.credito a{white-space:nowrap}
+.credito{margin-top:16px}.credito a{margin-right:16px}
+/* tiras de imagens */
+.tira{display:grid;gap:14px;margin-top:26px}
+.tira.t4{grid-template-columns:repeat(4,minmax(0,1fr))}.tira.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tira figure,.folha,.ad figure,.par{margin:0;min-width:0}
+.tira img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.tira.fichas img{aspect-ratio:1}
+.tira figcaption,.folha figcaption{margin-top:8px;font-size:.93rem;line-height:1.45;color:var(--mut)}
+.tira figcaption b{color:var(--txt);font-weight:600}
+.folha img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.passo .tira,.passo .folha,.passo .rots{margin:0 0 18px}
+.rots{display:grid;gap:10px}
+.rot{background:var(--bg2);border:1px dashed var(--dash);border-radius:10px;padding:12px 16px;font-size:.97rem}
+.rot b{display:block;font:600 .8rem Sora,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:2px}
+.rot i{display:block;font-style:normal;color:var(--mut);margin-top:4px}
+.onda svg{display:block;width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 0}
+.onda .barra-m{fill:none;stroke:#3574f2;stroke-width:5;stroke-linecap:round}.onda .eixo{stroke:var(--dash);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+/* os três filmes: tudo em cinza, só a cor do filme viva */
+.fio{--cor:#ee2b31}.colo{--cor:#facc15}.ligo{--cor:#2f6df6}
+.lado{display:grid;gap:14px;min-width:0}
+.filme{margin:0;min-width:0}
+.filme-v{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.filme video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.toca{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:.5em;min-height:54px;padding:.6em 1.3em .6em 1em;border:0;border-radius:999px;background:var(--fill);color:#0c0c10;font:800 1.05rem Sora,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 26px rgba(0,0,0,.5)}
+.colo .toca{bottom:auto;top:16px}.toca[hidden],.versoes[hidden]{display:none}.toca svg{width:24px;height:24px;fill:currentColor}
+.filme figcaption{margin-top:10px;font-size:.95rem;color:var(--mut)}
+.versoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.versoes button{min-height:42px;padding:.4em 1em;border-radius:10px;border:1px solid var(--dash);background:none;color:var(--txt);font:600 .92rem Sora,sans-serif;cursor:pointer}
+.versoes button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#0c0c10}
+/* a sala de cinema: três cartazes lado a lado; o que está tocando ocupa a largura toda */
+.cine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;margin-top:30px}
+.cine-f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cine-f .num{margin:6px 0 0;font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cine-f h3{margin:0;font-size:1.35rem;font-weight:800}.cine-f .gancho{margin:0;color:var(--txt)}
+@media (min-width:901px){.cine-f.tocando{grid-column:1/-1;order:-1}}
+@media (max-width:900px){.cine{grid-template-columns:1fr;gap:38px}}
+.tres li p+p{margin-top:8px;grid-column:2}
+.scan .tela .leg:has(~ .leg.on){opacity:0}
+.jl-txt{align-self:stretch}.fala{margin:auto 0;display:grid;gap:14px}
+.verso{margin:0;padding:2px 0 2px 20px;border-left:5px solid var(--cor);font:800 clamp(1.35rem,2.7vw,2rem)/1.25 Sora,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.cor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.97rem}.cor i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--cor)}
+.tela{--lin:#6d7790;--pele:#c4cbd8;--bc:#f2f4f8;--cb:#737d92;--fd:#08090c;container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--fd);color:var(--bc);font-family:Sora,sans-serif;font-weight:600;line-height:1.25}
+.tela svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scan .tela [data-at]{opacity:0;transition:opacity .5s,transform 1.2s ease-in-out}.scan .tela [data-at].on{opacity:1}
+.scan .tela .some{opacity:1}.scan .tela .some.on{opacity:0}.scan .tela .mv{opacity:1}
+.tela .leg,.tela .onde,.tela .dom{position:absolute;margin:0;background:var(--fd);text-align:center}
+.tela .leg{left:0;right:0;bottom:0;padding:2.4cqw 2cqw 3.4cqw;font-size:4.7cqw}
+.tela .duas-l{display:flex;align-items:center;justify-content:center;height:17.4cqw;padding:0 6cqw 1cqw;text-wrap:balance}
+.tela .nota{color:#9aa3b5}.tela .dentro{fill:#10141d}
+.tela .lin{fill:none;stroke:var(--lin);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tela .chao{fill:#151a24;stroke:var(--lin);stroke-width:2;stroke-linejoin:round}
+.tela .galho{fill:none;stroke:#566079;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tela .movel{fill:#2a3040;stroke:var(--lin);stroke-width:2;stroke-linejoin:round}
+.tela .busto{fill:#3a4256}.tela .pele,.tela .orelha{fill:var(--pele)}.tela .cb{fill:var(--bc)}.tela .cabelo{fill:var(--cb)}
+.tela .trapo{fill:#8891a4}.tela .saia,.tela .la{fill:#e3e7ee}.tela .calca{fill:#454d61}
+.tela .tr,.tela .rt,.tela .pn,.tela .br,.tela .br2{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tela .tr{stroke:var(--bc);stroke-width:5}.tela .pn{stroke:var(--pele);stroke-width:3.6}.tela .br{stroke:#e3e7ee;stroke-width:4.4}.tela .br2{stroke:var(--pele);stroke-width:5}.tela .br2.fino{stroke-width:4.2}.tela .br2.gr{stroke:#e3e7ee;stroke-width:9}
+.tela .rv{fill:var(--cor)}.tela .rt{stroke:var(--cor);stroke-width:5.5}
+.scan .tela .fio-l{fill:none;stroke:var(--cor);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.02;transition:stroke-dashoffset 1.15s ease-in-out,opacity .2s}.scan .tela .fio-l.on{stroke-dashoffset:0}
+.tela .floco{fill:none;stroke:#cfd6e4;stroke-width:3;stroke-linecap:round;stroke-dasharray:0 31}.tela .pegada{fill:none;stroke:#8d97ab;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 14}
+.scan .tela .a1.on{transform:translateX(86px)}.scan .tela .a2.on{transform:translateX(116px)}.scan .tela .a4.on{transform:translateX(92px)}.scan .tela .a5.on{transform:translateX(70px)}
+.tela .mt{fill:var(--cor)}.scan .tela .sobe.on{transform:translate(256px,-108px)}
+.tela .roda{fill:none;stroke:#98a2b6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tela .eixo-r{fill:#98a2b6}
+.tela .az{fill:var(--cor)}.tela .dial{fill:none;stroke:#cfdcff;stroke-width:3;stroke-dasharray:2 2.7}.tela .poste{stroke-width:4}
+.tela .arame{fill:none;stroke:var(--cor);stroke-width:2.6;opacity:.6}
+.scan .tela .pulso{fill:none;stroke:#cfdcff;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 3;stroke-dashoffset:.1;opacity:0;transition:none}.scan .tela .pulso.on{opacity:0}.scan .tela .pulso.cur{opacity:1;stroke-dashoffset:-1.02;transition:stroke-dashoffset .75s linear}
+.tela .cel{fill:#1b202c;stroke:#98a2b6;stroke-width:3}.tela .visor{fill:#0d1017}
+.scan .tela .acende{fill:var(--cor);opacity:0;transition:opacity .15s;filter:drop-shadow(0 0 16px var(--cor))}.scan .tela .acende.on{opacity:0}.scan .tela .acende.cur{opacity:1;transition:opacity .2s .6s}
+.scan .tela .apaga{opacity:1}.scan .tela .apaga.on{opacity:.16}
+.tela .dias{fill:none;stroke:var(--lin);stroke-width:2}.tela .ch{fill:var(--cor);stroke:var(--cor)}.tela .vazio{fill:none;stroke:var(--bc);stroke-width:2.6}
+.tela .dom{left:6%;top:6.6%;font-size:3.6cqw;color:#9aa3b5}
+.tela .onde{left:62%;right:4%;top:4.6%;padding-bottom:1cqw;font-size:3.6cqw;color:#9aa3b5}
+/* a comparação lado a lado */
+.pares{display:grid;gap:34px;margin-top:30px}
+.par-v{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.par-v video{display:block;width:100%;aspect-ratio:32/9;object-fit:cover}
+.par-v .so-cel{display:none}
+.par-v button{position:absolute;right:10px;top:10px;min-height:36px;padding:.35em .9em;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(8,10,18,.78);color:#fff;font:600 .82rem Sora,sans-serif;cursor:pointer}
+.par-v button .t,.par-v button.parado .p{display:none}.par-v button.parado .t{display:inline}
+.par figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;margin-top:14px;align-items:start}
+.par h3{grid-column:1/-1;font-size:1.2rem;font-weight:800}
+.par figcaption p{color:var(--mut);max-width:46em}
+.par .placar{color:var(--txt);font:800 1rem Sora,sans-serif;border-left:3px solid var(--fill);padding-left:12px;max-width:16em}
+.placar b{display:block;font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+#comparar .tabela{min-width:520px}#comparar .tabela tbody th{white-space:normal;max-width:15em}
+/* o que deu errado */
+.erro-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.erro{display:flex;flex-direction:column;gap:10px;padding:16px 16px 20px}.erro h3,.erro-f h3{margin:0;font-size:1.15rem;font-weight:800}.bloco.erro p+p{margin-top:0}
+.erro img,.ad img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line)}
+.erro p,.erro-f p{color:var(--mut)}
+.erro .regra{margin-top:auto!important;padding-top:12px}.regra{border-top:1px solid var(--line)}
+.erro .regra,.erro-f .regra{color:var(--txt);font-weight:500}
+.regra b{display:block;font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amb-t)}
+.pula{margin-top:34px}
+.final{margin-top:28px;border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:12px;background:var(--dica)}
+.final summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px 20px}
+.final summary::-webkit-details-marker{display:none}.final summary b{font:800 1.05rem Sora,sans-serif;display:block}
+.final summary i{flex:none;font:600 .95rem Sora,sans-serif;font-style:normal;border:1px solid var(--dash);border-radius:10px;padding:.6em 1em}
+.final .fecha,.final[open] .abre{display:none}.final[open] .fecha{display:inline}
+.erro-l{display:grid;gap:30px;padding:26px 20px 24px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 12px 0}
+.erro-f{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.erro-f>div:last-child{display:flex;flex-direction:column;gap:10px}.erro-f .regra{padding-top:12px}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad figcaption{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+/* questões e números */
+.lista.sim svg{color:var(--txt)}
+.tres-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.questao>.medido{margin-top:22px}
+#prova .numeros{grid-template-columns:repeat(3,minmax(0,1fr))}#prova .numero b{font-size:1.9rem}
+.tresv a{white-space:nowrap}
+@media (max-width:900px){
+  .tira.t4{grid-template-columns:1fr 1fr}
+  .erro-3,.erro-f,.tres-b{grid-template-columns:1fr}.fala{margin:8px 0 0}
+  .tres-b .q-img img,.duas .q-img img{aspect-ratio:16/9}
+  #prova .numeros{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .par-v video{aspect-ratio:16/9;object-position:left}
+  .par-v .so-cel{display:block;object-position:right;border-top:2px solid #000}
+  .par figcaption{grid-template-columns:1fr}
+  #comparar .tabela,#jeitos .tabela{min-width:0}#comparar .tabela th,#comparar .tabela td{padding:10px}#jeitos .tabela th,#jeitos .tabela td{padding:10px 7px;font-size:.88rem}#jeitos .tabela tbody th{white-space:normal}
+  #comparar .tabela-wrap,#jeitos .tabela-wrap{background:none;overflow-x:visible}#comparar .tabela-wrap::before,#jeitos .tabela-wrap::before{display:none}
+  .tela .leg{font-size:5cqw}
+}
+@media (max-width:480px){
+  .marcao .esp{display:block;font-size:.84rem;letter-spacing:.02em;text-wrap:balance}#prova .numeros{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎞️ Filmes de Família</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#filmes">Las 3 películas</a><a href="#comparar">Comparación</a><a href="#erros">Qué salió mal</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Filmes de Família</span> <span class="esp">La abuela, la mamá y el papá en tres cortos con IA</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Alguien cuidó de ti.</span> <span class="l">Cuenta esa historia.</span> <span class="l"><em>La IA la vuelve película.</em></span></span>
+</h1>
+<p class="lead">Cuenta en pocas frases la historia de quien cuidó de ti. La inteligencia artificial (IA) escribe las escenas, dibuja y anima. Apruebas cada etapa. Al final, tienes una película animada de un minuto y medio, con música. Hicimos tres. Mira cómo quedaron y haz la tuya.</p>
+</div>
+<figure class="f2"><img alt="Banner de Filmes de Família: cuenta la historia de quien cuidó de ti" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#filmes">Ver las tres películas</a>
+<a class="btn ghost" href="#comecar">Contar mi historia</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La guía y el kit son gratis. No tienes que programar ni editar. Solo cuentas tu historia, revisas y apruebas. Para ver las películas basta el celular; para hacer la tuya necesitas una computadora.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hacer la película tiene un costo: la suscripción a Codex, la IA que dibuja, y un generador de video. Con Agnes, cada escena costó US$ 0.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medimos los costos, los tiempos y los errores el 22 y el 23 de diciembre de 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Escena de la película No Colo: la mamá sube las escaleras de la colina con el niño en brazos, envuelto en una mantita amarilla" height="788" src="../assets/hero.jpg" width="1400"/></figure>
+</div></header>
+
+<main>
+
+
+
+<section id="filmes"><div class="wrap">
+<p class="kicker">Mira ahora</p>
+<h2>La abuela, la mamá y el papá, en tres películas</h2>
+<p class="sub">Cada película dura un minuto y medio y tiene sonido. No Colo y Depois Eu Ligo tienen dos versiones completas: una con clips de Magnific y otra con clips de Agnes. Si cambias de versión en plena película, seguirá desde el mismo segundo.</p>
+<div class="cine">
+<article class="cine-f fio">
+<figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-fio.jpg" src="../assets/filme-fio-happywan.mp4" width="854" height="480" aria-label="O Fio Vermelho, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 84 s</button></div>
+<figcaption>Una sola versión: HappyWan, en Magnific.</figcaption></figure>
+<p class="num">la abuela</p>
+<h3>O Fio Vermelho (El hilo rojo)</h3>
+<p class="gancho">La abuela olvidó el nombre de su nieta. Su nieta sigue a su lado.</p>
+</article>
+<article class="cine-f colo">
+<figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-colo.jpg" src="../assets/filme-colo-magnific.mp4" width="854" height="480" aria-label="No Colo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 93 s</button></div>
+<figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="magnific" aria-pressed="true">Magnific</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes, por US$ 0</button></span></figcaption></figure>
+<p class="num">la mamá</p>
+<h3>No Colo (En brazos)</h3>
+<p class="gancho">Solo quería ver el mar una vez más. Había una escalera en el camino.</p>
+</article>
+<article class="cine-f ligo">
+<figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-ligo.jpg" src="../assets/filme-ligo-magnific.mp4" width="854" height="480" aria-label="Depois Eu Ligo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 96 s</button></div>
+<figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="magnific" aria-pressed="true">Magnific</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes, por US$ 0</button></span></figcaption></figure>
+<p class="num">el papá</p>
+<h3>Depois Eu Ligo (Después lo llamo)</h3>
+<p class="gancho">Él llama todos los domingos. Ella deja la llamada para después.</p>
+</article>
+</div>
+</div></section>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Guardas la historia de quien te cuidó y no quieres que se pierda.</strong> Este proyecto la convierte en un corto animado. La IA dibuja y anima, un programa arma el corto y tú decides. Aquí tienes:</p>
+<ul class="tres-j">
+<li><b>las tres películas:</b> la abuela, la mamá y el papá, para que veas lo que puedes lograr;</li>
+<li><b>el camino:</b> siete etapas, con imágenes de las propias películas;</li>
+<li><b>el kit:</b> las instrucciones y los programas que se usaron para hacer las tres películas, listos para usar con tu historia.</li>
+</ul>
+<p class="analogia"><b>Como en el día a día:</b> es como contarle una historia a un dibujante de confianza. Se la cuentas, te muestra el dibujo y solo sigue si le das el visto bueno.</p>
+</div></div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mujer de cabello canoso en la sala de su casa, con su padre mayor sentado en un sillón al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-pais.jpg" width="760"/>
+<h3>Tus padres ya son mayores</h3>
+<p>Cuentan las anécdotas de siempre y nadie ha grabado ninguna. Quieres guardar su historia mientras todavía pueden ayudarte a contarla.</p>
+<p class="usa">Usa <b>la instrucción lista para usar</b> y complétala con ellos</p></article>
+<article class="pub"><img alt="Hombre de barba canosa con un álbum de fotos antiguo abierto en las manos" class="quem-img" height="507" loading="lazy" src="../assets/quem-saudade.jpg" width="760"/>
+<h3>La persona que te cuidó ya no está</h3>
+<p>Quedaron pocas fotos y muchos recuerdos. El personaje toma forma con lo que cuentas sobre su pelo, su ropa y su manera de ser.</p>
+<p class="usa">Usa <b>las fichas</b> para retratar a cada personaje</p></article>
+<article class="pub"><img alt="Mujer con lentes y el cabello blanco recogido que sonríe en la mesa de la sala con una tableta en las manos" class="quem-img" height="507" loading="lazy" src="../assets/quem-presente.jpg" width="760"/>
+<h3>Quieres dar un regalo que no se puede comprar</h3>
+<p>Para tus hijos, para tus nietos o para la fiesta familiar. También es su historia y cabe en un minuto y medio.</p>
+<p class="usa">Usa <b>las tres películas</b> como punto de partida</p></article>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Filmes de Família, cómo tu recuerdo se convierte en una película: historia, retratos, dibujos, música, clips y montaje" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del recuerdo a la película en siete etapas</h2>
+<p class="sub">Aquí ves imágenes de las tres películas. Sus finales quedan ocultos.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Tu recuerdo se convierte en escenas</h3></header>
+<div class="rots">
+<p class="rot"><b>No Colo · escena 4</b> El niño está en el primer escalón. Mira hacia arriba y estira los dos brazos. <i>En pantalla: “Cuando le pedía que me cargara, nunca decía que no.”</i></p>
+<p class="rot"><b>No Colo · escena 10</b> El autobús se va. Ella se queda en la carretera con la mantita doblada contra el pecho. <i>En pantalla: “Me fui a hacer mi vida.”</i></p>
+</div>
+<div class="quem"><span class="tag">Tú</span><p>Cuenta quién era la persona, qué gesto la caracterizaba y qué quieres que sienta la familia al final.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Escribe cada escena de la película. Indica qué se ve, qué se mueve y qué frase aparece en pantalla. Nuestras películas tienen 18, 19 y 21 escenas.</p></div>
+<p class="porque"><span>Por qué</span> Cambiar una frase aquí no cuesta nada. Cambiar una escena que ya está lista implica dibujarla y animarla de nuevo.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Cada persona tiene su retrato</h3></header>
+<div class="tira t4 fichas">
+<figure><img alt="Retrato de la madre joven, con cabello negro y rizado, vestido blanco y la mantita amarilla en las manos" height="560" loading="lazy" src="../assets/ficha-mae-30.jpg" width="560"/><figcaption><b>La madre</b>, a los 30</figcaption></figure>
+<figure><img alt="Retrato de la misma madre ya mayor, con cabello blanco, abrigo gris y el mismo lunar en la cara" height="560" loading="lazy" src="../assets/ficha-mae-85.jpg" width="560"/><figcaption><b>La madre</b>, a los 85</figcaption></figure>
+<figure><img alt="Retrato del hijo de pequeño, con rizos negros y camiseta blanca" height="560" loading="lazy" src="../assets/ficha-filho-3.jpg" width="560"/><figcaption><b>El hijo</b>, a los 3</figcaption></figure>
+<figure><img alt="Retrato del mismo hijo de adulto, con el cabello y la barba canosos" height="560" loading="lazy" src="../assets/ficha-filho-56.jpg" width="560"/><figcaption><b>El hijo</b>, a los 56</figcaption></figure>
+</div>
+<div class="quem"><span class="tag ia">La IA</span><p>Dibuja a cada persona y cada lugar a partir de su descripción. Ese retrato se llama ficha. Para dibujar a la madre a los 85 años, usó como modelo su retrato a los 30.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Fíjate si se parece. Mira el cabello, los ojos y el lunar en la cara.</p></div>
+<p class="porque"><span>Por qué</span> La ficha acompaña la instrucción de cada escena. Así, la persona conserva el mismo rostro de principio a fin.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Cada escena empieza con un dibujo fijo</h3></header>
+<figure class="folha"><img alt="Doce dibujos de escenas. Arriba, la abuela, la niña pelirroja y el hilo rojo. En el centro, la madre, el niño y el mar. Abajo, el padre, el teléfono azul y la hija." height="597" loading="lazy" src="../assets/quadros-folha.jpg" width="1396"/><figcaption>Cuatro escenas de cada película. Arriba, la de la abuela. En el centro, la de la madre. Abajo, la del padre.</figcaption></figure>
+<div class="tira t2">
+<figure><img alt="En verano, la madre está sentada sola y de espaldas en el banco de piedra frente al mar. El árbol está lleno de hojas." height="507" loading="lazy" src="../assets/espelho-verao.jpg" width="900"/><figcaption>Ella espera en verano.</figcaption></figure>
+<figure><img alt="En invierno, ella está en el mismo banco, ahora con el cabello blanco. El mismo árbol ya no tiene hojas." height="507" loading="lazy" src="../assets/espelho-inverno.jpg" width="900"/><figcaption>Veinte años después, en invierno. El dibujo del verano sirvió de modelo para este.</figcaption></figure>
+</div>
+<div class="quem"><span class="tag ia">La IA</span><p>Dibuja la primera imagen de cada escena usando las fichas como modelo. Cada imagen tardó cerca de un minuto y medio.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Revisa las imágenes una por una y pide que se corrija lo que salió mal.</p></div>
+<p class="porque"><span>Por qué</span> Si ves un error ahora, solo hay que rehacer un dibujo. Si lo ves después, también hay que rehacer el clip, que es la escena en movimiento.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La música marca el ritmo</h3></header>
+<figure class="folha onda"><svg aria-label="Volumen de la música de Depois Eu Ligo a lo largo de la película. La música suena, se detiene a la mitad y vuelve con más fuerza." role="img" viewBox="0 0 970 120"><path class="eixo" d="M405 60H580"/><path class="barra-m" d="M5 45V75M15 34V86M25 38V82M35 38V82M45 34V86M55 36V84M65 36V84M75 36V84M85 35V85M95 36V84M105 38V82M115 30V90M125 36V84M135 37V83M145 33V87M155 34V86M165 38V82M175 36V84M185 32V88M195 35V85M205 39V81M215 30V90M225 36V84M235 38V82M245 30V90M255 33V87M265 35V85M275 38V82M285 27V93M295 36V84M305 36V84M315 29V91M325 35V85M335 36V84M345 26V94M355 27V93M365 33V87M375 41V79M385 35V85M395 48V72M585 56V64M595 41V79M605 27V93M615 23V97M625 24V96M635 18V102M645 19V101M655 21V99M665 19V101M675 17V103M685 20V100M695 17V103M705 12V108M715 11V109M725 15V105M735 5V115M745 5V115M755 7V113M765 6V114M775 4V116M785 5V115M795 8V112M805 6V114M815 6V114M825 13V107M835 6V114M845 8V112M855 23V97M865 25V95M875 27V93M885 23V97M895 31V89M905 31V89M915 22V98M925 32V88M935 35V85M945 31V89M955 37V83M965 49V71"/></svg><figcaption>La música de Depois Eu Ligo, de principio a fin. La pausa del medio coincide con el momento en que suena el teléfono y nadie contesta.</figcaption></figure>
+<div class="quem"><span class="tag">Tú</span><p>Elige la música. La de nuestras películas es de Scott Buckley. Puedes usarla si le das crédito como compositor.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Ajusta la duración de las escenas al ritmo de la música. En No Colo, el último acorde suena a los 81 segundos, justo cuando empieza la última escena.</p></div>
+<p class="porque"><span>Por qué</span> Cuando la imagen cambia al ritmo de la música, las dos transmiten la emoción juntas.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>El dibujo cobra movimiento</h3></header>
+<div class="tira t4">
+<figure><img alt="De espaldas, la madre mira el mar con el niño en brazos" height="405" loading="lazy" src="../assets/mar-1.jpg" width="720"/><figcaption>El dibujo</figcaption></figure>
+<figure><img alt="El niño estira el brazo y señala el mar" height="405" loading="lazy" src="../assets/mar-2.jpg" width="720"/><figcaption>1 segundo: el niño señala el mar</figcaption></figure>
+<figure><img alt="La madre apoya su cabeza en la del niño" height="405" loading="lazy" src="../assets/mar-3.jpg" width="720"/><figcaption>3 segundos: ella apoya su cabeza en la del niño</figcaption></figure>
+<figure><img alt="La cámara ha subido y el mar ocupa casi toda la imagen" height="405" loading="lazy" src="../assets/mar-4.jpg" width="720"/><figcaption>5 segundos: la cámara sube</figcaption></figure>
+</div>
+<div class="quem"><span class="tag ia">La IA</span><p>Un generador de video recibe el dibujo y una instrucción escrita: “la mantita ondea con el viento, el niño señala el mar y la cámara sube despacio”. El generador devuelve el clip con el sonido de la escena.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Elige el generador y autoriza el gasto si tiene costo.</p></div>
+<p class="porque"><span>Por qué</span> Con el dibujo listo, la IA solo tiene que animar la escena y así inventa menos detalles.</p>
+</article>
+<article class="passo">
+<header><span class="n">6</span><h3>Un programa escribe las frases</h3></header>
+<div class="tira t2">
+<figure><img alt="Escena de la película con una frase en portugués que dice: Cuando le pedía que me cargara, ella nunca decía que no." height="506" loading="lazy" src="../assets/frase-colo.jpg" width="900"/><figcaption>No Colo: “Cuando le pedía que me cargara, nunca decía que no.”</figcaption></figure>
+<figure><img alt="Escena de la película con una frase en portugués que dice: Entonces hice un camino para ella." height="506" loading="lazy" src="../assets/frase-fio.jpg" width="900"/><figcaption>O Fio Vermelho: “Entonces le hice un camino.”</figcaption></figure>
+</div>
+<div class="quem"><span class="tag prog">El programa</span><p>Escribe las frases sobre las escenas y crea los sonidos que faltan, como el del teléfono que suena sin que nadie conteste.</p></div>
+<p class="porque"><span>Por qué</span> Las letras que dibuja la IA suelen salir mal. El programa las escribe igual cada vez.</p>
+</article>
+<article class="passo">
+<header><span class="n">7</span><h3>El programa junta todo</h3></header>
+<figure class="folha"><img alt="Tira con las escenas de No Colo en orden. Algunas son más anchas que otras y las últimas están cubiertas." height="314" loading="lazy" src="../assets/fita-colo.jpg" width="1400"/><figcaption>No Colo completo, escena por escena. El ancho indica cuánto dura cada escena en pantalla. El final está cubierto.</figcaption></figure>
+<div class="quem"><span class="tag prog">El programa</span><p>Ordena las escenas, ajusta el color para que se vea parejo en todas, regula el volumen y guarda la película.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Mira la película y di qué quieres cambiar.</p></div>
+<p class="porque"><span>Por qué</span> Volver a montar la película no consume créditos. Puedes cambiar el orden, la duración y las frases hasta que quede como quieres.</p>
+</article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 historias</p>
+<h2>Lo que cuenta cada película</h2>
+<p class="sub">Nadie habla. Las imágenes, unas pocas frases en pantalla y la música lo cuentan todo. Cada película tiene un color que acompaña la historia. <a href="#filmes">Ver las películas</a>.</p>
+<div class="jeitos-l">
+<article class="jeito-l fio">
+<div class="lado">
+<div class="scan" data-cena="6" data-ms="1300"><div class="ctl"><span>El recorrido del hilo</span><button data-btn type="button">Pausar</button></div>
+<div class="tela" role="img" aria-label="Animación: el hilo rojo sale del sillón, pasa por los retratos, cruza la puerta y sigue unas huellas en la nieve. Se acaba antes de llegar a los árboles">
+<svg viewBox="0 0 640 360" aria-hidden="true">
+<g class="fora"><path class="chao" d="M340 262C396 254 440 270 500 263S600 246 640 252V360H340Z"/><path class="galho" d="M566 256V148M566 206l-20-28M566 190l22-32M566 168l-13-24M604 254V128M604 200l-22-32M604 178l24-34M604 150l-14-26M632 252V160M632 210l-16-26"/></g>
+<path class="dentro" d="M24 129 182 55l158 74v133H24Z"/><g class="lin"><path d="M8 136 182 54l174 82M24 130v132M340 130v22M8 262h332M286 104V72h20v41M40 148h50v40H40zM65 148v40M40 168h50"/><path d="M124 150h34v42h-34zM182 150h34v42h-34zM240 150h34v42h-34z"/><path d="M340 152l24 9v107l-24-6"/></g>
+<g class="busto"><circle cx="141" cy="164" r="5"/><path d="M131 186c0-15 20-15 20 0z"/><circle cx="199" cy="164" r="5"/><path d="M189 186c0-15 20-15 20 0z"/><circle cx="257" cy="164" r="5"/><path d="M247 186c0-15 20-15 20 0z"/></g>
+<g class="nev" data-at="3"><path class="floco" d="M392 40 640 96M372 84l268 74M380 140l220 58M420 18l220 40M384 186l170 44"/><path class="pegada" d="M362 267C400 260 440 274 500 268S560 258 596 256"/></g>
+<path class="movel" d="M36 262v-60q0-13 12-13h6q12 0 12 13v26h30q9 0 9 9v25z"/>
+<g class="some" data-at="3"><path class="trapo" d="M64 194H84L92 232H64Z"/><path class="saia" d="M66 228H102L105 261H95L92 240H66Z"/><circle class="cb" cx="73" cy="181" r="12"/><circle class="pele" cx="77" cy="184" r="9"/><path class="tr" d="M66 188C59 204 62 216 69 226"/></g>
+<path class="fio-l" data-at="1" d="M104 240C112 268 122 224 124 192Q150 214 182 192" pathLength="1"/>
+<g class="some" data-at="2"><path class="fio-l" data-at="1" d="M182 192Q196 206 212 233" pathLength="1"/></g>
+<path class="fio-l" data-at="2" d="M182 192Q210 214 240 192C276 218 308 216 340 216" pathLength="1"/>
+<path class="fio-l" data-at="4" d="M340 216C350 244 372 264 404 262" pathLength="1"/>
+<g class="some" data-at="5"><path class="fio-l" data-at="4" d="M404 262Q418 260 428 235" pathLength="1"/></g>
+<path class="fio-l" data-at="5" d="M404 262C436 270 470 272 498 235" pathLength="1"/>
+<g class="mv a1" data-at="1"><g class="mv a2" data-at="2"><g class="mv a4" data-at="4"><g class="mv a5" data-at="5"><g transform="translate(118 262)">
+<circle class="rv" cx="-1" cy="-46" r="10"/><path class="rt" d="M-8-42C-15-36-14-27-11-20"/><path class="pn" d="M-4-9V0M4-9V0"/><path class="saia" d="M-7-27H7L11-8H-11Z"/><path class="la" d="M-6-36H6L8-24H-8Z"/><circle class="pele" cx="1" cy="-43" r="7.5"/><path class="br" d="M4-32 14-28"/>
+<g class="some" data-at="6"><circle class="rv" cx="18" cy="-28" r="3.4"/></g><g class="some" data-at="4"><circle class="rv" cx="18" cy="-28" r="5"/></g><g class="some" data-at="2"><circle class="rv" cx="18" cy="-28" r="7"/></g>
+</g></g></g></g></g>
+</svg>
+<p class="leg nota">La casa de la abuela</p>
+<p class="leg" data-at="1">Entonces le hice un camino.</p>
+<p class="leg nota" data-at="3">Una noche de tormenta de nieve, la abuela desaparece.</p>
+<p class="leg" data-at="6">Se acabó el hilo.</p>
+</div></div>
+</div>
+<div class="jl-txt">
+<p class="num">Película 1 · la abuela</p>
+<h3>O Fio Vermelho (El hilo rojo)</h3>
+<p class="bom">La abuela olvidó el nombre de su nieta. La nieta sigue a su lado.</p>
+<p>La niña pelirroja ata un hilo de lana al sillón y lo extiende por la casa para que su abuela encuentre el camino. Una noche de tormenta de nieve, la niña encuentra la puerta abierta y ve huellas en la nieve. Sale a buscar a su abuela con el ovillo en la mano.</p>
+<div class="fala"><blockquote class="verso">“Hoy la abuela se olvidó de mi nombre.”</blockquote>
+<p class="cor"><i></i>Rojo: la lana y el pelo de la niña</p></div>
+</div>
+</article>
+<article class="jeito-l colo">
+<div class="lado">
+<div class="scan" data-cena="5" data-ms="1900"><div class="ctl"><span>La misma escalera, cincuenta años después</span><button data-btn type="button">Pausar</button></div>
+<div class="tela" role="img" aria-label="Animación: al pie de la escalera, el niño le pide a su mamá que lo cargue. Ella sube con él en brazos hasta ver el mar. Un día lo baja al suelo. Cincuenta años después, la mamá está en el mismo lugar, en silla de ruedas">
+<svg viewBox="0 0 640 360" aria-hidden="true">
+<path class="chao" d="M0 238H150v-13.5h30v-13.5h30v-13.5h30v-13.5h30v-13.5h30v-13.5h30v-13.5h30v-13.5h30v-13.5h30v-13.5h30H556C584 108 594 150 604 182H640V360H0Z"/>
+<path class="lin mar" d="M604 190q7-6 14 0t14 0 14 0M608 204q7-6 14 0t14 0 14 0M604 218q7-6 14 0t14 0 14 0"/>
+<path class="galho" d="M540 103C544 86 532 74 547 61M546 65C559 50 582 52 601 48M547 61C555 42 574 38 595 34M541 78C555 71 572 73 589 67"/>
+<g class="some" data-at="1">
+<g transform="translate(72 238)"><path class="cabelo" d="M-7-80C-21-80-26-62-17-50C-12-56-9-62-6-68Z"/><path class="pn" d="M-5-9V0M5-9V0"/><path class="saia" d="M-8-62H8C10-44 16-24 19-9H-19C-16-24-10-44-8-62Z"/><circle class="cabelo" cx="-1" cy="-76" r="10.5"/><circle class="pele" cx="1" cy="-72" r="8.5"/><path class="br2" d="M-6-60C-16-52-18-44-16-34M6-60C16-54 22-46 26-38"/></g>
+<g transform="translate(122 238)"><path class="mt" d="M-8-31C-20-24-22-12-18-5L18-5C22-12 20-24 8-31Z"/><path class="pn" d="M-5-10V0M5-10V0"/><path class="la" d="M-8-31H8L9-14H-9Z"/><path class="br2 fino" d="M-7-29-20-47M7-29 20-47"/><circle class="cabelo" cx="0" cy="-44" r="12"/><circle class="pele" cx="0" cy="-40" r="9"/></g>
+</g>
+<g class="some" data-at="3"><g data-at="1"><g class="mv sobe" data-at="2"><g transform="translate(222 211)"><path class="cabelo" d="M-7-80C-21-80-26-62-17-50C-12-56-9-62-6-68Z"/><path class="pn" d="M-5-9V0M5-9V0"/><path class="saia" d="M-8-62H8C10-44 16-24 19-9H-19C-16-24-10-44-8-62Z"/><circle class="cabelo" cx="-1" cy="-76" r="10.5"/><circle class="pele" cx="1" cy="-72" r="8.5"/><path class="mt" d="M-4-46C-22-56-30-44-44-50C-36-36-20-34-4-36Z"/><path class="mt" d="M0-62C16-66 26-54 22-38C16-30 2-32-4-38Z"/><circle class="cabelo" cx="13" cy="-70" r="9.5"/><circle class="pele" cx="11" cy="-67" r="7"/><path class="br2" d="M-6-60C-16-48-6-36 14-40"/></g></g></g></g>
+<g class="some" data-at="5"><g data-at="3">
+<g transform="translate(285 170.5)"><path class="cabelo" d="M-7-80C-21-80-26-62-17-50C-12-56-9-62-6-68Z"/><path class="pn" d="M-5-9V0M5-9V0"/><path class="saia" d="M-8-62H8C10-44 16-24 19-9H-19C-16-24-10-44-8-62Z"/><circle class="cabelo" cx="-1" cy="-76" r="10.5"/><circle class="pele" cx="1" cy="-72" r="8.5"/><path class="br2" d="M-6-60C-18-50-16-42-4-42M6-60C18-52 22-44 12-41"/><path class="mt" d="M8-43H18L21-18 10-16Z"/></g>
+<g class="some" data-at="4"><g transform="translate(366 130)"><path class="pn" d="M-2-22-12-12-19-3M3-22 12-13 9-1"/><path class="la" d="M-6-44H7L7-22H-7Z"/><path class="br2 fino" d="M-5-40-15-31M6-40 17-36"/><circle class="cabelo" cx="0" cy="-55" r="10"/><circle class="pele" cx="1" cy="-52" r="7.5"/></g></g>
+</g></g>
+<g data-at="5" transform="translate(112 238)"><path class="roda" d="M-17-31-22-64H-31M-17-31H19L27-13H37"/><circle class="roda" cx="-3" cy="-18" r="18"/><circle class="roda" cx="26" cy="-6" r="6"/><circle class="eixo-r" cx="-3" cy="-18" r="2.5"/><path class="saia" d="M-13-38H18L29-14H19L11-28H-13Z"/><path class="trapo" d="M-13-62H7L10-34H-14Z"/><path class="mt" d="M-16-63C-8-57 4-57 10-62L16-44C6-39-10-39-20-45Z"/><circle class="cb" cx="-4" cy="-75" r="12"/><circle class="pele" cx="-1" cy="-72" r="9"/></g>
+</svg>
+<p class="leg duas-l">Cuando le pedía que me cargara, nunca decía que no.</p>
+<p class="leg duas-l" data-at="3">Un día me puso en el suelo.</p>
+<p class="leg duas-l" data-at="4">Fue la última vez. Nadie avisó.</p>
+<p class="leg duas-l nota" data-at="5">Cincuenta años después, en el mismo lugar</p>
+</div></div>
+</div>
+<div class="jl-txt">
+<p class="num">Película 2 · la mamá</p>
+<h3>No Colo (En brazos)</h3>
+<p class="bom">Un día lo bajó al suelo y fue la última vez. Nadie avisó.</p>
+<p>La mamá siempre llevaba al niño en brazos hasta lo alto del cerro para ver el mar. Él creció y siguió con su vida. Ahora ella está en silla de ruedas, frente a la misma escalera, y solo pide una cosa.</p>
+<div class="fala"><blockquote class="verso">“Mi mamá quería ver el mar una vez más.”</blockquote>
+<p class="cor"><i></i>Amarillo: la mantita</p></div>
+</div>
+</article>
+<article class="jeito-l ligo">
+<div class="lado">
+<div class="scan" data-cena="7" data-ms="1300"><div class="ctl"><span>Cuatro domingos</span><button data-btn type="button">Pausar</button></div>
+<div class="tela" role="img" aria-label="Animación: tres domingos seguidos, la llamada del papá ilumina de azul el celular de su hija. La pantalla se apaga sin que ella conteste. El cuarto domingo, el celular no suena">
+<svg viewBox="0 0 640 360" aria-hidden="true">
+<g class="apaga" data-at="7">
+<path class="lin" d="M0 262H400"/>
+<path class="movel" d="M26 262v-86q0-18 17-18h12q17 0 17 18v36h40q13 0 13 13v37z"/>
+<path class="calca" d="M72 222H132L138 261H124L119 238H72Z"/><path class="trapo" d="M72 172H102L110 226H70Z"/><path class="br2 gr" d="M96 182C110 196 116 206 128 212"/><path class="orelha" d="M74 156a5 6 0 1 0 1 9"/><circle class="pele" cx="90" cy="154" r="16"/><path class="cb" d="M75 158C68 138 86 130 102 140C92 140 82 146 80 158Z"/><path class="cb" d="M88 164Q98 156 110 164Q99 171 88 164Z"/>
+<path class="lin mesa" d="M160 214H236M198 214V262M180 262H216"/>
+<path class="az" d="M172 213L181 188H215L224 213Z"/><circle class="dial" cx="198" cy="201" r="7.5"/><path class="az" d="M164 180Q198 160 232 180L229 190Q221 194 214 189V184Q198 177 182 184V189Q175 194 167 190Z"/>
+<path class="lin poste" d="M322 262V88M304 102H340"/>
+<path class="arame" d="M224 208C252 240 270 236 284 196S306 106 322 103C370 134 410 142 448 134"/>
+</g>
+<path class="pulso" data-at="1" d="M224 208C252 240 270 236 284 196S306 106 322 103C370 134 410 142 448 134" pathLength="1"/><path class="pulso" data-at="3" d="M224 208C252 240 270 236 284 196S306 106 322 103C370 134 410 142 448 134" pathLength="1"/><path class="pulso" data-at="5" d="M224 208C252 240 270 236 284 196S306 106 322 103C370 134 410 142 448 134" pathLength="1"/>
+<rect class="cel" x="452" y="58" width="112" height="196" rx="18"/><rect class="visor" x="463" y="82" width="90" height="146" rx="6"/><path class="lin" d="M496 70H520"/>
+<rect class="acende" data-at="1" x="463" y="82" width="90" height="146" rx="6"/><rect class="acende" data-at="3" x="463" y="82" width="90" height="146" rx="6"/><rect class="acende" data-at="5" x="463" y="82" width="90" height="146" rx="6"/>
+<g class="dias"><circle cx="170" cy="37" r="7"/><circle cx="196" cy="37" r="7"/><circle cx="222" cy="37" r="7"/><circle cx="248" cy="37" r="7"/></g>
+<g class="dias ch"><circle data-at="1" cx="170" cy="37" r="7"/><circle data-at="3" cx="196" cy="37" r="7"/><circle data-at="5" cx="222" cy="37" r="7"/></g>
+<circle class="vazio" data-at="7" cx="248" cy="37" r="7"/>
+</svg>
+<span class="dom">domingo</span>
+<p class="onde" data-at="1">en el trabajo</p><p class="onde" data-at="3">en el carro</p><p class="onde" data-at="5">en el cuarto</p><p class="onde" data-at="7">en la cocina</p>
+<p class="leg nota">Papá llama.</p>
+<p class="leg" data-at="2">Después lo llamo.</p>
+<p class="leg nota" data-at="3">Papá llama.</p>
+<p class="leg" data-at="4">Después lo llamo.</p>
+<p class="leg nota" data-at="5">Papá llama.</p>
+<p class="leg" data-at="6">Mañana lo llamo.</p>
+<p class="leg" data-at="7">Ese domingo él no llamó.</p>
+</div></div>
+</div>
+<div class="jl-txt">
+<p class="num">Película 3 · el papá</p>
+<h3>Depois Eu Ligo (Después lo llamo)</h3>
+<p class="bom">Cada domingo, él llama. Cada domingo, ella lo deja para después.</p>
+<p>El papá se peina, se acomoda el cuello de la camisa y se sienta junto al teléfono. Su hija ve la llamada y no contesta. Un domingo, su celular no suena. Ella llama y nadie contesta.</p>
+<div class="fala"><blockquote class="verso">“Cada domingo mi papá espera que suene el teléfono.”</blockquote>
+<p class="cor"><i></i>Azul: el teléfono</p></div>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>O Fio Vermelho</th><th>No Colo</th><th>Depois Eu Ligo</th></tr></thead>
+<tbody>
+<tr><th>Quién cuenta la historia</th><td>la nieta</td><td>el hijo, a los 56</td><td>la hija, a los 56</td></tr>
+<tr><th>Duración</th><td>84 s</td><td>93 s</td><td>96 s</td></tr>
+<tr><th>Escenas</th><td>18</td><td>19</td><td>21</td></tr>
+<tr><th>Versiones</th><td>una, en Magnific</td><td>dos: Agnes y Magnific</td><td>dos: Agnes y Magnific</td></tr>
+<tr><th>Música</th><td>Within Our Nature</td><td>With These Hands</td><td>Chasing Daylight</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut credito">Música de Scott Buckley, con licencia CC-BY 4.0: <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
+</div></section>
+
+<section id="comparar"><div class="wrap">
+<p class="kicker">La comparación</p>
+<h2>La misma escena en dos generadores de video</h2>
+<p class="sub">Mismo dibujo, misma instrucción. Con Agnes, cada clip costó US$ 0. Magnific cobra créditos por segundo. El nombre del generador aparece en cada imagen. Puedes ver las versiones completas en <a href="#filmes">Las 3 películas</a>.</p>
+<div class="pares">
+<figure class="par"><div class="par-v"><video controls loop muted playsinline poster="../assets/cmp-C04.jpg" preload="none" src="../assets/cmp-C04.mp4"></video><video class="so-cel" controls loop muted playsinline poster="../assets/cmp-C04.jpg" preload="none" src="../assets/cmp-C04.mp4"></video><button hidden type="button"><span class="p">Pausar</span><span class="t">Reproducir</span></button></div>
+<figcaption><h3>El niño pide que lo carguen</h3><p>En los dos clips, abre y cierra las manos y se acerca. Con Agnes, da un paso y termina con los brazos abiertos. Con Magnific, estira las manos hasta casi tocar la cámara.</p><p class="placar"><b>Mejor aquí</b> empate</p></figcaption></figure>
+<figure class="par"><div class="par-v"><video controls loop muted playsinline poster="../assets/cmp-C09.jpg" preload="none" src="../assets/cmp-C09.mp4"></video><video class="so-cel" controls loop muted playsinline poster="../assets/cmp-C09.jpg" preload="none" src="../assets/cmp-C09.mp4"></video><button hidden type="button"><span class="p">Pausar</span><span class="t">Reproducir</span></button></div>
+<figcaption><h3>Los brazos vacíos</h3><p>Con Agnes, ella abraza la mantita al final y se ven hilos sueltos en el borde. Con Magnific, el abrazo empieza antes y se completa. A mitad del gesto, la lana queda lisa por un instante.</p><p class="placar"><b>Mejor aquí</b> Magnific, por poco</p></figcaption></figure>
+<figure class="par"><div class="par-v"><video controls loop muted playsinline poster="../assets/cmp-L05.jpg" preload="none" src="../assets/cmp-L05.mp4"></video><video class="so-cel" controls loop muted playsinline poster="../assets/cmp-L05.jpg" preload="none" src="../assets/cmp-L05.mp4"></video><button hidden type="button"><span class="p">Pausar</span><span class="t">Reproducir</span></button></div>
+<figcaption><h3>El papá cuelga</h3><p>Con Agnes, aparece una segunda mano, desaparece el cable en espiral y el auricular sale de cuadro antes de que el papá cuelgue. Con Magnific, baja el auricular con la misma mano y lo deja con cuidado sobre el teléfono.</p><p class="placar"><b>Mejor aquí</b> Magnific</p></figcaption></figure>
+<figure class="par"><div class="par-v"><video controls loop muted playsinline poster="../assets/cmp-L10.jpg" preload="none" src="../assets/cmp-L10.mp4"></video><video class="so-cel" controls loop muted playsinline poster="../assets/cmp-L10.jpg" preload="none" src="../assets/cmp-L10.mp4"></video><button hidden type="button"><span class="p">Pausar</span><span class="t">Reproducir</span></button></div>
+<figcaption><h3>La tormenta</h3><p>Con Agnes, siguen apareciendo relámpagos hasta el final, pero las líneas de lluvia desaparecen del cielo apenas empieza el clip. Con Magnific, llueve todo el tiempo.</p><p class="placar"><b>Mejor aquí</b> Magnific</p></figcaption></figure>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Agnes</th><th>Magnific</th></tr></thead>
+<tbody>
+<tr><th>Precio</th><td>US$ 0 por clip</td><td>110 créditos por segundo en estas dos películas</td></tr>
+<tr><th>Resolución del clip original</th><td>1280 × 720</td><td>2560 × 1440</td></tr>
+<tr><th>Sonido de la escena</th><td>incluido en el clip</td><td>incluido en el clip por el mismo precio</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut credito">Medido el 22 y el 23 de diciembre de 2026. En esta página, las películas están en 854 × 480 para que carguen rápido. Elegimos al ganador de cada escena después de verla cuadro por cuadro.</p>
+</div></section>
+
+<section id="erros"><div class="wrap">
+<p class="kicker">Lo que salió mal</p>
+<h2>Los errores que cambiaron las películas</h2>
+<p class="sub">De cada error salió una regla. Esta es la parte que más tiempo te ahorra.</p>
+<div class="erro-3">
+<article class="bloco erro"><img alt="La hija está en la cocina, con el celular en el oído y cara de preocupación" height="507" loading="lazy" src="../assets/erro-som.jpg" width="900"/>
+<h3>El sonido contradecía la escena</h3><p>Ella llama y nadie contesta, pero en el clip se oía una voz del otro lado. En otra escena sonaba un timbre aunque el teléfono estaba en silencio. Silenciamos esos clips.</p><p class="regra"><b>Regla</b> Escucha cada clip por separado antes de agregar la música.</p></article>
+<article class="bloco erro"><img alt="El hilo de lana rojo flota en lo alto del pasillo mientras la niña corre al fondo" height="506" loading="lazy" src="../assets/erro-fio-depois.jpg" width="900"/>
+<h3>El hilo de lana salió volando</h3><p>Al principio del clip, el hilo de lana se desliza por el piso. Al final, se eleva solo y flota en el pasillo. Usamos solo los primeros 3,6 segundos.</p><p class="regra"><b>Regla</b> Mira el clip hasta el final y corta antes del error.</p></article>
+<article class="bloco erro"><img alt="Versión final: la madre corre bajo la lluvia con el niño en brazos. Lleva un abrigo oscuro de lana abrochado" height="507" loading="lazy" src="../assets/erro-chuva.jpg" width="900"/>
+<h3>La ropa mojada quedó transparente</h3><p>La madre corre bajo la lluvia con su hijo enfermo y el vestido mojado se veía transparente. Rehicimos el dibujo con un abrigo de lana abrochado.</p><p class="regra"><b>Regla</b> Si hay agua en la escena, indica qué ropa lleva el personaje y de qué tela es.</p></article>
+</div>
+<p class="mut credito pula"><a href="#filmes">Ver primero las películas</a></p>
+<details class="final">
+<summary><span><b>A partir de aquí contamos el final de las películas.</b> Hay cinco errores más, con el antes y el después.</span><i class="abre">Abrir de todos modos</i><i class="fecha">Cerrar</i></summary>
+<div class="erro-l">
+<article class="erro-f"><div class="ad"><figure><img alt="Primera versión: sala con paredes verde oscuro, cuadros y un mueble" height="507" loading="lazy" src="../assets/erro-sala-antes.jpg" width="900"/><figcaption>Antes</figcaption></figure><figure><img alt="Versión final: la misma escena en la sala con paredes blancas" height="507" loading="lazy" src="../assets/erro-sala-depois.jpg" width="900"/><figcaption>Después</figcaption></figure></div>
+<div><h3>La sala cambió de color</h3><p>De una escena a otra, la sala blanca del padre apareció con una pared verde, cuadros y un mueble. La ficha del lugar no bastó. También enviamos el dibujo de la escena anterior.</p><p class="regra"><b>Regla</b> Si la escena ocurre en el mismo lugar, usa la escena anterior como referencia.</p></div></article>
+<article class="erro-f"><div class="ad"><figure><img alt="Primera versión: la hija corre hacia la casa y se ven el poste y el cable azul intactos" height="507" loading="lazy" src="../assets/erro-poste-antes.jpg" width="900"/><figcaption>Antes</figcaption></figure><figure><img alt="Versión final: la hija corre hacia la casa. En el dibujo no aparecen el poste ni el cable" height="507" loading="lazy" src="../assets/erro-poste-depois.jpg" width="900"/><figcaption>Después</figcaption></figure></div>
+<div><h3>El dibujo arruinaba el final</h3><p>Cuando llegaba la hija, el poste y el cable se veían intactos. Pero el final depende de que la tormenta haya roto el cable. Quitamos los dos del dibujo.</p><p class="regra"><b>Regla</b> Escribe también qué debe quedar fuera de la escena.</p></div></article>
+<article class="erro-f"><div class="ad"><figure><img alt="Primera versión: a lo lejos, el padre está con las manos vacías junto al poste caído" height="507" loading="lazy" src="../assets/erro-maos-antes.jpg" width="900"/><figcaption>Antes</figcaption></figure><figure><img alt="Versión final: a lo lejos, el padre sostiene los dos extremos del cable azul" height="507" loading="lazy" src="../assets/erro-maos-depois.jpg" width="900"/><figcaption>Después</figcaption></figure></div>
+<div><h3>El padre apareció con las manos vacías</h3><p>Sostiene los dos extremos del cable roto por si ella llama. Sin el cable en las manos, nadie entendería la escena.</p><p class="regra"><b>Regla</b> Indica qué sostiene con cada mano.</p></div></article>
+<article class="erro-f"><div class="ad"><figure><img alt="Primera versión: los rostros del hijo y la madre están pegados y no se ve la escalera" height="507" loading="lazy" src="../assets/erro-subida-antes.jpg" width="900"/><figcaption>Antes</figcaption></figure><figure><img alt="Versión final: el hijo sube con su madre en brazos. Detrás de ellos, la escalera baja hasta la silla de ruedas vacía" height="507" loading="lazy" src="../assets/erro-subida-depois.jpg" width="900"/><figcaption>Después</figcaption></figure></div>
+<div><h3>Parecía que se abrazaban sin moverse</h3><p>El hijo sube la escalera con su madre en brazos, pero el dibujo solo mostraba dos rostros. Dibujamos la escalera detrás de ellos y la silla de ruedas vacía al pie, pequeña en la distancia.</p><p class="regra"><b>Regla</b> Para mostrar movimiento, deja ver de dónde viene la persona.</p></div></article>
+<article class="erro-f"><div class="ad"><figure><img alt="Primera versión: en brazos de su hijo, la madre estira el brazo y señala el mar" height="506" loading="lazy" src="../assets/erro-mar-antes.jpg" width="900"/><figcaption>Antes</figcaption></figure><figure><img alt="Versión final: el hijo señala el mar y la madre lo mira a la cara" height="506" loading="lazy" src="../assets/erro-mar-depois.jpg" width="900"/><figcaption>Después</figcaption></figure></div>
+<div><h3>La escena contradecía la frase</h3><p>La madre señalaba el mar justo antes de la frase “Ni siquiera miró el mar”. El revisor se dio cuenta del error. Ahora el hijo señala el mar y ella lo mira a él.</p><p class="regra"><b>Regla</b> Muéstrale la película a alguien que no haya participado.</p></div></article>
+</div>
+</details>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Las tres dudas que te frenan al empezar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Nunca he editado un video. ¿Puedo hacerlo?</h3>
+<p class="sub">Sí, puedes. Recordar, elegir y decir sí o no depende de ti.</p>
+<div class="duas">
+<figure class="q-img"><img alt="El papá de la película escribe concentrado en un cuaderno junto al teléfono azul" height="619" loading="lazy" src="../assets/questao-aprender.jpg" width="1100"/></figure>
+<div class="bloco">
+<h3>Quién hizo qué en nuestras películas</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Una persona</strong><span>pidió las películas, dijo para quiénes eran y eligió los generadores.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Claude</strong><span>escribió las historias, dirigió y revisó cada escena.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Codex</strong><span>dibujó a las personas, los lugares y las escenas.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Agnes y Magnific</strong><span>les dieron movimiento y sonido a las escenas.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Los programas del kit</strong><span>escribieron las frases y montaron todo.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Solo tengo el recuerdo y unas pocas fotos. ¿Con eso basta?</h3>
+<p class="sub">Sí. En nuestras películas no usamos fotos de nadie. Los personajes nacieron de una descripción escrita.</p>
+<div class="duas">
+<figure class="q-img"><img alt="La niña pelirroja, de espaldas, mira un retrato en la pared de una joven con la misma trenza" height="619" loading="lazy" src="../assets/questao-lembranca.jpg" width="1100"/></figure>
+<div class="bloco">
+<h3>Qué contar sobre la persona</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Lo que nunca cambió en ella</strong><span>el pelo, los ojos, una marca. La mamá de No Colo tiene el mismo lunar a los 30 y a los 85.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Un gesto</strong><span>algo que siempre hacía, como cargar a alguien en brazos o llamar los domingos.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Un objeto con color</strong><span>algo que reaparece a lo largo de la historia: la lana, la mantita, el teléfono.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Lo que te habría gustado decirle</strong><span>de ahí suele salir la última frase de la película.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="medido">No hicimos pruebas con fotos de personas reales. Si quieres retratar a alguien, habla primero con su familia.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Empiezo con el generador de US$ 0 o pago desde el principio?</h3>
+<p class="sub">Empieza con el de US$ 0. Paga solo por la escena que lo necesite.</p>
+<div class="tres-b">
+<figure class="q-img"><img alt="La hija está en la oficina de noche y mira de reojo el celular que se iluminó de azul" height="619" loading="lazy" src="../assets/questao-gerador.jpg" width="1100"/></figure>
+<div class="bloco">
+<h3>El de US$ 0 basta cuando</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>La escena muestra una cara o un gesto sencillo</strong><span>el niño que pide que lo carguen en brazos salió bien con los dos generadores.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>La película se verá en el celular</strong><span>la imagen se ve bien en una pantalla pequeña.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Puedes esperar tu turno</strong><span>después de 16 clips en un día, acepta una solicitud cada 5 minutos.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Vale la pena pagar cuando</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Una mano mueve un objeto</strong><span>con el de US$ 0, el auricular desapareció de la imagen antes de tiempo.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Llueve en la escena</strong><span>con el de US$ 0, la lluvia desapareció del cielo.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>La película se verá en la televisión</strong><span>la imagen del generador de pago tiene el doble de ancho y de alto.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> para una fiesta familiar, preparas los bocaditos salados en casa y solo encargas el pastel.</p>
+</div>
+</div></section>
+
+
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Qué consume la cuota de IA</p>
+<h2>Dónde se usa IA, dónde basta un programa y dónde se usa una API</h2>
+<p class="sub">Las historias y los dibujos consumen la cuota de las suscripciones, sin cobro por uso. Los clips cuestan US$ 0 o consumen créditos, según el generador.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Escribe, dirige y dibuja. Consume la cuota, que es el límite de uso de tu plan.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p class="mut">Escribe las frases, crea los sonidos que faltan y monta la película. No consume cuota.</p></div>
+<div class="bloco"><h3>🔌 API de un servicio</h3><p class="mut">Una API permite que un programa le pida algo a un servicio. Aquí solo se usa para los clips.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td>Historia, escenas y corte</td><td>🧠 Claude Code o Codex</td><td class="mut">cuota de la suscripción</td><td>el modelo de la sesión que abriste</td></tr>
+<tr><td>Fichas y dibujos de las escenas</td><td>🧠 Codex</td><td class="mut">cuota de la suscripción</td><td><code>model</code>, en la configuración de Codex</td></tr>
+<tr><td>Clips a US$ 0</td><td>🔌 API de Agnes</td><td class="mut">US$ 0, con un límite diario</td><td>fijo en el código, en <code>kit/agnes.py</code></td></tr>
+<tr><td>Clips de pago</td><td>🔌 Magnific, al que llama 🧠 Claude Code</td><td class="mut">110 o 280 créditos por segundo, según el modelo, y una parte de la cuota de Claude</td><td><code>MOTOR</code>, en <code>roteiro/gera.py</code>. El código que hace la llamada está fijo en <code>kit/magnific.py</code></td></tr>
+<tr><td>Música</td><td>👤 Un compositor</td><td class="mut">US$ 0, con la obligación de darle crédito</td><td class="mut">no usa ningún modelo</td></tr>
+<tr><td>Frases, sonidos y montaje</td><td>⚙️ Programa</td><td class="mut">tiempo de procesamiento</td><td class="mut">no usa ningún modelo</td></tr>
+</table>
+</div></section>
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Una suscripción a Codex.</strong><span>Es la IA que dibuja. Viene con los planes de pago de ChatGPT. El plan gratis no permite dibujar en Codex (verificado el 23 de diciembre de 2026). También lee el kit y te pide permiso para usar los programas de tu computadora.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Un generador de video.</strong><span>En Agnes, cada clip nos costó US$ 0 el 22 de diciembre de 2026. Ahí creas una cuenta y una clave de acceso. Tu IA te ayuda a guardar ese código en el lugar correcto. En Magnific, usas créditos y autorizas el conector que lo vincula con Claude Code.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Claude Code, si eliges Magnific.</strong><span>El kit se conecta a Magnific a través de esta IA. También la usamos para dirigir las películas.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Música que puedas usar.</strong><span>Las tres pistas que usamos son de uso libre si das crédito al autor.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Una computadora con Python y ffmpeg.</strong><span>Son programas gratuitos. Tu IA los instala si le das permiso. Probamos el kit en Linux con Python 3.12. Si solo quieres ver las películas, con tu celular basta.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Que todo salga bien al primer intento.</strong><span>Volvimos a hacer 7 dibujos en las últimas dos películas. Reserva tiempo para revisar todo.</span></div></li>
+<li><div><strong>Que el precio sea el mismo mañana.</strong><span>Los precios son del 22 y 23 de diciembre de 2026. Revísalos antes de autorizar.</span></div></li>
+<li><div><strong>Reproducir con exactitud el rostro de alguien.</strong><span>El personaje se parece a la persona que describes. No es un retrato suyo.</span></div></li>
+<li><div><strong>Derechos de uso.</strong><span>Lee los términos de los generadores antes de publicar o vender tu película.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Pega esta instrucción en tu IA y cuenta tu historia</h2>
+<ol class="tres">
+<li><p>En la computadora, instala la <a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener">aplicación de ChatGPT</a> y entra con tu cuenta. Crea una carpeta nueva, ábrela en la aplicación y elige <strong>Codex</strong> en la barra lateral. La instrucción va en el cuadro de mensaje.</p><p>¿Prefieres Claude? En la <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">aplicación de Claude</a>, abre la pestaña <strong>Code</strong> y elige la carpeta. Codex sigue haciendo los dibujos. Los dos enlaces están en inglés.</p></li>
+<li><p>Pega la instrucción y completa las tres líneas: quién te cuidó, qué gesto solía hacer y qué quieres que sienta tu familia.</p></li>
+<li><p>Aprueba cada etapa por separado. No se cobra por ningún clip hasta que apruebes los dibujos.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que completar las tres líneas.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el README, el PLAYBOOK y el contenido de la carpeta roteiro del repositorio https://github.com/inematds/filmes-de-familia. Explícame con palabras sencillas qué hace el kit, qué necesito y cuánto cuesta. Espera mi aprobación antes de instalar algo, crear una cuenta o hacer un gasto.
+
+Quién me cuidó: (escribe aquí)
+Un gesto que esa persona siempre hacía: (escribe aquí)
+Lo que quiero que mi familia sienta al final: (escribe aquí)
+
+Si falta algo para contar la historia, hazme una pregunta a la vez.
+
+Haz una etapa a la vez y espera mi aprobación en cada una:
+1. La historia dividida en escenas, con las frases que van en pantalla y sin diálogos.
+2. La ficha de cada persona y de cada lugar según mi descripción.
+3. El primer dibujo de cada escena.
+4. La música con licencia de uso y una primera versión de la película con los dibujos fijos.
+5. Los clips, empezando por el generador de US$ 0.
+6. Las frases y los sonidos que falten.
+7. El montaje.
+
+Antes de hacer cualquier gasto, dime qué servicio usarás, qué cantidad necesitas y cuál es el precio total. Espera mi aprobación, incluso si vas a volver a intentarlo.
+
+Revisa cada dibujo y cada clip antes de mostrármelos. Al final, entrégame la película, el crédito de la música y una lista de lo que salió mal.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres ver cómo funciona sin instalar nada?</h3><p class="mut">Esta página te muestra todo el proceso. Empieza por las <a href="#filmes">tres películas</a> y las <a href="#passos">siete etapas</a>.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">Tu IA usa programas pequeños que no necesitan un instalador. Todo está en este repositorio, una carpeta pública: <a href="https://github.com/inematds/filmes-de-familia" target="_blank" rel="noopener">github.com/inematds/filmes-de-familia</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/filmes-de-familia/blob/main/README.es.md" target="_blank" rel="noopener">README</a>, el manual del kit. Para montarlo desde cero, sigue la <a href="https://github.com/inematds/filmes-de-familia/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía paso a paso</a>.</p></div>
+</div>
+</div></div></section>
+
+
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Las películas en pantalla grande, en YouTube</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+<script>
+/* vídeos lado a lado: tocam quando aparecem e param fora da tela; com movimento reduzido, só no clique */
+document.addEventListener('DOMContentLoaded',function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.par-v'),function(f){
+    var vs=[].slice.call(f.querySelectorAll('video')),b=f.querySelector('button'),quer=!reduz,ve=false;
+    vs.forEach(function(v){v.poster=v.getAttribute('src').replace(/mp4$/,'jpg');v.removeAttribute('controls')});
+    function anda(){b.classList.toggle('parado',!quer);vs.forEach(function(v){if(quer&&ve&&v.offsetParent!==null){var p=v.play();if(p)p.catch(function(){})}else v.pause()})}
+    vs[0].addEventListener('timeupdate',function(){if(vs[1].offsetParent!==null&&Math.abs(vs[1].currentTime-vs[0].currentTime)>.25)vs[1].currentTime=vs[0].currentTime});
+    b.hidden=false;b.onclick=function(){quer=!quer;ve=true;anda()};
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){ve=e[e.length-1].isIntersecting;anda()},{threshold:.3}).observe(f);else{ve=true;anda()}
+  });
+});
+/* os filmes inteiros: botão grande para começar, um por vez, e a troca de versão continua do mesmo segundo */
+document.addEventListener('DOMContentLoaded',function(){
+  var fs=[].slice.call(document.querySelectorAll('.filme'));
+  fs.forEach(function(f){
+    var v=f.querySelector('video'),t=f.querySelector('.toca'),g=f.querySelector('.versoes'),bs=[].slice.call(f.querySelectorAll('[data-motor]'));
+    v.poster=v.getAttribute('src').replace(/-[a-z]+\.mp4$/,'.jpg');v.controls=false;t.hidden=false;
+    var l=(document.documentElement.lang||'pt').slice(0,2);
+    if(l!=='pt'){var k=document.createElement('track');k.kind='subtitles';k.srclang=l;k.label=l;k.default=true;k.src=v.getAttribute('src').replace(/-[a-z]+\.mp4$/,'.'+l+'.vtt');v.appendChild(k);k.track.mode='showing'}
+    function toca(){var p=v.play();if(p)p.catch(function(){v.controls=true;t.hidden=true})}
+    t.onclick=function(){toca();v.focus()};
+    v.addEventListener('play',function(){t.hidden=true;v.controls=true;fs.forEach(function(o){var c=o.closest('.cine-f');if(c)c.classList.toggle('tocando',o===f);if(o!==f)o.querySelector('video').pause()});if(innerWidth>900)f.scrollIntoView({block:'center'})});
+    if(g)g.hidden=false;
+    bs.forEach(function(b){b.onclick=function(){
+      if(b.getAttribute('aria-pressed')==='true')return;
+      var s=v.currentTime,ia=!v.paused&&!v.ended;
+      bs.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});
+      if(s>0)v.preload='auto';
+      v.src=v.getAttribute('src').replace(/-[a-z]+\.mp4$/,'-'+b.dataset.motor+'.mp4');
+      if(s>0)v.addEventListener('loadedmetadata',function(){v.currentTime=Math.min(s,v.duration-.1);if(ia)toca()},{once:true});
+    }});
+  });
+});
+</script>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Las cifras y la fecha de medición</h2>
+<div class="numeros">
+<div class="numero"><b>US$ 0</b><span>por clip en Agnes, con una resolución de 1280 × 720.</span></div>
+<div class="numero"><b>110</b><span>créditos de Magnific por segundo en No Colo (11&nbsp;990 en total) y Depois Eu Ligo (12&nbsp;320).</span></div>
+<div class="numero"><b>25&nbsp;200</b><span>créditos de Magnific en O Fio Vermelho: 90 segundos de video a 280 créditos por segundo.</span></div>
+<div class="numero"><b>84 s</b><span>La mitad de los 59 dibujos estuvo lista en ese tiempo o menos. El más rápido tardó 43 s y el más lento, 177 s.</span></div>
+<div class="numero"><b>12 + 40</b><span>fichas y dibujos de escenas en las dos últimas películas. Se volvieron a hacer otros 7.</span></div>
+<div class="numero"><b>16</b><span>clips en un mismo día en Agnes. Después, una instrucción cada 5 minutos.</span></div>
+</div>
+<p class="sub fonte">Medido en este proyecto el 22 y el 23 de diciembre de 2026. El cálculo excluye las suscripciones de Claude y Codex. Todo está en el archivo de <a href="https://github.com/inematds/filmes-de-familia/blob/main/docs/DADOS.md" target="_blank" rel="noopener">costos y mediciones</a> (en portugués), que también cuenta cómo terminan las películas.</p>
+</div></section>
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Respuestas rápidas</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción, cuentas la historia y das tu aprobación. La IA te pide permiso para usar los programas del kit en tu computadora.</p></details>
+<details><summary>¿Cuánto cuesta?</summary><p>Depende de la opción que elijas. Con Agnes, los clips salieron a US$ 0. Solo pagamos la suscripción a Codex. En Magnific, el precio de cada crédito depende de tu plan. Por eso mostramos el costo en créditos, no en reales.</p></details>
+<details><summary>¿Cuánto tarda?</summary><p>No medimos el tiempo total. Cada dibujo tardó cerca de un minuto y medio. Los clips pasan a una cola. Suma el tiempo de revisar todo y pedir que se rehaga lo que haga falta.</p></details>
+<details><summary>¿Por qué las películas no tienen diálogo?</summary><p>Así lo decidimos. Las imágenes, unas pocas frases y la música cuentan la historia. Así también evitas que los labios se muevan fuera de tiempo con la voz.</p></details>
+<details><summary>¿Los personajes son personas reales?</summary><p>No. Creamos las historias para estas películas y los rostros a partir de descripciones escritas.</p></details>
+<details><summary>¿Puedo usar la música y las escenas de estas películas?</summary><p>Puedes usar la música si das crédito a Scott Buckley. Su licencia es CC-BY 4.0. El código del kit también es libre y tiene licencia MIT. Las películas y las imágenes son de INEMA.CLUB.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>¿Sobre quién sería tu película?</h2>
+<p>La guía y el kit de películas familiares están disponibles gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#filmes">Ver las tres películas</a> <a class="btn ghost" href="#comecar">Contar mi historia</a></div>
+<p class="tresv"><a href="https://github.com/inematds/filmes-de-familia/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Crear desde cero (guía paso a paso)</a> <a href="https://github.com/inematds/filmes-de-familia/blob/main/README.es.md" target="_blank" rel="noopener">Manual técnico</a> <a href="https://github.com/inematds/filmes-de-familia" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Filmes de Família · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/filmes-de-familia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='filmes-de-familia-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

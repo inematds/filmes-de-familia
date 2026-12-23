@@ -1,0 +1,145 @@
+[
+ {
+  "saida": "quadros/F01.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nMedium two-shot beside the snowy window. GRANDMOTHER ROSA, 78, slim, snow-white hair in one long thick braid over her shoulder, the same green eyes and faded freckles as the girl, soft wrinkles, long slate-blue knitted cardigan over a light grey dress, sits in the grey velvet armchair and looks at the girl politely and puzzled, as if at a stranger. LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, stands in front of her offering a white cup of tea with both hands, smiling.",
+  "refs": [
+   "quadros/ficha/f-vovo.png",
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F02.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nClose-up of LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, front view, her smile just fading, green eyes shining with held-back tears, cool window light on her freckles, dark blurred room behind.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F03.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nIn the corridor, close over-the-shoulder shot of LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, seen from behind on the left, looking at one framed photograph on the wall: a young woman about 25 with the SAME vivid copper-red braid, freckles and green eyes, laughing in the snow. The photograph is sharp.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-vovo.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F04.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nLow angle close to the wooden floor. In the foreground a wicker basket with one ball of bright red wool yarn. Behind it LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress kneels, reaching for it, her eyes lit by an idea.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F05.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nWide shot of the corridor. A red yarn is tied to the arm of the grey armchair in the foreground. LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, seen from behind, is running away down the corridor with the red ball in her hand, the yarn unrolling behind her.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F06.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nMedium shot in the corridor, daylight. GRANDMOTHER ROSA, 78, slim, snow-white hair in one long thick braid over her shoulder, the same green eyes and faded freckles as the girl, soft wrinkles, long slate-blue knitted cardigan over a light grey dress, walks slowly with her fingertips resting on a taut red yarn that runs along the wall at hand height, tied from one framed photograph to the next.",
+  "refs": [
+   "quadros/ficha/f-vovo.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F07.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nThe same room at night, dark blue moonlight. The grey velvet armchair is EMPTY, a slate-blue shawl fallen on the floor. A red yarn tied to its arm runs across the floor to the front door, wide open to a snowstorm. Snow blows inside. Nobody in the picture.",
+  "refs": [
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F08.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nNight, at the open front door seen from outside in heavy snowfall: LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, wearing a dark teal hooded wool coat, cream mittens and boots, hood down, holds the big ball of red yarn, frightened, looking out into the storm. In front of her, footprints in the snow vanish into the dark.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F09.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nExtreme wide high aerial view at night: an immense pale snowfield and black bare trees in a snowstorm. A very small girl in a dark teal hooded coat walks alone, and behind her ONE thin bright red line of yarn crosses the whole white field back to a tiny house with one lit window.",
+  "refs": [
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F10.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nClose shot in the night snowstorm: LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, wearing a dark teal hooded wool coat, cream mittens and boots, hood up covering her hair, at chest height. The yarn behind her is stretched tight and in her mittens she holds only the very last end of the red yarn. The ball is gone. She looks at it in fear.",
+  "refs": [
+   "quadros/ficha/f-lia.png"
+  ]
+ },
+ {
+  "saida": "quadros/F11.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nMedium close-up, low angle, night snowstorm: LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, wearing a dark teal hooded wool coat, cream mittens and boots, one hand still holding the end of the red yarn, the other hand at the edge of her hood, about to pull it off. A long strand of vivid copper-red hair already escapes into the wind. Determined eyes.",
+  "refs": [
+   "quadros/ficha/f-lia.png"
+  ]
+ },
+ {
+  "saida": "quadros/F12.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nNight snowstorm among black bare trees: GRANDMOTHER ROSA, 78, slim, snow-white hair in one long thick braid over her shoulder, the same green eyes and faded freckles as the girl, soft wrinkles, long slate-blue knitted cardigan over a light grey dress, without a coat, snow on her white hair and shoulders, leans with one hand on a tree trunk, lost and frightened, arms close to her body. Medium close-up.",
+  "refs": [
+   "quadros/ficha/f-vovo.png"
+  ]
+ },
+ {
+  "saida": "quadros/F13.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nPoint of view between two black tree trunks at night: total white blizzard, and far away in the centre ONE small girl in a dark teal coat standing and FACING the camera, one arm raised, her long loose vivid copper-red hair streaming sideways in the wind like a flame and a thin red yarn from her raised hand, the only colour in the whole white picture.",
+  "refs": [
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F14.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nNight, snowfall growing softer. GRANDMOTHER ROSA, 78, slim, snow-white hair in one long thick braid over her shoulder, the same green eyes and faded freckles as the girl, soft wrinkles, long slate-blue knitted cardigan over a light grey dress, snow on her hair, has just reached the girl. LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, wearing a dark teal hooded wool coat, cream mittens and boots, hood down, her long red hair completely LOOSE and unbraided, wind-blown, NO braid, opens her arms. They are one step apart, both in profile, medium shot.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-vovo.png"
+  ]
+ },
+ {
+  "saida": "quadros/F15.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nWide shot from behind, night, calm falling snow: the grandmother with a long white braid, the girl's teal coat over her shoulders, and the small girl with loose copper-red hair in a cream sweater, walk side by side away from the camera toward the same small timber-framed house with one lit window. There is exactly ONE single red yarn in the picture: it starts in the girl's outer hand, runs in front of them over the snow and ends at the door of the house. No yarn behind them, no yarn on the grandmother's side; the grandmother holds the girl's other hand.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-vovo.png"
+  ]
+ },
+ {
+  "saida": "quadros/F16.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nExtreme close-up in bright clean morning light: the wrinkled, freckled hands of the grandmother braiding the girl's long copper-red hair, seen from behind, weaving one strand of bright red wool yarn into the braid. Slate-blue sleeves.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-vovo.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F17.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nMedium close-up, front view, bright morning light by the snowy window. LIA, an 8-year-old girl, vivid copper-red wavy hair in one long thick braid over her shoulder, many freckles, green eyes, cream knitted sweater, dark teal wool dress, sits in front. Behind her GRANDMOTHER ROSA, 78, slim, snow-white hair in one long thick braid over her shoulder, the same green eyes and faded freckles as the girl, soft wrinkles, long slate-blue knitted cardigan over a light grey dress, finishes the girl's braid, looking down at it with deep tenderness.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-vovo.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ },
+ {
+  "saida": "quadros/F18.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real wool, hair and snow detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks, cool blue-grey world in which the only saturated colour is RED: the girl's copper-red hair and the red wool yarn. Not sepia, no amber wash. One clear subject, strong silhouette.\n\nSeen from behind, symmetrical medium shot: the grandmother and the girl sit side by side on a bench before a large window with a bright snowy morning. One long white braid and one long copper-red braid hang down their backs, tied together at the ends by one single bow of bright red yarn.",
+  "refs": [
+   "quadros/ficha/f-lia.png",
+   "quadros/ficha/f-vovo.png",
+   "quadros/ficha/f-casa.png"
+  ]
+ }
+]

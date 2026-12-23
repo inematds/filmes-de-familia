@@ -1,0 +1,121 @@
+[
+ {
+  "saida": "quadros/C01.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nWide symmetrical shot from behind, at the foot of the hill, overcast pale morning. In the lower third, seen from behind and small in the picture: DORA at 85: very small and thin, warm brown skin with deep soft wrinkles, short snow-white curly hair, a small beauty mark on her left cheek, small round gold earrings, plain white cotton dress under a light grey knitted cardigan, sits in a simple old wheelchair, and CAIO at 56: a sturdy man, warm brown skin, short curly salt-and-pepper hair, short grey beard, tired kind eyes, dark navy linen shirt with rolled sleeves over a white t-shirt, beige trousers, stands beside her with one hand on her shoulder. Both look up at the long narrow stairway of old grey stone steps that climbs straight up the steep green hill to one small wind-bent tree at the very top. The stairway fills the picture and looks endless. The wheelchair stands right before the first step.",
+  "refs": [
+   "quadros/ficha/c-dora85.png",
+   "quadros/ficha/c-caio56.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C02.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nClose-up, front view, soft overcast light: DORA at 85: very small and thin, warm brown skin with deep soft wrinkles, short snow-white curly hair, a small beauty mark on her left cheek, small round gold earrings, plain white cotton dress under a light grey knitted cardigan, looks up past the camera toward the top of the hill, eyes bright with longing. Behind her, out of focus, a man's hand in a dark navy sleeve rests on the handle of the wheelchair.",
+  "refs": [
+   "quadros/ficha/c-dora85.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C03.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nClose-up, three-quarter view, soft overcast light: CAIO at 56: a sturdy man, warm brown skin, short curly salt-and-pepper hair, short grey beard, tired kind eyes, dark navy linen shirt with rolled sleeves over a white t-shirt, beige trousers, looks down at someone out of the picture, moved. Behind him, out of focus, the grey stone steps going up.",
+  "refs": [
+   "quadros/ficha/c-caio56.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C04.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nPoint of view of a standing adult looking down, high angle, bright sunny day, the child in the exact centre of the picture: CAIO at 3: a small boy, warm brown skin, big loose black curls, round cheeks, white t-shirt, dark navy shorts, barefoot, stands on the first grey stone step, looks straight up into the camera with a huge hopeful smile and lifts BOTH arms high toward the camera, asking to be picked up. the small hand-knitted bright yellow blanket with a scalloped edge hangs around his shoulders. Green grass around the step.",
+  "refs": [
+   "quadros/ficha/c-caio3.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C05.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nMedium shot from the front, slightly low angle, bright sunny windy day: DORA at 30: warm brown skin, long black curly hair loosely tied back, thick expressive eyebrows, a small beauty mark on her left cheek, small round gold earrings, slim strong arms, plain white cotton dress, climbs the grey stone stairway toward the camera carrying CAIO at 3: a small boy, warm brown skin, big loose black curls, round cheeks, white t-shirt, dark navy shorts, barefoot, in her arms, wrapped in the small hand-knitted bright yellow blanket with a scalloped edge. His head rests on her shoulder and one small hand is in her curls. Below them, out of focus, the stairs, green grass and white village houses.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-caio3.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C06.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nWide shot from behind at the top of the hill, bright clear day: DORA at 30: warm brown skin, long black curly hair loosely tied back, thick expressive eyebrows, a small beauty mark on her left cheek, small round gold earrings, slim strong arms, plain white cotton dress, stands in the centre with CAIO at 3: a small boy, warm brown skin, big loose black curls, round cheeks, white t-shirt, dark navy shorts, barefoot, sitting on her arm; both are seen from behind. the small hand-knitted bright yellow blanket with a scalloped edge is around the boy and flies in the wind like a flag. The small wind-bent tree is at the right, the low stone bench at the left. In front of them the immense silver-blue sea.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-caio3.png",
+   "quadros/ficha/c-alto.png"
+  ]
+ },
+ {
+  "saida": "quadros/C07.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nNight, heavy rain, an empty village street with wet cobblestones and one cold white street lamp: the same woman, DORA at 30, soaked black curly hair, wearing a heavy, opaque, buttoned dark grey wool coat down to the knees over her white dress, runs toward the camera holding CAIO at 3: a small boy, warm brown skin, big loose black curls, round cheeks, white t-shirt, dark navy shorts, barefoot, feverish and asleep, tightly wrapped in the small hand-knitted bright yellow blanket with a scalloped edge, her hand protecting his head. Fear and determination in her eyes. Medium-wide shot.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-caio3.png"
+  ]
+ },
+ {
+  "saida": "quadros/C08.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nBright sunny day, halfway up the grey stone stairway, seen from a few steps above, looking slightly down the stairs, medium shot: the same woman, DORA, now 36, white cotton dress, black curly hair tied back, stands facing the camera, out of breath and smiling, and lowers CAIO at 9: a skinny boy with long legs, warm brown skin, short black curls, white t-shirt, dark navy shorts, worn leather sandals, onto the stone step in front of her, holding him by the waist. He is already too big for her arms: his sandals are just touching the stone and his arms are still around her neck, so we see his back and her face over his shoulder. the small hand-knitted bright yellow blanket with a scalloped edge hangs over her shoulder. Below them the stairs go down to the green valley.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-caio9.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C09.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nMedium close-up, front view, halfway up the stairs, bright windy day: the same woman, DORA, now 36, white cotton dress, black curly hair tied back, alone, looks up toward the top of the stairs. Her arms are still half open and curved in the shape of holding a child, but they are EMPTY; the small hand-knitted bright yellow blanket with a scalloped edge hangs from one hand. A smile that is just starting to fade.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C10.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nWide shot, pale morning, on the dirt road at the foot of the green hill with the stone stairway: the same woman, DORA, now 47, the first grey streaks in her tied-back black curls, white cotton dress, seen from behind in three-quarter view, stands alone in the middle of the road holding the small hand-knitted bright yellow blanket with a scalloped edge, folded, against her chest. Ahead of her an old small white bus is driving away and a young man's arm in a dark navy sleeve waves from a window.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C11.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nWide symmetrical shot from behind at the top of the hill, summer, clear light: the same woman, DORA, now 58, dark grey curly hair, white cotton dress, sits ALONE on the low stone bench beside the wind-bent tree full of green leaves, looking at the sea and at the empty road along the shore. The place beside her on the bench is empty and the small hand-knitted bright yellow blanket with a scalloped edge lies there, folded.",
+  "refs": [
+   "quadros/ficha/c-dora30.png",
+   "quadros/ficha/c-alto.png"
+  ]
+ },
+ {
+  "saida": "quadros/C13.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nSoft overcast light, foot of the stairs, medium two-shot in profile: CAIO at 56: a sturdy man, warm brown skin, short curly salt-and-pepper hair, short grey beard, tired kind eyes, dark navy linen shirt with rolled sleeves over a white t-shirt, beige trousers, kneels on one knee in front of the wheelchair and puts the small hand-knitted bright yellow blanket with a scalloped edge, old and worn, around the shoulders of DORA at 85: very small and thin, warm brown skin with deep soft wrinkles, short snow-white curly hair, a small beauty mark on her left cheek, small round gold earrings, plain white cotton dress under a light grey knitted cardigan, who sits in the wheelchair. She looks down at the blanket, touched, remembering. The first grey stone steps behind them.",
+  "refs": [
+   "quadros/ficha/c-caio56.png",
+   "quadros/ficha/c-dora85.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C15.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nMedium shot, side view, foot of the stairs, soft overcast light: CAIO at 56: a sturdy man, warm brown skin, short curly salt-and-pepper hair, short grey beard, tired kind eyes, dark navy linen shirt with rolled sleeves over a white t-shirt, beige trousers, has just lifted DORA at 85: very small and thin, warm brown skin with deep soft wrinkles, short snow-white curly hair, a small beauty mark on her left cheek, small round gold earrings, plain white cotton dress under a light grey knitted cardigan, out of the wheelchair and holds her in both arms like a child, the small hand-knitted bright yellow blanket with a scalloped edge around her. She is tiny. Her arms are around his neck and her white head rests on his shoulder. He looks at her, stunned by how light she is, his eyes wet. The empty wheelchair stands beside them.",
+  "refs": [
+   "quadros/ficha/c-caio56.png",
+   "quadros/ficha/c-dora85.png",
+   "quadros/ficha/c-escada.png"
+  ]
+ },
+ {
+  "saida": "quadros/C16.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nWide low-angle shot from the foot of the hill: in the foreground at the left, large and slightly out of focus, the EMPTY wheelchair. Beyond it, seen from behind, the man with salt-and-pepper curls and dark navy shirt climbs the long narrow stairway of old grey stone steps that climbs straight up the steep green hill to one small wind-bent tree at the very top, carrying the tiny white-haired old woman in his arms, the small hand-knitted bright yellow blanket with a scalloped edge trailing in the wind. Above the hill the clouds are opening and the first clean sunlight comes through.",
+  "refs": [
+   "quadros/ficha/c-escada.png",
+   "quadros/ficha/c-caio56.png",
+   "quadros/ficha/c-dora85.png"
+  ]
+ }
+]

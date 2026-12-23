@@ -1,0 +1,156 @@
+{
+ "filme": "colo",
+ "musica": "with-these-hands.mp3",
+ "motor": "magnific",
+ "alvo": -35,
+ "musicas": [
+  {
+   "de": 39.2,
+   "ini": 0,
+   "dur": 93.2,
+   "entra": 1.0,
+   "sai": 3.5,
+   "ganho": 1.0
+  }
+ ],
+ "itens": [
+  {
+   "id": "C01",
+   "dur": 5.6,
+   "de": 0.2,
+   "entra_preto": 0.8,
+   "amb": "vento"
+  },
+  {
+   "id": "C02",
+   "dur": 4.0,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C03",
+   "dur": 3.6,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C04",
+   "dur": 4.2,
+   "de": 0.2,
+   "funde": 0.8,
+   "amb": "vento",
+   "alvo": -30
+  },
+  {
+   "id": "C05",
+   "dur": 4.4,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C06",
+   "dur": 4.8,
+   "de": 0.2,
+   "amb": "mar",
+   "amb_g": 0.09,
+   "alvo": -33
+  },
+  {
+   "id": "C07",
+   "dur": 3.8,
+   "de": 0.2,
+   "amb": "chuva",
+   "amb_g": 0.1,
+   "alvo": -29
+  },
+  {
+   "id": "C08",
+   "dur": 5.0,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C09",
+   "dur": 5.4,
+   "de": 0.5,
+   "amb": "vento",
+   "som": false,
+   "amb_g": 0.05
+  },
+  {
+   "id": "C10",
+   "dur": 4.6,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C11",
+   "dur": 3.8,
+   "de": 0,
+   "amb": "mar"
+  },
+  {
+   "id": "C12",
+   "dur": 4.0,
+   "de": 0.2,
+   "funde": 1.2,
+   "amb": "mar"
+  },
+  {
+   "id": "C13",
+   "dur": 4.4,
+   "de": 0.5,
+   "funde": 0.6,
+   "amb": "vento",
+   "som": [
+    "magnific"
+   ]
+  },
+  {
+   "id": "C14",
+   "dur": 4.4,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C15",
+   "dur": 4.6,
+   "de": 0.2,
+   "amb": "vento",
+   "de@agnes": 0
+  },
+  {
+   "id": "C16",
+   "dur": 5.2,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C17",
+   "dur": 4.4,
+   "de": 0.2,
+   "amb": "vento"
+  },
+  {
+   "id": "C18",
+   "dur": 5.2,
+   "de": 0.2,
+   "amb": "mar",
+   "amb_g": 0.09,
+   "alvo": -32
+  },
+  {
+   "id": "C19",
+   "dur": 5.8,
+   "de": 0.2,
+   "amb": "mar",
+   "amb_g": 0.1,
+   "alvo": -30
+  },
+  {
+   "id": "UC",
+   "dur": 6.0,
+   "funde": 0.8
+  }
+ ]
+}

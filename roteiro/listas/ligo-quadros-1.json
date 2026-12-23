@@ -1,0 +1,126 @@
+[
+ {
+  "saida": "quadros/L01.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nSymmetrical medium-wide shot in the small living room of an old country house: white walls, grey wooden floor, one worn grey armchair and, beside it, a small round wooden table with ONE old cobalt-blue rotary telephone with a coiled cord; a window with a light white curtain. Clear daylight from the window. ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, sits very upright on the edge of the worn grey armchair, hands on his knees, hair freshly combed, looking at the cobalt-blue telephone on the table beside him, waiting, hopeful like a boy.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L02.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nClose shot, clear daylight: ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, holds the blue receiver at his ear while one old finger turns the dial of the cobalt-blue rotary telephone. A small hopeful smile under the white moustache.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L03.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nEvening, a modern glass office high above a grey city, everyone else has gone home, empty dark desks behind, cold neutral light: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, charcoal blazer over a white blouse, a cobalt-blue silk scarf around her neck, sits at a desk in front of an open laptop, tired, papers around her. Beside her hand her mobile phone lights up with a plain cobalt-blue glow and she looks at it from the corner of her eye. The screens show only plain light, no text and no icons.",
+  "refs": [
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L05.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nMedium close-up in the living room, late light behind the white curtain: ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, sits in the worn grey armchair with the blue receiver at his ear. His hopeful smile is just beginning to fade.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L06.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nMedium shot from the front in the living room: ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, bends over an open notebook on his knees and draws in it with a cobalt-blue pencil, with a small tender smile. We see only the grey cover of the notebook, never the pages. The blue telephone is silent on the table beside him.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L07.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nNight, heavy rain, inside a car stopped in city traffic, seen from the passenger side: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, charcoal blazer over a white blouse, a cobalt-blue silk scarf around her neck, sits at the wheel, tired. Out-of-focus white city lights on the wet windows. In the foreground, on the empty passenger seat, her mobile phone glows plain cobalt blue and lights her face.",
+  "refs": [
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L08.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nNight in the living room, one small lamp with neutral white light, rain on the dark window: ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, sleeps sitting in the worn grey armchair, a closed grey notebook on his lap, a cobalt-blue pencil between his fingers, and his other hand resting on the cobalt-blue telephone.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L09.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nLate at night, a dark modern bedroom: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a plain light grey sweater, sits on the edge of her bed, exhausted. On the night table her mobile phone glows plain cobalt blue and lights her face. Her hand has stopped in the air halfway to it.",
+  "refs": [
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L10.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nWide shot at night in a violent storm, nobody in it: a small white country house with a grey roof, one tall wooden telephone pole in the yard with ONE cobalt-blue wire running to the house, one big tree and a wooden bench under it. The pole leans, the blue wire whips in the wind, the tree bends, the rain falls in sheets. One single window of the house is lit. The sky is lit white by a flash of lightning.",
+  "refs": [
+   "quadros/ficha/l-quintal.png"
+  ]
+ },
+ {
+  "saida": "quadros/L11.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nGrey rainy morning, a modern white kitchen: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a plain light grey sweater, sits at the table with a cup of coffee, her mobile phone lying dark and silent in front of her. She looks at it, waiting. A cobalt-blue silk scarf hangs on the back of the next chair.",
+  "refs": [
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L13.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nGrey rainy light, nobody in the picture: the small living room of an old country house: white walls, grey wooden floor, one worn grey armchair and, beside it, a small round wooden table with ONE old cobalt-blue rotary telephone with a coiled cord; a window with a light white curtain. The armchair is EMPTY. The blue telephone stands silent with its receiver in place. The window is open, the wet white curtain blows into the room, there are wet leaves and a puddle on the floor, and one old slipper lies alone in front of the armchair.",
+  "refs": [
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L14.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nWide shot from behind, heavy rain, grey daylight: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a dark grey raincoat over a light grey sweater, a cobalt-blue silk scarf around her neck, soaked by the rain, runs along a muddy path toward the front door of the small white country house with a grey roof. The scarf flies behind her. The front door is ajar. At the left edge her car stands with its door open. Framed so that only the house, the tree, the path and the car are in the picture: NO telephone pole and NO wire anywhere.",
+  "refs": [
+   "quadros/ficha/l-quintal.png",
+   "quadros/ficha/l-hel.png"
+  ]
+ },
+ {
+  "saida": "quadros/L16.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nOver-the-shoulder close shot, grey window light: the wet hands of a woman in a dark grey raincoat hold the open notebook with cream pages. Both pages are filled with the simple, tender cobalt-blue pencil drawings of the reference: a tree in blossom, a bird on its nest, a steaming pot, and in every drawing the same old man with a big moustache beside the same woman with round glasses. Part of her hair with the silver streak at the left border. No writing at all.",
+  "refs": [
+   "quadros/ficha/l-caderno.png",
+   "quadros/ficha/l-hel.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L17.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nClose-up, front view, grey light: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, a dark grey raincoat over a light grey sweater, a cobalt-blue silk scarf around her neck, soaked by the rain, kneels beside the empty grey armchair and holds the open notebook against her chest, crying silently, her glasses wet.",
+  "refs": [
+   "quadros/ficha/l-hel.png",
+   "quadros/ficha/l-sala.png"
+  ]
+ },
+ {
+  "saida": "quadros/L19.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nMedium shot, front view, bright clean light after the storm: ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, soaked, white hair in disorder, wet shirt and vest, stands in the muddy yard beside the fallen wooden telephone pole. In each hand he holds one end of the broken cobalt-blue wire and he presses the two ends together in front of his chest with all his strength, stubborn and hopeful, looking past the camera toward the house.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-quintal.png"
+  ]
+ },
+ {
+  "saida": "quadros/L21.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nClear sunny day, medium-wide shot: on the wooden bench under the big tree, now covered with white blossoms, ANTONIO, 84: thin, light olive weathered skin with deep wrinkles, white hair neatly combed back, big white moustache, large ears, white shirt buttoned to the neck, grey knitted vest, dark trousers, and HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, light grey sweater, sit side by side, laughing, with the open notebook of blue pencil drawings on their laps. The cobalt-blue silk scarf is now around HIS neck. The old cobalt-blue telephone stands on the grass beside the bench, not connected to anything. White petals fall.",
+  "refs": [
+   "quadros/ficha/l-ant.png",
+   "quadros/ficha/l-hel.png",
+   "quadros/ficha/l-quintal.png"
+  ]
+ }
+]

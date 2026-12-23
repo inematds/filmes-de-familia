@@ -1,0 +1,16 @@
+[
+ {
+  "saida": "quadros/ficha/l-hel.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nCharacter portrait, three-quarter view, waist up, plain soft grey background, even light: HELENA, 56: light olive skin, chin-length dark hair with one wide silver streak at the front, thin round glasses, charcoal blazer over a white blouse, a cobalt-blue silk scarf around her neck. She has the same eyes and the same nose as the old man in the reference picture: she is his daughter. Tired, intelligent, kind expression.",
+  "refs": [
+   "quadros/ficha/l-ant.png"
+  ]
+ },
+ {
+  "saida": "quadros/ficha/l-quintal.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, wool and paper detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A quiet world of chalk white, grey wood and muted grey-green, in which the only strongly saturated colour is COBALT BLUE: the old rotary telephone, its wire, the scarf and the pencil. Not sepia, no amber wash, no golden filter. Every screen is blank. One clear subject, strong silhouette.\n\nPlace study, nobody in it, clear neutral daylight, seen from the road: a small white country house with a grey roof, one tall wooden telephone pole in the yard with ONE cobalt-blue wire running to the house, one big tree and a wooden bench under it. Low green-grey hills behind.",
+  "refs": [
+   "quadros/ficha/l-sala.png"
+  ]
+ }
+]

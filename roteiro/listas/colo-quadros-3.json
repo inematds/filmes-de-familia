@@ -1,0 +1,11 @@
+[
+ {
+  "saida": "quadros/C19.png",
+  "prompt": "STYLE: original theatrical 3D animated feature film, sophisticated stylization, slightly large eyes, believable proportions, real skin, hair, linen and wool detail, skin translucency. Anamorphic lens, shallow depth of field, clean neutral whites, deep clean blacks. A calm natural world of chalk white, stone grey and muted green, in which the only strongly saturated colour is YELLOW: one small hand-knitted blanket. Not sepia, no amber wash, no golden filter. One clear subject, strong silhouette.\n\nClose-up, front view, at the top of the green hill, seen from the side of the sea, both faces very close and lit by clean bright light: CAIO at 56: a sturdy man, warm brown skin, short curly salt-and-pepper hair, short grey beard, tired kind eyes, dark navy linen shirt with rolled sleeves over a white t-shirt, beige trousers, holds his mother in his arms and looks straight ahead over the camera at the sea, amazed. DORA at 85: very small and thin, warm brown skin with deep soft wrinkles, short snow-white curly hair, a small beauty mark on her left cheek, small round gold earrings, plain white cotton dress under a light grey knitted cardigan, does NOT look at the sea: she looks only at his face, with endless tenderness, her thin hand starting to touch his grey beard. the small hand-knitted bright yellow blanket with a scalloped edge around them. Behind them, out of focus: only the green grass of the hilltop, the old wind-bent tree and the open sky. No rocks, no cliffs, no water behind them.",
+  "refs": [
+   "quadros/ficha/c-caio56.png",
+   "quadros/ficha/c-dora85.png",
+   "quadros/C18.png"
+  ]
+ }
+]

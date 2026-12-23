@@ -1,0 +1,72 @@
+{
+ "en": {
+  "fio": {
+   "F01": "Today Grandma forgot my name.",
+   "F05": "So I made a path for her.",
+   "F10": "I ran out of yarn.",
+   "F16": "She didn’t remember my name.",
+   "F17": "But her hands remembered me.",
+   "UF": "Love leaves a thread behind."
+  },
+  "colo": {
+   "C01": "My mom wanted to see the ocean one more time.",
+   "C04": "When I asked her to pick me up, she never said no.",
+   "C07": "Even in the middle of the night. Even in the rain.",
+   "C08": "One day she put me down.",
+   "C09": "It was the last time. Nobody told me.",
+   "C10": "I went off to live my life.",
+   "C11": "She kept going up to wait for me.",
+   "C15": "She was so light.",
+   "C19": "She didn’t even look at the ocean.",
+   "UC": "The one who carried you all your life needs to be held, too."
+  },
+  "ligo": {
+   "L01": "Every Sunday, my dad waits for the phone to ring.",
+   "L04": "I’ll call later.",
+   "L07": "I’ll call later.",
+   "L09": "I’ll call tomorrow.",
+   "L11": "That Sunday, he didn’t call.",
+   "L13": "And no one picked up.",
+   "L16": "Every call I didn’t answer became a drawing.",
+   "L19": "He was holding the phone line in his hands.",
+   "L20": "In case I called.",
+   "L21": "Now I go every Sunday.",
+   "UL": "Someone’s holding the line for you. Call today."
+  }
+ },
+ "es": {
+  "fio": {
+   "F01": "Hoy la abuela se olvidó de mi nombre.",
+   "F05": "Entonces le hice un camino.",
+   "F10": "Se acabó el hilo.",
+   "F16": "No se acordó de mi nombre.",
+   "F17": "Pero sus manos sí se acordaron de mí.",
+   "UF": "Quien ama deja un hilo."
+  },
+  "colo": {
+   "C01": "Mi mamá quería ver el mar una vez más.",
+   "C04": "Cuando le pedía que me cargara, nunca decía que no.",
+   "C07": "Ni de madrugada ni bajo la lluvia.",
+   "C08": "Un día me puso en el suelo.",
+   "C09": "Fue la última vez. Nadie avisó.",
+   "C10": "Me fui a hacer mi vida.",
+   "C11": "Ella siguió subiendo a esperarme.",
+   "C15": "Pesaba tan poquito.",
+   "C19": "Ni siquiera miró el mar.",
+   "UC": "Quien te cargó toda la vida también necesita que lo tomen en brazos."
+  },
+  "ligo": {
+   "L01": "Cada domingo mi papá espera que suene el teléfono.",
+   "L04": "Después lo llamo.",
+   "L07": "Después lo llamo.",
+   "L09": "Mañana lo llamo.",
+   "L11": "Ese domingo él no llamó.",
+   "L13": "Y nadie contestó.",
+   "L16": "Cada llamada que no contesté se volvió un dibujo.",
+   "L19": "Tenía la línea del teléfono entre las manos.",
+   "L20": "Por si yo llamaba.",
+   "L21": "Ahora voy todos los domingos.",
+   "UL": "Alguien sigue sosteniendo la línea por ti. Llama hoy."
+  }
+ }
+}
