@@ -19,6 +19,8 @@ ainda não rodou.
 
 Guia completo, com os três filmes inteiros, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
 
+🎬 No YouTube: [O Fio Vermelho, versão do HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo, versão do Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versão do Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo, versão do Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versão do Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8)
+
 - Construir do zero, da pasta vazia ao filme: [PLAYBOOK.md](PLAYBOOK.md)
 - As cenas dos nossos filmes: [roteiro/](roteiro/) (conta o final dos três)
 - Todos os números medidos: [docs/DADOS.md](docs/DADOS.md) (também conta o final)

@@ -19,6 +19,8 @@ hasn't been run yet.
 
 The full guide includes all three films, images from each step, and a comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
 
+🎬 On YouTube: [O Fio Vermelho (The Red Thread), HappyWan version](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo (In Her Arms), Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo (I’ll Call Later), Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8)
+
 - Build from scratch, from an empty folder to a finished film: [PLAYBOOK.md](PLAYBOOK.en.md)
 - Scenes from our films: [roteiro/](roteiro/) (spoils all three endings)
 - All the numbers we measured: [docs/DADOS.md](docs/DADOS.md) (in Portuguese; also contains spoilers)

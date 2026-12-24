@@ -19,6 +19,8 @@ todavía no se ha probado.
 
 Guía completa con las tres películas, imágenes de cada etapa y una comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
 
+🎬 En YouTube: [O Fio Vermelho (El hilo rojo), versión de HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (En brazos), versión de Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo (En brazos), versión de Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (Después lo llamo), versión de Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo (Después lo llamo), versión de Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8)
+
 - Crea tu película desde cero, empezando con una carpeta vacía: [PLAYBOOK.md](PLAYBOOK.es.md)
 - Las escenas de nuestras películas: [roteiro/](roteiro/) (revela el final de las tres)
 - Todas las mediciones: [docs/DADOS.md](docs/DADOS.md) (en portugués; también revela el final)
