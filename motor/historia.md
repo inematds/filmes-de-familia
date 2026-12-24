@@ -38,7 +38,7 @@ A história não pode precisar de carta, diário, bilhete, placa, calendário, t
 
 ## 3. As frases da tela
 
-De 6 a 9 no filme inteiro, cada uma com até 42 letras (com "|" quebra em duas linhas, use pouco).
+De 6 a 9 num filme de 90 segundos, cada uma com até 42 letras (com "|" quebra em duas linhas, use pouco).
 
 - **Um narrador só,** do começo ao fim, com um motivo para contar. Fala como quem conta na cozinha, em voz baixa.
 - **A frase diz o que a imagem não pode mostrar:** quanto tempo passou, o que ninguém sabia, o que alguém dizia. A imagem mostra o que a frase não diz. Vale muito a frase que a imagem desmente: ele diz que está tudo bem, e a gente vê que não está.

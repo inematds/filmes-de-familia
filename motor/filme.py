@@ -261,6 +261,7 @@ class Filme:
         if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nNota do leitor da IA: {s.E['leitor']['nota']:g}".replace(".", ",") if s.E.get("leitor") else ""))
         print(f"\nPronto: {e}. Olhe {s.P}/{onde}\n{OLHE[e]}\n")
         if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'conte a ' + L[-1]['titulo'] + chr(34))}\n")
+        if e in ("fichas", "quadros", "clipes"): print(f"Segunda opinião, da IA: {comando('olha', s.nome)}")
         if e != "filme": print(f"Está bom?   {comando('segue', s.nome)}" + (" --gerador agnes   (ou --gerador magnific, que mostra o preço antes)" if e == "ensaio" and not g else ""))
         print(f"Mudar algo? {comando('refaz', s.nome, 'historia' if e == 'historia' else 'c-…' if e == 'fichas' else 'C04', chr(34) + 'o que mudar' + chr(34))}")
 

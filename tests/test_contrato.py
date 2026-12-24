@@ -50,6 +50,11 @@ class Conferencia(unittest.TestCase):
         c = {"quadro": "{CAIO3} beside {DORA30|the same woman}", "espelho": "C04", "lugar": "c-alto"}
         self.assertEqual(contrato.refs(EXEMPLO, c), ["C04", "c-caio3", "c-dora30", "c-alto"])
 
+    def test_contas_que_o_motor_acerta_sozinho(self):
+        F = copy.deepcopy(EXEMPLO); F["cenas"][3].update(tela=3.2, frase={"ini": 1.2, "texto": "Quando eu pedia colo, ela nunca dizia não. Nem de noite."}); F["cenas"][15]["tela"] = 1.0
+        for c in F["cenas"]: c["tela"] = round(c["tela"] * .85, 1)
+        contrato.acerta(F, 93); self.assertEqual(contrato.valida(F, 93), []); self.assertEqual(F["cenas"][3]["frase"]["texto"], "Quando eu pedia colo, ela nunca dizia não.|Nem de noite."); self.assertEqual(contrato.acerta(copy.deepcopy(EXEMPLO), 93), EXEMPLO)
+
     def test_segundos_pedidos_cobrem_a_fusao(self):
         F = copy.deepcopy(EXEMPLO); F["cenas"][4].update(tela=5.0); F["cenas"][5].update(entra="funde")
         self.assertEqual(contrato.segundos(F)["C05"], 6)                  # 0,2 de folga + 5,0 na tela + 0,8 da fusão seguinte

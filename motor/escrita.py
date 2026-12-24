@@ -18,7 +18,7 @@ def exemplo():
 def pedido(assunto, segundos, ideia=None):
     musicas = "\n".join(f"- `{m['arquivo']}`: {m['clima']}" for m in contrato.MUSICAS)
     return ((AQUI / "historia.md").read_text(encoding="utf-8") + f"\n## 7. As músicas\n\n{musicas}\n\n## 8. Um pedaço de outro filme, só para ver o formato\n\nNão reaproveite pessoa, lugar, gesto nem objeto dele.\n\n```json\n{exemplo()}\n```\n"
-            + f"\n## O assunto\n\n{assunto}\n\nO filme inteiro tem {segundos} segundos: as cenas somam {segundos - 6:.0f} e o cartão final, 6. São de {segundos / 5.6:.0f} a {segundos / 4.6:.0f} cenas.\n"
+            + f"\n## O assunto\n\n{assunto}\n\nO filme inteiro tem {segundos} segundos: as cenas somam {segundos - 6:.0f} e o cartão final, 6. São de {segundos / 5.6:.0f} a {segundos / 4.6:.0f} cenas e de {segundos / 15:.0f} a {segundos / 10:.0f} frases.\n"
             + (f"\n## A ideia escolhida\n\n{conta(ideia)}\n" if ideia else ""))
 
 
@@ -27,9 +27,9 @@ def conta(i):
     return "\n".join([f"**{i['titulo']}.** {i['historia']}", f"O gesto: {i['gesto']}", f"No corpo: {i['corpo']}", f"Para guardar na cabeça: {'; '.join(i['pecas'])}.", f"A última frase: \"{i['ultima']}\"", f"A ferida: {i['ferida']}"])
 
 
-def arruma(F, assunto):
-    """O que o motor sabe melhor que a IA: o assunto como foi dito e os campos de ajuste, que só nascem depois de ver."""
-    F["assunto"] = assunto
+def arruma(F, assunto, segundos=None):
+    """O que o motor sabe melhor que a IA: o assunto como foi dito, as contas de tempo e os campos de ajuste, que só nascem depois de ver."""
+    F["assunto"] = assunto; contrato.acerta(F, segundos)
     for c in F.get("cenas") or []:
         for k in ("ajuste", "refs", "seg"): c.pop(k, None)
     return F
@@ -70,7 +70,7 @@ def plateia(opcoes, pasta, nome, votos=3):
 def historia(assunto, segundos, pasta, avisa=print):
     """Oito ideias; a plateia escolhe três; as três viram história; a plateia escolhe uma; um leitor frio critica e ela é reescrita,
     enquanto a versão nova ganhar da antiga. Devolve (filme, crítica). Tudo fica em versoes/: se a IA parar no meio, rodar de novo continua dali."""
-    V = Path(pasta) / "versoes"; V.mkdir(parents=True, exist_ok=True); certo = lambda F: contrato.valida(arruma(F, assunto), segundos)
+    V = Path(pasta) / "versoes"; V.mkdir(parents=True, exist_ok=True); certo = lambda F: contrato.valida(arruma(F, assunto, segundos), segundos)
     def guardado(nome, faz):
         arq = V / f"{nome}.json"
         if not arq.exists(): o = faz(); arq.write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -125,7 +125,7 @@ Escreva o filme de novo, com esse pedido atendido por inteiro. O que ele não cr
 
 {json.dumps({k: v for k, v in F.items() if k != "nome"}, ensure_ascii=False)}
 """ + "".join(f"\n{x}" for x in (["As ideias que nasceram deste assunto. Se ele escolheu uma delas, conte essa, inteira, no lugar da atual:\n"] + [conta(i) + "\n" for i in outras(pasta)] if outras(pasta) else []))
-    N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"]), segundos), avisa=avisa); return N, critica(N, pasta, f"critica-dono{n}")
+    N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"], segundos), segundos), avisa=avisa); return N, critica(N, pasta, f"critica-dono{n}")
 
 
 def muda(F, alvo, pedido_dono, pasta, imagens=(), so=None):

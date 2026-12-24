@@ -26,8 +26,11 @@ def citadas(F, t):
 
 
 def refs(F, c):
-    """Espelho sempre primeiro, pessoas no meio, lugar por último: o pedido fala em "first" e "last reference picture"."""
-    return c.get("refs") or list(dict.fromkeys(x for x in (c.get("espelho"), *citadas(F, c["quadro"]), c.get("lugar")) if x))
+    """Espelho sempre primeiro, pessoas no meio, lugar por último: o pedido fala em "first" e "last reference picture".
+    No máximo 4 imagens: numa cena-espelho cheia o lugar sai, porque já está no desenho que ela repete."""
+    if c.get("refs"): return c["refs"]
+    R = list(dict.fromkeys(x for x in (c.get("espelho"), *citadas(F, c["quadro"]), c.get("lugar")) if x))
+    return [r for r in R if r != c.get("lugar")] if len(R) > 4 and c.get("espelho") else R
 
 
 def itens(F):
@@ -114,7 +117,7 @@ def _valida(F, alvo, e):
     if not any(not f.get("pessoa") for f in fichas): e("fichas: falta a ficha do lugar (sem pessoa)")
     # cenas
     if cs != [f"C{n:02d}" for n in range(1, len(C) + 1)]: e("cenas: os ids são C01, C02, C03… em ordem, sem pular")
-    if alvo and not alvo / 6.2 <= len(C) + 1 <= alvo / 3.9 + 1: e(f"{len(C)} cenas para {alvo} s: use de {math.ceil(alvo / 5.6)} a {int(alvo / 4.2)}")
+    if alvo and not alvo / 6.2 <= len(C) + 1 <= alvo / 3.9 + 1: e(f"{len(C)} cenas para {alvo} s: use de {alvo / 5.6:.0f} a {alvo / 4.6:.0f}")
     for n, c in enumerate(C):
         i = c["id"]; q = c.get("frase")
         for k in ("ve", "quadro", "movimento"):
@@ -136,7 +139,7 @@ def _valida(F, alvo, e):
     if F["virada"] not in cs or F["auge"] not in cs or cs.index(F["virada"]) > cs.index(F["auge"]): e("virada e auge são cenas que existem, a virada antes do auge (ou a mesma)")
     elif C[cs.index(F["auge"])].get("frase"): e(f"{F['auge']}: o auge é só imagem, sem frase")
     nf = sum(bool(c.get("frase")) for c in C)
-    if alvo and not alvo / 20 <= nf <= alvo / 8.5: e(f"{nf} frases na tela: use de {math.ceil(alvo / 20)} a {int(alvo / 8.5)}")
+    if alvo and not alvo / 20 <= nf <= alvo / 8.5: e(f"{nf} frases na tela: use de {alvo / 15:.0f} a {alvo / 10:.0f}")
     if alvo and not alvo * .9 <= dura(F) <= alvo * 1.1: e(f"o filme soma {dura(F):.0f} s com o cartão de {CARTAO:.0f} s; o pedido é {alvo} (de {alvo * .9:.0f} a {alvo * 1.1:.0f})")
     try: listas.rodadas([{"id": f["id"], "refs": f.get("de", [])} for f in fichas]); listas.rodadas([{"id": c["id"], "refs": refs(F, c)} for c in C], ids)
     except SystemExit as x: e(str(x))
@@ -154,8 +157,30 @@ def _marcas(F, t, onde, e):
     if "{" in MARCA.sub("", t) or "}" in MARCA.sub("", t): e(f"{onde}: chave aberta ou aninhada; use {{NOME}} ou {{NOME|outras palavras em inglês}}")
 
 
+def leitura_s(s): return round(.5 + len(s) / 14, 1)          # segundos para ler com calma: meio, mais um para cada 14 letras
+
+
+def acerta(F, alvo=None):
+    """Conta de máquina, que não vale uma volta da IA: quebra frase comprida em duas linhas, dá tempo de ler e ajusta a duração do filme."""
+    for c in F.get("cenas") or []:
+        q = c.get("frase")
+        if not (isinstance(q, dict) and isinstance(q.get("texto"), str) and isinstance(q.get("ini"), (int, float)) and isinstance(c.get("tela"), (int, float))): continue
+        s = " ".join(q["texto"].split())
+        if "|" not in s and not telas.cabe(s):
+            cortes = [k for k, ch in enumerate(s) if ch == " " and telas.cabe(s[:k]) and telas.cabe(s[k + 1:])]
+            if cortes: k = min(cortes, key=lambda k: abs(k - len(s) / 2) - (30 if s[k - 1] in ".?!" else 8 if s[k - 1] in ",:;" else 0)); s = s[:k] + "|" + s[k + 1:]
+        q["texto"] = s; falta = leitura_s(s) - (c["tela"] - q["ini"])
+        if falta > 0: d = min(falta, max(0, q["ini"] - .4)); q["ini"] = round(q["ini"] - d, 1); c["tela"] = round(min(6.8, c["tela"] + falta - d), 1) if falta > d else c["tela"]
+    try: soma = sum(c["tela"] for c in F["cenas"]); quer = (alvo or 0) - CARTAO
+    except (KeyError, TypeError): return F
+    if alvo and not alvo * .92 <= soma + CARTAO <= alvo * 1.08 and .8 <= soma / quer <= 1.25:
+        z = quer / soma
+        for c in F["cenas"]: q = c.get("frase"); c["tela"] = round(min(6.8, max(3, c["tela"] * z, leitura_s(q["texto"]) + q["ini"] if isinstance(q, dict) else 0)), 1)
+    return F
+
+
 def _frase(i, q, tela, e):
-    s = q["texto"]; L = [x.strip() for x in s.split("|")]; n = len(s); precisa = round(.5 + n / 14, 1)
+    s = q["texto"]; L = [x.strip() for x in s.split("|")]; n = len(s); precisa = leitura_s(s)
     if len(L) > 2 or not all(telas.cabe(x) for x in L): e(f"{i}: a frase não cabe na tela; até 42 letras por linha, com | para quebrar em duas")
     if tela - q["ini"] < precisa - .05: e(f"{i}: a frase tem {n} letras e fica {tela - q['ini']:.1f} s na tela; para ler, precisa de {precisa} s: encurte a frase, faça entrar antes (ini) ou aumente tela")
     if "—" in s or "–" in s: e(f"{i}: frase sem travessão")
