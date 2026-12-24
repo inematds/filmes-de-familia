@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | `kit/agnes.py`: com a fila de vídeo cheia (503 `video_queue_full`), ele achava que o serviço estava fora e desistia de tudo | fila cheia é espera, como o 429; um teste confere | infra |
 | 2026-12-24 | desenho no Agnes: ele só segue duas referências, e nas cenas com três pessoas alguém ficava sem rosto certo | as pessoas viram uma folha só, e a segunda referência é o lugar ou a cena anterior; um teste confere | infra |
 | 2026-12-24 | desenho no Agnes: "mãos pretas de graxa" virou luva preta | o pedido diz mão nua, com pele e unha entre as manchas | prompt |
 | 2026-12-24 | desenho consertado por fora do motor: o `refaz` seguinte refez as cenas que usam aquele desenho como referência, por cima dos consertos | nada se perdeu, estavam em `antigo/`; depois de consertar por fora, marcar os desenhos com o pedido de agora antes de outro comando | infra |

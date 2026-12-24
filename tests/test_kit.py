@@ -91,6 +91,7 @@ class Agnes(unittest.TestCase):
         r, n, k = self.envia((401, {}), (200, {"task_id": "t"})); self.assertTrue(r.startswith("enviado")); self.assertEqual(k, ["OUTRA"])          # a outra chave continua
         r, n, _ = self.envia((503, {})); self.assertIn("não respondeu direito", r); self.assertEqual(n, 12)
         r, n, _ = self.envia(*[(429, {})] * 30, (200, {"task_id": "t"})); self.assertTrue(r.startswith("enviado")); self.assertEqual(n, 31)          # fila cheia é normal: espera a vez
+        r, n, _ = self.envia(*[(503, {"erro": '{"code":"video_queue_full"}'})] * 30, (200, {"task_id": "t"})); self.assertTrue(r.startswith("enviado")); self.assertEqual(n, 31)          # fila de vídeo cheia também
 
 
 class TresFilmes(unittest.TestCase):

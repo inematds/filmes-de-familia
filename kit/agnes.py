@@ -50,7 +50,7 @@ def envia(c, n):
         if st in (401, 403):
             if k in CHAVES: CHAVES.remove(k); print(f"o Agnes não aceitou a chave {k} ({st})", flush=True)
             continue
-        ruins = ruins + 1 if st != 429 else 0
+        ruins = ruins + 1 if st != 429 and "queue_full" not in str(r) else 0          # fila cheia não é serviço fora: espera a vez
         if ruins >= 12: FORA.append(sid); return sid, f"FALHOU o Agnes não respondeu direito em 12 tentativas ({st}): {str(r)[:160]}"
         if st == 400:
             cru(PASTA, f"{sid}-recusa", r); return sid, "RECUSADO " + str(r)[:300]
