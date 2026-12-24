@@ -58,7 +58,7 @@ português, e para. Daí em diante é uma etapa por vez, e nada anda sem você:
 | `segue <nome>` | o filme montado, o crédito da música e a lista do que deu errado |
 
 Todo comando começa com `python3 motor/filme.py`. Não gostou de alguma coisa? `refaz <nome> C04 "a mão está errada"` ou
-`refaz <nome> historia "conte a outra ideia"`: só o que mudou é feito de novo. `estado` diz onde cada filme parou.
+`refaz <nome> historia "quero esta: O portão"` (as outras ideias vêm no fim da história): só o que mudou é feito de novo. `estado` diz onde cada filme parou.
 
 - **Sem o nome do gerador, ele para no ensaio.** Não escolhe por você e não troca de serviço sozinho.
 - **No Magnific, mostra o preço e para.** Só gera com `--creditos` igual ou maior que o total.
@@ -113,6 +113,7 @@ As assinaturas ficam fora da conta.
 |---|---|---|
 | Python com OpenCV, NumPy e Pillow | letreiros, som e montagem | Python 3.12, OpenCV 5.0, NumPy 2.4, Pillow 10.2, em Linux |
 | ffmpeg | ler os clipes e gravar o filme | 6.1 |
+| Claude Code **ou** Codex, com assinatura | escrever, criticar e conferir a história, no motor | Claude Code 2.1. O caminho pelo Codex ainda não rodou de verdade |
 | Codex, com assinatura (o plano grátis do ChatGPT não inclui imagem no Codex) | desenhar fichas e quadros | codex-cli 0.179 |
 | Chave do Agnes **ou** Claude Code com o conector do Magnific | gerar os clipes | dezembro de 2026 |
 
