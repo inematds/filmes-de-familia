@@ -31,13 +31,13 @@ salen de Codex, de tu cuenta de ChatGPT: la IA te ayuda a conectar uno con el ot
 historia todavía no se ha probado. Completa la línea del tema y pega:
 
 ```text
-Lee el repositorio https://github.com/inematds/filmes-de-familia: el README y el archivo skills/filme-de-familia/SKILL.md. Explica en lenguaje sencillo qué hace el motor, qué necesito tener y cuánto cuesta. No instales nada, no crees ninguna cuenta y no gastes nada antes de mi sí.
+Lee el repositorio https://github.com/inematds/filmes-de-familia: el README y el archivo skills/filme-de-familia/SKILL.md. Explica en lenguaje sencillo qué hace el motor, qué necesito tener y cuánto cuesta. No instales, no crees cuentas y no gastes nada antes de mi sí.
 
 El tema de mi película, o el recuerdo que quiero contar: (escribe aquí)
 
-Después de mi sí, sigue el SKILL.md. Haz una etapa a la vez, muéstrame el resultado y espera mi sí en cada una: la historia, las fichas de personaje de las personas y de los lugares, los dibujos, el ensayo con la música, los clips y la película.
+Después de mi sí, sigue el SKILL.md. Haz una etapa a la vez, muéstrame el resultado y espera mi sí en cada una: la historia, las fichas de las personas y de los lugares, los dibujos, el ensayo con la música, los clips y la película.
 
-Antes de cualquier gasto, dime el servicio, la cantidad y el precio total, y espera mi sí. También vale para volver a intentarlo.
+Antes de cualquier gasto, dime el servicio, la cantidad y el precio total, y espera mi sí. También vale para los nuevos intentos.
 
 Al final, entrégame la película, el crédito de la música y la lista de lo que salió mal.
 ```

@@ -31,13 +31,13 @@ come from Codex, through your ChatGPT account: the AI helps connect the two. Onl
 story hasn't been tested yet on that path. Fill in the subject line and paste:
 
 ```text
-Read the repository https://github.com/inematds/filmes-de-familia: the README and the file skills/filme-de-familia/SKILL.md. Explain in plain language what the engine does, what I need to have, and how much it costs. Don't install anything, create any account, or spend anything before I say yes.
+Read the repository https://github.com/inematds/filmes-de-familia: the README and the file skills/filme-de-familia/SKILL.md. Explain in plain language what the engine does, what I need to have, and how much it costs. Do not install anything, create any account, or spend anything before I say yes.
 
 The subject of my film, or the memory I want to tell: (write here)
 
-After I say yes, follow SKILL.md. Do one step at a time, show me the result, and wait for my yes on each one: the story, the character sheets for the people and places, the drawings, the rehearsal with the music, the clips, and the film.
+After I say yes, follow SKILL.md. Do one step at a time, show me the result, and wait for my yes on each one: the story, the profile sheets for the people and places, the drawings, the rehearsal with the music, the clips, and the film.
 
-Before any spending, tell me the service, the quantity, and the total price, and wait for my yes. That goes for retries too.
+Before spending anything, tell me the service, the quantity, and the total price, and wait for my yes. This also applies to retries.
 
 At the end, give me the film, the music credit, and the list of what went wrong.
 ```
