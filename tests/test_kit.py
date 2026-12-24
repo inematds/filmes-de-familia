@@ -1,5 +1,5 @@
 """O kit: os três filmes continuam iguais e a falta de cota no Codex para tudo no primeiro aviso."""
-import contextlib, io, json, os, shutil, subprocess, sys, tempfile, unittest
+import contextlib, io, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import dubles
@@ -56,6 +56,15 @@ class Magnific(unittest.TestCase):
         self.assertEqual(x.exception.code, 3); self.assertNotIn("\ntotal:", tela.getvalue()); self.assertIn("não veio o preço de 6s", tela.getvalue()); tela = io.StringIO()
         with diz("cost: 550", "cost: 660"), contextlib.redirect_stdout(tela): magnific.custo(plano)
         self.assertIn("total: 1210.0", tela.getvalue())
+
+
+class ExemploDoEnv(unittest.TestCase):
+    def test_exemplo_do_env_sem_o_cerquilha(self):
+        """Quem tira o # de uma linha do .env.example recebe só o valor: comentário na mesma linha iria parar no cartão do filme."""
+        t = re.sub(r"(?m)^# (FILMES_\w+=)", r"\1", (RAIZ / ".env.example").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as T, mock.patch.dict(os.environ, clear=True):
+            (Path(T) / "env").write_text(t, encoding="utf-8"); opcoes(Path(T) / "env"); self.assertEqual({k: v for k, v in os.environ.items() if k.startswith("FILMES_")}, {"FILMES_ASSINATURA": "um filme da família Silva", "FILMES_IA": "claude", "FILMES_CLAUDE_PADRAO": "1"})
+            os.environ.clear(); (Path(T) / "env").write_text('FILMES_ASSINATURA=""\n', encoding="utf-8"); opcoes(Path(T) / "env"); self.assertEqual(os.environ["FILMES_ASSINATURA"], "")
 
 
 class Agnes(unittest.TestCase):

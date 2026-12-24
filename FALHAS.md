@@ -2,6 +2,9 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | guia em espanhol: o conserto do nome do filme trocou também duas falas da filha, "Después lo llamo." | o nome só vale em título; as falas são conferidas com as legendas do filme | infra |
+| 2026-12-24 | motor: uma cena que já passava do clipe travava o `refaz` de todas as outras | só acusa a cena que a mudança alongou | infra |
+| 2026-12-24 | `.env.example`: comentário na mesma linha da opção iria parar no cartão do filme | comentário na linha de cima, e um teste que tira o # e lê o valor | infra |
 | 2026-12-24 | motor: a história mais bonita ganhava mesmo falando de outra coisa (nota 6 em "é sobre isto?") | dois leitores conferem o assunto antes de cada escolha; abaixo de 7, fica de fora | prompt |
 | 2026-12-24 | `kit/magnific.py custo`: se o preço de uma duração não vinha, o total saía menor e valia como preço | sem um dos preços não há total, e o motor para | infra |
 | 2026-12-24 | motor: desenho refeito depois do pedido, e o clipe saía do desenho antigo | cada pedido guarda com que desenho e movimento saiu; mudou, o pedido é abandonado | infra |
