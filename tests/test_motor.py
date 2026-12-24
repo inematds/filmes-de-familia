@@ -44,7 +44,7 @@ class Motor(unittest.TestCase):
     def ia(s, texto, pasta, nome, imagens=(), teto=0):
         s.perguntas.append(nome)
         if nome in s.respostas: r = s.respostas[nome]; return json.dumps(r.pop(0) if isinstance(r, list) else r)
-        if nome == "ideias": return json.dumps({"ideias": [{"titulo": f"Ideia {n}", "ferida": "f", "historia": f"história {n}", "gesto": "g", "corpo": "c", "pecas": ["a"], "ultima": "u"} for n in range(8)]})
+        if nome == "ideias": return json.dumps({"ideias": [{"sobre": "o assunto", "titulo": f"Ideia {n}", "ferida": "f", "historia": f"história {n}", "gesto": "g", "corpo": "c", "pecas": ["a"], "ultima": "u"} for n in range(8)]})
         if nome.startswith("plateia"): L = re.findall(r"^## Opção (\w)", texto, re.M); return json.dumps({"ordem": L, "porque": "p", "cuidado": "c"})
         if nome.startswith("historia"): return json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})
         if nome.startswith("critica"): return json.dumps({"recontou": "a mãe e o filho", "perguntas": [], "melhor": "C19", "trava": [], "nota": 9.0})
@@ -145,6 +145,7 @@ class Motor(unittest.TestCase):
         def ia_(texto, pasta, nome, **k): vistos[nome] = texto; return antes(texto, pasta, nome, **k)
         with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("novo", "o pai pescador", "--segundos", "93"), 0, s.tela)
         s.assertIn("- O Fio Vermelho: vermelho", vistos["ideias"]); s.assertEqual(vistos["ideias"].count("- No Colo: amarelo, a mantinha"), 2)          # o do repositório e o que acabou de ser feito nesta pasta
+        votos = [t for n, t in vistos.items() if n.startswith("plateia-")]; s.assertGreaterEqual(len(votos), 6); s.assertTrue(all("# O assunto que você pediu\n\no pai pescador\n" in t for t in votos))          # quem escolhe sabe o que foi pedido
 
     def test_reescrita_so_fica_se_ganhar(s):
         trava = {"recontou": "r", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": "C05", "problema": "cena solta", "conserto": "tirar"}], "nota": 7.9}; nova = {**{k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}, "titulo": "Outro"}

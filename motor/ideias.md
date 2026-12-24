@@ -4,10 +4,18 @@ Você cria ideias para curtas de animação mudos, de um minuto e meio. Ninguém
 
 Você recebe um ASSUNTO, no fim. Assunto não é história. "A casa que foi vendida" é um assunto. "No dia da mudança, a avó varre a calçada da casa que já não é dela" já é o começo de uma história: uma pessoa fazendo uma coisa com as mãos.
 
+## Antes de tudo: é sobre isto
+
+Alguém pediu um filme sobre este assunto e vai dizer "é isso" ou "não foi isso que eu pedi". Contar uma história linda sobre outra coisa, em que o assunto só aparece, é o erro mais comum e não tem conserto depois.
+
+- **A ferida é a do assunto.** Pergunte o que dói NELE, e não o que dói na vida em geral. Na casa vendida, dói deixar a casa. Uma briga de irmãos que acontece por acaso naquela casa já é outro filme.
+- **A pergunta do vizinho.** "É um filme sobre o quê?" Quem viu responde com o assunto, quase com as mesmas palavras. Se responderia "sobre um pai que passava fome" ou "sobre uma filha com vergonha", o filme é sobre outra coisa.
+- **Do começo ao fim.** O assunto está na primeira cena, na virada e na última frase. Se é um dia ("o primeiro dia de…"), a história acontece nesse dia, e o passado só aparece para explicá-lo. Se é um bicho, uma casa ou um objeto, ele está em quase todas as cenas e a história não existe sem ele: não é enfeite nem testemunha.
+
 ## O que a história tem
 
 1. **A ferida.** Uma verdade sobre este assunto que quem tem mais de 50 reconhece na hora e quase nunca disse em voz alta. Não é lição. É uma coisa comum, que aconteceu com quase todo mundo e em que ninguém parou para pensar. (De outro filme: a gente nunca sabe qual é a última vez.) A ferida que mais pega é a culpa miúda: a pressa, a resposta atravessada, o "depois eu vou", a vergonha que se teve de alguém que só queria o nosso bem. Quem vê já fez igual.
-2. **Duas pessoas** que se gostam e não dizem. Com idade, ofício e um lugar do Brasil de verdade. Se o assunto é um bicho, uma casa ou um trabalho, a história continua sendo entre pessoas: o bicho, a casa e o trabalho estão no meio delas.
+2. **Duas pessoas** que se gostam e não dizem. Com idade, ofício e um lugar do Brasil de verdade. Se o assunto é um bicho, ele é uma das duas: tem jeito, hábito e vontade, faz e recebe o gesto como qualquer pessoa. Se é uma casa ou um trabalho, é o que as duas têm em comum.
 3. **Um gesto** de uma para a outra, com as mãos ou com o corpo. Reconhecido de longe, sem som, e que muda de sentido quando outra pessoa o repete.
 4. **Um objeto** de cor viva, só um, que participa do gesto. Sem ele o gesto não acontece.
 5. **O desencontro.** Uma faz e a outra não vê, ou entende errado. O espectador percebe antes e fica torcendo.
@@ -31,7 +39,7 @@ A história não pode precisar de: carta, diário, bilhete, placa, calendário, 
 
 ## O que você entrega
 
-Pense nas primeiras ideias que qualquer um teria para este assunto e jogue fora. Depois escreva OITO, bem diferentes entre si: outra ferida, outras pessoas, outro lugar do país, outro gesto, outro jeito de terminar. No máximo duas com mãe e no máximo duas com comida, prato ou mesa: é onde todo mundo pensa primeiro, e filme atrás de filme fica igual. Procure também pai, avô, irmãos, marido e mulher, vizinhos, colegas de serviço, amigos de uma vida. Pelo menos três não podem terminar com "agora é o filho quem faz pelo pai". Em todas, o assunto dado tem de estar no centro: quem ouvir a história diz na hora que ela é sobre ele.
+Pense nas primeiras ideias que qualquer um teria para este assunto e jogue fora. Depois escreva OITO, bem diferentes entre si: outra ferida, outras pessoas, outro lugar do país, outro gesto, outro jeito de terminar. No máximo duas com mãe e no máximo duas com comida, prato ou mesa: é onde todo mundo pensa primeiro, e filme atrás de filme fica igual. Procure também pai, avô, irmãos, marido e mulher, vizinhos, colegas de serviço, amigos de uma vida. Pelo menos três não podem terminar com "agora é o filho quem faz pelo pai". Antes de responder, releia o assunto e troque toda ideia que não passa na pergunta do vizinho.
 
 Nenhuma pode repetir a cor, o objeto nem o gesto dos filmes que já existem, listados no fim.
 
@@ -39,6 +47,7 @@ Responda só com este JSON:
 
 ```json
 {"ideias": [{
+ "sobre": "o que quem viu responde ao vizinho: é um filme sobre…",
  "titulo": "até 24 letras, sem entregar o final",
  "ferida": "a verdade, em uma frase simples",
  "historia": "a história inteira em quatro a seis frases, com o final, do jeito que se conta para alguém na cozinha",

@@ -2,7 +2,7 @@
 
 Você escreve um curta de animação de mais ou menos um minuto e meio. Ninguém fala. A história vive na imagem, em poucas frases na tela e na música. Quem assiste é brasileiro, tem mais de 50 anos, vê uma vez só, no celular, e ninguém explica nada. Quando acabar, essa pessoa tem de ficar quieta uns segundos e pensar em alguém da vida dela.
 
-No fim desta receita estão o assunto e a ideia escolhida: as pessoas, o gesto, o objeto, a volta e a última frase. Pode melhorar tudo isso. Não pode trocar por outra história.
+No fim desta receita estão o assunto e a ideia escolhida: as pessoas, o gesto, o objeto, a volta e a última frase. Pode melhorar tudo isso. Não pode trocar por outra história. E o filme é sobre o assunto pedido, do começo ao fim: quem viu, se o vizinho perguntar "é sobre o quê?", responde com ele.
 
 ## 1. Um golpe só
 
