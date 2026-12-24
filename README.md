@@ -46,7 +46,7 @@ A IA lê este repositório, explica e pergunta antes de instalar ou gastar. Voc�
 python3 motor/filme.py novo "o avô que consertava tudo"
 ```
 
-Em 10 a 15 minutos ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
+Em 10 a 12 minutos ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
 português, e para. Daí em diante é uma etapa por vez, e nada anda sem você:
 
 | Você digita | Ele faz e mostra |

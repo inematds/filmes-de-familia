@@ -2,6 +2,14 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor: a nota de leitor quase não separava história boa de história comum (8,0 a 8,8 em tudo, até sem a receita) | duelo às cegas: um leitor vê duas e diz qual ficou, nas duas ordens. A nota só mostra se há trava | prompt |
+| 2026-12-24 | motor: cada volta de crítica deixava a história mais inteligente e menos emocionante | a receita conta as peças (no máximo três), a crítica só pode tirar, e a reescrita só fica se ganhar da versão antiga | prompt |
+| 2026-12-24 | motor: o cartão final soava como propaganda ("ainda dá tempo", "vai sem avisar") | o cartão é uma frase que alguém da história diria em casa | prompt |
+| 2026-12-24 | motor: história verdadeira, mas que só fazia sorrir | a ideia precisa de uma culpa miúda e do segundo em que a garganta fecha | prompt |
+| 2026-12-24 | motor: os quatro votos entre a versão antiga e a nova saíam na mesma ordem | cada voto começa por outra opção; um teste confere | infra |
+| 2026-12-24 | motor: o olho da IA reprovava desenho bom porque faltava o gesto que só acontece no clipe | o pedido diz o que só vai acontecer depois; 18 dos 19 bons passam | prompt |
+| 2026-12-24 | `kit/imagem.py` insistia em todos os desenhos mesmo sem cota | para no primeiro aviso, diz até quando e sai com 3 | infra |
+| 2026-12-24 | `kit/magnific.py custo` soma zero quando não entende o preço | o motor trata total zero como preço desconhecido e não gera | infra |
 | 2026-12-23 | o fio azul nas mãos do pai parecia fio elétrico (três leituras do revisor) | a frase da tela diz "a linha do telefone"; nenhum clipe refeito | prompt |
 | 2026-12-23 | frase branca sobre página clara, difícil de ler no celular | 5º valor em FRASES escurece atrás da letra, só naquela cena | prompt |
 | 2026-12-23 | duas montagens ao mesmo tempo faziam o mesmo pedaço e uma apagava o temporário da outra | o nome do temporário leva o número do processo | infra |

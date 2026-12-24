@@ -137,7 +137,7 @@ def muda(F, alvo, pedido_dono, pasta, imagens=(), so=None):
         return N
     def confere(o):
         if o.get("refazer") not in ("desenho", "movimento", "montagem") or not isinstance(o.get(chave), dict): return [f"faltou refazer (desenho, movimento ou montagem) ou {chave}"]
-        if so == "movimento" and o["refazer"] != "movimento": return ["aqui só o movimento pode mudar: refazer é movimento"]
+        if so and o["refazer"] != so: return [f"aqui o defeito é do {so}: refazer é {so}, e o texto dele tem de mudar"]
         E = contrato.valida(aplica(o)); return E if len(E) > antes else []
     texto = "\n".join([(AQUI / "muda.md").read_text(encoding="utf-8"), "---", f"\nA história: {F['resumo']}", f"\nO objeto de cor viva: {F['cor']['objeto']}", "\nAs pessoas:", *[f"- {k}: {v}" for k, v in F["pessoas"].items()],
                        "\nAs cenas, na ordem:", *[f"- {c['id']}: {c['ve']}" for c in F["cenas"]], f"\nO que mudar ({alvo}), como está hoje:\n\n{json.dumps(velho, ensure_ascii=False, indent=1)}", f"\nO pedido do dono: {pedido_dono}"])

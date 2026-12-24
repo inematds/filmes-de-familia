@@ -37,7 +37,11 @@ class Falta(Exception):
     """Falta uma autorização sua: o motor não decide gasto."""
 
 
-def le(p, vazio=None): return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {} if vazio is None else vazio
+def le(p):
+    try: return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except ValueError as x: raise SystemExit(f"{p} não abre: {x}. Se você mexeu nele à mão, confira vírgulas e aspas; a versão anterior pode estar em antigo/")
+
+
 def poe(p, o): p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(".novo"); t.write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); t.replace(p)
 def soma(*x): return hashlib.sha256(json.dumps(x, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 def agora(): return time.strftime("%d/%m %H:%M")
@@ -82,7 +86,10 @@ class Filme:
             if f.exists() or f.is_symlink(): f.rename(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-{f.parent.name}-{f.name}")
 
     # ---------- o que já foi feito, e se ainda vale ----------
-    def prepara(s, motor="agnes", trechos=()): s.F["nome"] = s.nome; contrato.prepara(s.F, s.P / "roteiro", motor, trechos, CLIPE)
+    def prepara(s, motor="agnes", trechos=None):
+        if E := contrato.valida(s.F): raise SystemExit(f"o filme.json de {s.nome} tem erro: " + "; ".join(E[:5]))          # só acontece se alguém mexeu à mão
+        s.F["nome"] = s.nome; contrato.prepara(s.F, s.P / "roteiro", motor, s.E.get("trechos", []) if trechos is None else trechos, CLIPE)
+
     def listas(s, tipo): return sorted((s.P / "roteiro/listas").glob(f"{s.nome}-{tipo}-*.json"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
 
     def desenhos(s, tipo):
@@ -108,7 +115,7 @@ class Filme:
     # ---------- as etapas ----------
     def historia(s, **_):
         def avisa(t): print(t, flush=True)
-        print("escrevendo a história: até três voltas, uns 4 minutos cada", flush=True)
+        print("escrevendo a história: oito ideias, três escritas, uma escolhida, criticada e reescrita. Leva uns 10 minutos", flush=True)
         s.F, C = escrita.historia(s.E["assunto"], s.E["segundos"], s.P, avisa); s.E["leitor"] = {"nota": C["nota"], "parecer": escrita.parecer(C)}; s.mostra_historia()
 
     def mostra_historia(s): s.F["nome"] = s.nome; s.grava(); (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, f"Nota {s.E['leitor']['nota']:g}".replace(".", ",") + f".\n\n{s.E['leitor']['parecer']}" if s.E.get("leitor") else None, escrita.outras(s.P)), encoding="utf-8")
@@ -140,7 +147,7 @@ class Filme:
         else:
             import musica; t = musica.encaixa(arq, dur, auge, fim); s.E["trecho"] = {"soma": k, **t}; s.grava()
             print(f"a música entra a partir de {t['de']:g} s dela" + (f" e sobe {t['sobe']:g} dB no auge, aos {auge:.0f} s do filme" if t["sobe"] else ""), flush=True)
-        return [{"de": t["de"], "ini": t["ini"], "dur": t["dur"], "entra": 2.5 if t["ini"] else 1.0, "sai": 3.5, "ganho": 1.0}]
+        s.E["trechos"] = [{"de": t["de"], "ini": t["ini"], "dur": t["dur"], "entra": 2.5 if t["ini"] else 1.0, "sai": 3.5, "ganho": 1.0}]; return s.E["trechos"]
 
     def ensaio(s, **_):
         s.prepara(trechos=s.musica()); rc, _ = s.kit("monta.py", s.nome, "--animatico")
@@ -266,7 +273,7 @@ class Filme:
         g = s.E["gerador"]; onde = {"historia": "HISTORIA.md", "fichas": "ver/fichas.jpg", "quadros": "ver/quadros.jpg", "ensaio": f"montagem/{s.nome}-animatico.mp4", "clipes": f"{g}/ (os clipes) e ver/clipes.jpg", "filme": f"entrega/{s.nome}-{g}.mp4 e entrega/LEIA.md"}[e]
         if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nNota do leitor da IA: {s.E['leitor']['nota']:g}".replace(".", ",") if s.E.get("leitor") else ""))
         print(f"\nPronto: {e}. Olhe {s.P}/{onde}\n{OLHE[e]}\n")
-        if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'conte a ' + L[-1]['titulo'] + chr(34))}\n")
+        if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'quero esta: ' + L[-1]['titulo'] + chr(34))}\n")
         if e in ("fichas", "quadros", "clipes"): print(f"Segunda opinião, da IA: {comando('olha', s.nome)}")
         if e != "filme": print(f"Está bom?   {comando('segue', s.nome)}" + (" --gerador agnes   (ou --gerador magnific, que mostra o preço antes)" if e == "ensaio" and not g else ""))
         print(f"Mudar algo? {comando('refaz', s.nome, 'historia' if e == 'historia' else 'c-…' if e == 'fichas' else 'C04', chr(34) + 'o que mudar' + chr(34))}")
@@ -308,7 +315,7 @@ def main(args=None):
         else: f.anda(a.direto, creditos=a.creditos)
         return 0
     except Falta as x: print(f"\nPAREI, falta a sua autorização: {x}"); return 4
-    except Parou as x: print(f"\nPAREI: {x}.\nQuando puder: {comando('segue', f.nome)}"); return 3
+    except Parou as x: print(f"\nPAREI: {str(x).rstrip('.')}.\nQuando puder: {comando('segue', f.nome)}"); return 3
     finally: f and f.tr and f.tr.close()
 
 

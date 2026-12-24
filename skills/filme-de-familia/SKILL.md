@@ -34,4 +34,4 @@ O filme é mudo: imagem, poucas frases na tela e música. Quem pediu decide; o m
 
 ## Demora
 
-A história leva de 10 a 15 minutos: oito ideias, três escritas por inteiro, uma escolhida e reescrita. Desenhos e clipes dependem da fila de cada serviço. Comando longo, rode em segundo plano e avise quando terminar.
+A história leva de 10 a 12 minutos: oito ideias, três escritas por inteiro, uma escolhida e reescrita. Desenhos e clipes dependem da fila de cada serviço. Comando longo, rode em segundo plano e avise quando terminar.

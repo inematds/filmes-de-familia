@@ -54,6 +54,28 @@ Os três falam de quem cuidou da gente: a avó, a mãe e o pai. Cada filme tem u
 - **Letreiro que não cabia na tela:** o programa para e avisa. Quebramos a frase em duas linhas.
 - **O fio flutuou no fim de um clipe** de O Fio Vermelho: usamos só os primeiros 3,6 s.
 
+## O motor: do assunto ao filme (medido em 24/12/2026)
+
+O que rodou: a história, as paradas, o ensaio e a montagem. **Desenhar e animar um filme novo pelo motor ainda não rodou:** a cota
+de imagem do Codex acabou durante a construção. Agnes e Magnific foram testados com dublês, sem rede.
+
+- **A história leva de 10 a 12 minutos,** com o computador ocupado em outros trabalhos. São 22 ou 23 perguntas à IA (medido com Claude
+  Opus 5.6), cada uma num processo novo: uma cria oito ideias, uma plateia de três votos escolhe três, as três são escritas ao mesmo
+  tempo, a plateia escolhe uma, um leitor frio critica, e a versão reescrita só fica se ganhar da anterior em quatro votos.
+- **Três assuntos de teste:** "saudade de quem foi morar longe", "o cachorro que envelheceu junto com o menino" e "o primeiro dia
+  depois da aposentadoria". Um leitor que não conhece a receita leu cada história três vezes. A menor nota foi 8,6 nas três.
+- **Nota não basta.** O mesmo leitor deu de 8,0 a 8,8 a tudo o que leu, com e sem receita. No Colo tirou 8,6.
+- **O duelo separa melhor.** O leitor vê dois filmes, sem saber de quem são, e diz qual ficou com ele, nas duas ordens. As três
+  histórias do motor ganharam por 12 a 0 das que a mesma IA escreveu sem a receita, e por 10 a 2 de No Colo.
+- **O leitor também é uma IA.** Falta mostrar as histórias a gente de verdade.
+- **No Colo no formato do motor** gera os mesmos pedidos, o mesmo corte e o mesmo cartão. Montado pelo motor com os desenhos e clipes
+  que já existiam, deu o mesmo arquivo, byte a byte.
+- **A música.** O programa que procura a subida achou 39,0 s em "With These Hands". O trecho escolhido de ouvido, em No Colo, começa
+  em 39,2 s.
+- **O olho da IA** viu os 19 desenhos de No Colo e mais seis trocados de propósito. Pegou os seis e aprovou 18 dos 19. No que reprovou
+  havia um erro que ninguém tinha visto: a mãe devia olhar para o alto da escada, e a escada sobe atrás dela.
+- **Custo:** cota da assinatura do Claude, ou do Codex. Nada por fora.
+
 ## Créditos obrigatórios
 - 'Within Our Nature' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - 'With These Hands' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
