@@ -285,6 +285,7 @@ Vale para toda opción que empieza con `FILMES_`. Lo que digas en el comando gan
 | 8 | 🧠 | Mirar y escuchar cada clip | `python3 kit/folha.py output/clipes.jpg 6 output/agnes/C*.mp4` |
 | 9 | ⚙️ | Montar | `python3 kit/monta.py colo --motor agnes` |
 | 10 | ⚙️ 🧠 | Revisar los números y mostrárselo a alguien que no participó | `bash kit/confere.sh output/entrega/colo-agnes.mp4` |
+| 11 | ⚙️ | La misma película en otro idioma, sin rehacer clips ni música | `python3 kit/monta.py colo --motor agnes --idioma es` (o `en`) |
 
 - **El paso 7b gasta créditos.** `custo` solo pregunta el precio. `lote` genera y cobra.
 - **Lo que ya está listo o ya se envió se salta.** Para rehacer una escena también hay que borrar su registro: la tabla está en el

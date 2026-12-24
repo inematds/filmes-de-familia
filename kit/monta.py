@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Monta um filme: clipes do gerador + letreiros + trilha, num comando. Lê roteiro/corte-<filme>.json.
-uso: monta.py <fio|colo|ligo|filme do motor> [--motor agnes|magnific] [--animatico] [--juntos 3] [--saida arq.mp4]
+uso: monta.py <fio|colo|ligo|filme do motor> [--motor agnes|magnific] [--animatico] [--juntos 3] [--idioma en|es] [--saida arq.mp4]
 O filme é montado em pedaços de uns 10 s, alguns ao mesmo tempo. Mexeu numa cena? Rode de novo: só o pedaço dela é refeito.
 --animatico usa os quadros parados, para acertar o ritmo antes de gastar. Sai em entrega/<filme>-<motor>.mp4.
+--idioma troca as frases e o cartão pela tradução (roteiro/legendas.json e idiomas.json) e sai em entrega/<filme>-<motor>-<idioma>.mp4.
 --so-som refaz a trilha e troca só o áudio do filme já montado."""
 import hashlib, json, os, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -115,7 +116,7 @@ def exige(C, motor, anim):
 
 
 def monta(filme, saida, motor, anim=False, juntos=3):
-    C = corte(filme, motor); itens = C["itens"]; t = tempos(C); falas = {c["id"]: c["frase"] for c in cenas([filme]) if "frase" in c}; saida.parent.mkdir(parents=True, exist_ok=True)
+    C = corte(filme, motor); itens = C["itens"]; t = tempos(C); falas = {c["id"]: telas.frase_traduzida(c["id"], c["frase"]) for c in cenas([filme]) if "frase" in c}; saida.parent.mkdir(parents=True, exist_ok=True)
     exige(C, motor, anim)
     P = divide(itens); wav = saida.with_suffix(".wav")
     with ProcessPoolExecutor(juntos) as ex:
@@ -129,6 +130,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]; tem = lambda k: a[a.index(k) + 1] if k in a else None
     if not a or a[0].startswith("-"): raise SystemExit(__doc__)
     an = "--animatico" in a; mo = tem("--motor") or json.loads((ROTEIRO / f"corte-{a[0]}.json").read_text())["motor"]
-    s = Path(tem("--saida") or SAIDA / ("montagem" if an else "entrega") / f"{a[0]}-{'animatico' if an else mo}.mp4")
+    if tem("--idioma"): os.environ["FILMES_IDIOMA"] = tem("--idioma")                          # os processos que montam os pedaços herdam
+    i = os.environ.get("FILMES_IDIOMA", "pt"); telas.traducao()                                # sem tradução, para antes de começar
+    s = Path(tem("--saida") or SAIDA / ("montagem" if an else "entrega") / f"{a[0]}-{'animatico' if an else mo}{'' if i == 'pt' else '-' + i}.mp4")
     if "--so-som" in a: C = corte(a[0], mo); trilha(C, SAIDA / "musica" / C["musica"], tempos(C), s.with_suffix(".wav"), mo); fecha(["-i", str(s)], s.with_suffix(".wav"), s); print(s.name, "trilha trocada")
     else: monta(a[0], s, mo, an, int(tem("--juntos") or 3))

@@ -169,10 +169,7 @@ def acerta(F, alvo=None):
     for c in F.get("cenas") or []:
         q = c.get("frase")
         if not (isinstance(q, dict) and isinstance(q.get("texto"), str) and isinstance(q.get("ini"), (int, float)) and isinstance(c.get("tela"), (int, float))): continue
-        s = " ".join(q["texto"].split())
-        if "|" not in s and not telas.cabe(s):
-            cortes = [k for k, ch in enumerate(s) if ch == " " and telas.cabe(s[:k]) and telas.cabe(s[k + 1:])]
-            if cortes: k = min(cortes, key=lambda k: abs(k - len(s) / 2) - (30 if s[k - 1] in ".?!" else 8 if s[k - 1] in ",:;" else 0)); s = s[:k] + "|" + s[k + 1:]
+        s = telas.quebra(" ".join(q["texto"].split()))
         q["texto"] = s; falta = leitura_s(s) - (c["tela"] - q["ini"])
         if falta > 0: d = min(falta, max(0, q["ini"] - .4)); q["ini"] = round(q["ini"] - d, 1); c["tela"] = round(min(6.8, c["tela"] + falta - d), 1) if falta > d else c["tela"]
     try: soma = sum(c["tela"] for c in F["cenas"]); quer = (alvo or 0) - CARTAO

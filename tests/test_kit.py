@@ -89,4 +89,27 @@ class TresFilmes(unittest.TestCase):
         self.assertEqual(len(json.loads((RAIZ / "roteiro/cenas.json").read_text())), 58)
 
 
+class Idioma(unittest.TestCase):
+    def test_todo_texto_da_tela_tem_traducao_e_cabe(self):
+        import telas
+        from comum import cenas
+        for i in ("en", "es"):
+            with mock.patch.dict(os.environ, {"FILMES_IDIOMA": i}):
+                os.environ.pop("FILMES_ASSINATURA", None)
+                for c in cenas():
+                    if "frase" not in c: continue
+                    q = telas.frase_traduzida(c["id"], c["frase"]); L = q["texto"].split("|"); self.assertLessEqual(len(L), 2); self.assertTrue(all(telas.cabe(x) for x in L), q)
+                    self.assertEqual({**q, "texto": ""}, {**c["frase"], "texto": ""}); self.assertNotEqual(q["texto"], c["frase"]["texto"])          # só o texto muda
+                for n in telas.CARTAO:
+                    c = telas.cartao(n); self.assertEqual(len(c["linhas"]), len(telas.CARTAO[n]["linhas"])); self.assertTrue(all(telas.cabe(x, c["tam"], 700) for x in c["linhas"]), c)
+                    self.assertNotEqual((c["titulo"], c["linhas"], c["assina"]), (telas.CARTAO[n]["titulo"], telas.CARTAO[n]["linhas"], "um filme do inema.club")); self.assertEqual(c["musica"], telas.CARTAO[n]["musica"])
+
+    def test_portugues_nao_muda_e_idioma_sem_traducao_para(self):
+        import telas
+        with mock.patch.dict(os.environ):
+            os.environ.pop("FILMES_IDIOMA", None); q = {"ini": 1, "texto": "Oi."}; self.assertIs(telas.frase_traduzida("C01", q), q)
+            self.assertEqual({k: telas.cartao("UC")[k] for k in telas.CARTAO["UC"]}, telas.CARTAO["UC"]); self.assertEqual(telas.cartao("UC")["rotulo"], "Música")
+            r = subprocess.run([sys.executable, str(RAIZ / "kit/monta.py"), "colo", "--idioma", "fr"], capture_output=True, text=True); self.assertNotEqual(r.returncode, 0); self.assertIn("não há tradução para fr", r.stderr)
+
+
 if __name__ == "__main__": unittest.main()

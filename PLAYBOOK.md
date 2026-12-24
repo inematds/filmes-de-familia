@@ -341,6 +341,6 @@ Não há nada para agendar: é um filme por vez. Para os lotes longos, deixe o t
 ## 7. Próximos passos
 
 - **Outro filme:** `python3 motor/filme.py novo "outro assunto"`. À mão, reescreva `fio` ou `ligo` do mesmo jeito: os cartões deles são `UF` e `UL`.
-- **Outro idioma:** traduza as `FRASES` e o cartão, rode o `gera.py` e monte de novo. Os clipes são os mesmos.
+- **Outro idioma:** ponha as frases em `roteiro/legendas.json` e o título e os rótulos do cartão em `roteiro/idiomas.json`, e rode `python3 kit/monta.py colo --motor agnes --idioma en`. Os clipes e a música são os mesmos; frase comprida quebra sozinha em duas linhas. Inglês e espanhol dos três filmes já vêm.
 - **Só a legenda:** ponha as traduções em `roteiro/legendas.json` e rode `python3 kit/legenda.py colo en output/colo.en.srt`. O YouTube aceita esse arquivo.
 - **Publicar:** ponha o crédito da música na descrição e leia os termos do gerador que você usou.

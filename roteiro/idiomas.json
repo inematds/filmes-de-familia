@@ -1,0 +1,20 @@
+{
+ "en": {
+  "rotulo": "Music",
+  "assina": "a film by inema.club",
+  "titulos": {
+   "UF": "THE RED THREAD",
+   "UC": "IN HER ARMS",
+   "UL": "I’LL CALL LATER"
+  }
+ },
+ "es": {
+  "rotulo": "Música",
+  "assina": "una película de inema.club",
+  "titulos": {
+   "UF": "EL HILO ROJO",
+   "UC": "EN BRAZOS",
+   "UL": "DESPUÉS LO LLAMO"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Letreiros e cartões finais, feitos em código: a IA nunca escreve na imagem. Mesma entrada, mesmo quadro.
-uso: telas.py amostra <pasta>   → os cartões e todos os letreiros, para conferir sem gastar nada"""
+uso: telas.py amostra <pasta>   → os cartões e todos os letreiros, para conferir sem gastar nada (FILMES_IDIOMA=en ou es: a versão traduzida)"""
 import json, os, sys
 from functools import lru_cache
 from pathlib import Path
@@ -20,7 +20,28 @@ CARTAO = {
 if (ROTEIRO / "cartao.json").exists(): CARTAO.update(json.loads((ROTEIRO / "cartao.json").read_text(encoding="utf-8")))      # o cartão dos filmes do motor
 
 
-def cartao(nome): return {"assina": os.environ.get("FILMES_ASSINATURA", "um filme do inema.club"), **CARTAO[nome]}
+def traducao():
+    """Os textos do idioma em FILMES_IDIOMA (monta.py --idioma en), ou None em português. Frases em legendas.json; título e rótulos do cartão em idiomas.json."""
+    if (i := os.environ.get("FILMES_IDIOMA", "pt")) == "pt": return None
+    T = [json.loads(f.read_text(encoding="utf-8")) if (f := ROTEIRO / n).exists() else {} for n in ("legendas.json", "idiomas.json")]
+    if not all(i in t for t in T): raise SystemExit(f"não há tradução para {i}: ela fica em {ROTEIRO}/legendas.json e idiomas.json")
+    return {"frases": {c: s for f in T[0][i].values() for c, s in f.items()}, **T[1][i]}
+
+
+def frase_traduzida(i, q):
+    """A frase da cena no idioma pedido, no mesmo lugar e no mesmo tempo da original."""
+    if not (T := traducao()): return q
+    if i not in T["frases"]: raise SystemExit(f"falta traduzir a frase {i} em roteiro/legendas.json")
+    return {**q, "texto": quebra(T["frases"][i])}
+
+
+def cartao(nome):
+    c = {"assina": os.environ.get("FILMES_ASSINATURA", "um filme do inema.club"), "rotulo": "Música", **CARTAO[nome]}
+    if not (T := traducao()): return c
+    if nome not in T["frases"] or nome not in T["titulos"]: raise SystemExit(f"falta traduzir o cartão {nome} em roteiro/legendas.json ou idiomas.json")
+    s = T["frases"][nome]; L = quebra(s, 60, 700, len(c["linhas"]) > 1).split("|"); tam = next((t for t in range(c["tam"], 59, -4) if all(cabe(x, t, 700) for x in L)), None)
+    if not tam: raise SystemExit(f"a frase do cartão {nome} não cabe na tela: {s}")
+    return {**c, "linhas": L, "tam": tam, "titulo": T["titulos"][nome], "rotulo": T["rotulo"], "assina": os.environ.get("FILMES_ASSINATURA", T["assina"])}
 
 
 @lru_cache(maxsize=16)
@@ -29,6 +50,14 @@ def letra(tam, peso):
 
 
 def cabe(s, tam=78, peso=600): return letra(tam, peso).getlength(s) <= L * .92
+
+
+def quebra(s, tam=78, peso=600, sempre=False):
+    """Frase comprida vira duas linhas, com "|" no corte: perto do meio, de preferência depois de um ponto ou vírgula."""
+    if "|" in s or (cabe(s, tam, peso) and not sempre): return s
+    cortes = [k for k, ch in enumerate(s) if ch == " " and cabe(s[:k], tam, peso) and cabe(s[k + 1:], tam, peso)]
+    if not cortes: return s
+    k = min(cortes, key=lambda k: abs(k - len(s) / 2) - (30 if s[k - 1] in ".?!" else 8 if s[k - 1] in ",:;" else 0)); return s[:k] + "|" + s[k + 1:]
 
 
 @lru_cache(maxsize=64)
@@ -70,7 +99,7 @@ def tela(nome, t, d, n=0, **k):
     ys = [470] if len(c["linhas"]) == 1 else [400, 512]
     for i, s in enumerate(c["linhas"]): img = poe(img, s, c["tam"], ys[i], BRANCO, rampa(t, .6 + i * .9, 1.3 + i * .9), 700, 0)
     img = poe(img, c["titulo"], 66, 780, BRANCO, rampa(t, 1.8, 2.4), 600, 0)
-    img = poe(img, f"Música: {c['musica']}" if c["musica"] else "", c.get("cred", 40), 1000, CINZA, rampa(t, 2.2, 2.8), 500, 0)
+    img = poe(img, f"{c['rotulo']}: {c['musica']}" if c["musica"] else "", c.get("cred", 40), 1000, CINZA, rampa(t, 2.2, 2.8), 500, 0)
     return np.clip(poe(img, c["assina"], c.get("sub", 52), 862, CINZA, rampa(t, 2.2, 2.8), 400, 0) * (1 - rampa(t, d - .8, d)), 0, 1)
 
 
@@ -80,4 +109,4 @@ if __name__ == "__main__":
     for n in CARTAO: grava(f"{n}.png", tela(n, 3.6, 6))
     from comum import cenas
     for c in cenas():                                                                          # todo letreiro do roteiro: para aqui se algum não couber
-        if "frase" in c: grava(f"{c['id']}.png", np.clip(sobre(np.full((A, L, 3), .55, np.float32), {**c["frase"], "ini": 0}, 2.5, 9), 0, 1))
+        if "frase" in c: grava(f"{c['id']}.png", np.clip(sobre(np.full((A, L, 3), .55, np.float32), {**frase_traduzida(c["id"], c["frase"]), "ini": 0}, 2.5, 9), 0, 1))

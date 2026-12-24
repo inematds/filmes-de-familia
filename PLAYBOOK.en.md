@@ -341,6 +341,6 @@ There’s nothing to schedule. Work on one film at a time. For long batches, lea
 ## 7. Next steps
 
 - **Another film:** `python3 motor/filme.py novo "outro assunto"`. By hand, rewrite `fio` or `ligo` the same way: their cards are `UF` and `UL`.
-- **Another language:** translate the `FRASES` and the card, run `gera.py`, and build the film again. The clips stay the same.
+- **Another language:** put the lines in `roteiro/legendas.json` and the card's title and labels in `roteiro/idiomas.json`, then run `python3 kit/monta.py colo --motor agnes --idioma en`. The clips and the music stay the same; a long line breaks into two on its own. English and Spanish for all three films are already included.
 - **Subtitles only:** put the translations in `roteiro/legendas.json` and run `python3 kit/legenda.py colo en output/colo.en.srt`. YouTube accepts this file.
 - **Publishing:** put the music credit in the description and read the terms of the generator you used.

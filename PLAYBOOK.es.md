@@ -341,6 +341,6 @@ No tienes que programar nada: se hace una película a la vez. Si un lote tarda m
 ## 7. Próximos pasos
 
 - **Otra película:** `python3 motor/filme.py novo "outro assunto"`. A mano, reescribe `fio` o `ligo` de la misma forma: sus tarjetas son `UF` y `UL`.
-- **Otro idioma:** traduce las `FRASES` y la tarjeta, ejecuta `gera.py` y vuelve a montar. Los clips son los mismos.
+- **Otro idioma:** pon las frases en `roteiro/legendas.json` y el título y los rótulos de la tarjeta en `roteiro/idiomas.json`, y ejecuta `python3 kit/monta.py colo --motor agnes --idioma es`. Los clips y la música son los mismos; una frase larga se parte sola en dos líneas. El inglés y el español de las tres películas ya vienen incluidos.
 - **Solo los subtítulos:** pon las traducciones en `roteiro/legendas.json` y ejecuta `python3 kit/legenda.py colo en output/colo.en.srt`. YouTube acepta ese archivo.
 - **Publicar:** pon el crédito de la música en la descripción y lee los términos del generador que usaste.

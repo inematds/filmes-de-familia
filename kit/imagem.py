@@ -21,6 +21,9 @@ COM_TEXTO = PEDIDO.replace("No text, letters, numbers, logos, flags or watermark
 SEM_COTA = []                                    # até quando; preenchido, ninguém mais pede nada
 
 
+LINGUA = {"en": "in American English", "es": "in Latin American Spanish"}      # "texto": true é português; "en" ou "es", o outro idioma
+
+
 def gera(saida, prompt, refs=(), teto=600, texto=False):
     saida = Path(saida); saida.parent.mkdir(parents=True, exist_ok=True)
     if saida.exists():
@@ -32,7 +35,7 @@ def gera(saida, prompt, refs=(), teto=600, texto=False):
         cmd += ["-i", str(r)]
     t0 = time.time()
     try:
-        r = subprocess.run(cmd + ["-"], input=(COM_TEXTO if texto else PEDIDO) + prompt, capture_output=True, text=True, timeout=teto, cwd=saida.parent)
+        r = subprocess.run(cmd + ["-"], input=(COM_TEXTO.replace("in Brazilian Portuguese", LINGUA.get(texto, "in Brazilian Portuguese")) if texto else PEDIDO) + prompt, capture_output=True, text=True, timeout=teto, cwd=saida.parent)
     except subprocess.TimeoutExpired:
         return saida, "FALHOU tempo"
     fio = next((json.loads(l).get("thread_id") for l in r.stdout.splitlines() if '"thread_id"' in l), None)

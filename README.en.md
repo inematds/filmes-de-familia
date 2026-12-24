@@ -285,6 +285,7 @@ This works for every option that starts with `FILMES_`. Whatever you put in the 
 | 8 | 🧠 | Watch and listen to each clip | `python3 kit/folha.py output/clipes.jpg 6 output/agnes/C*.mp4` |
 | 9 | ⚙️ | Assemble | `python3 kit/monta.py colo --motor agnes` |
 | 10 | ⚙️ 🧠 | Check the numbers and show it to someone who wasn't involved | `bash kit/confere.sh output/entrega/colo-agnes.mp4` |
+| 11 | ⚙️ | The same film in another language, without redoing clips or music | `python3 kit/monta.py colo --motor agnes --idioma en` (or `es`) |
 
 - **Step 7b uses credits.** `custo` only asks the price. `lote` generates and charges.
 - **Anything already done or already sent is skipped.** To redo a scene, you also have to delete its record: the table is in
