@@ -105,7 +105,8 @@ Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa segu
 - **Sem o nome do gerador, ele para no ensaio.** No Magnific, mostra o preço e só gera com `--creditos` igual ou maior que o total. Refazer uma cena lá pede o preço de novo.
 - **Sem parar:** `--direto` faz tudo em seguida, com a IA conferindo no seu lugar. As duas regras de cima continuam.
 - **Mexer à mão:** a história mora em `output/mae/filme.json`. Mudou o arquivo? Rode `segue` ou `refaz`: ele percebe o que deixou de valer.
-- **Medida de um filme menor ou maior:** `--segundos 60`. O padrão é 90.
+- **Filme mais curto ou mais longo:** `--segundos 60`. O padrão é 90.
+- **Outro filme sai diferente:** quem cria as ideias recebe a lista dos seus filmes e dos três daqui, e não repete cor, objeto nem gesto.
 
 **Deu certo se** `python3 motor/filme.py estado` disser em que etapa o filme está e qual é o próximo comando. ✅ História, paradas, ensaio e montagem rodaram em 24/12/2026. Desenhar e animar um filme novo por este caminho ainda não.
 
