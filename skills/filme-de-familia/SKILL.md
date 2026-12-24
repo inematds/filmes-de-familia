@@ -13,7 +13,7 @@ O filme é mudo: imagem, poucas frases na tela e música. Quem pediu decide; o m
 
 | Etapa | Comando | O que mostrar à pessoa |
 |---|---|---|
-| História | `python3 motor/filme.py novo "<assunto>"` | O `HISTORIA.md` inteiro, em texto, na conversa: resumo, frases na ordem, cena por cena e o que o leitor da IA entendeu. Depois, os títulos das outras ideias |
+| História | `python3 motor/filme.py novo "<assunto>"` | O `HISTORIA.md` inteiro, em texto, na conversa: resumo, frases na ordem, cena por cena e o que o leitor da IA entendeu, com as sugestões que ele deixou. Depois, os títulos das outras ideias |
 | Fichas | `python3 motor/filme.py segue <nome>` | A imagem `ver/fichas.jpg` |
 | Desenhos | `python3 motor/filme.py segue <nome>` | A imagem `ver/quadros.jpg` |
 | Ensaio | `python3 motor/filme.py segue <nome>` | O vídeo com os desenhos parados, já com frases e música |
@@ -25,7 +25,7 @@ O filme é mudo: imagem, poucas frases na tela e música. Quem pediu decide; o m
 ## Regras
 
 1. **Um assunto basta.** Não faça questionário antes. Se a pessoa contou uma lembrança (quem, um gesto, um lugar), ponha tudo dentro das aspas do `novo`. Gente real vira personagem inventado.
-2. **Mudança é com `refaz`,** nas palavras da pessoa: `refaz <nome> C04 "a mão está errada"`, `refaz <nome> c-ana "cabelo mais curto"`, `refaz <nome> historia "conte a do guarda-chuva"`. Só o que mudou é feito de novo. Não edite os arquivos à mão nem escreva você a história.
+2. **Mudança é com `refaz`,** nas palavras da pessoa: `refaz <nome> C04 "a mão está errada"`, `refaz <nome> c-ana "cabelo mais curto"`, `refaz <nome> historia "conte a do guarda-chuva"`, `refaz <nome> historia "aceito as sugestões: C13, C17"`. Só o que mudou é feito de novo. Não edite os arquivos à mão nem escreva você a história.
 3. **O gerador de clipes é a pessoa quem nomeia.** Não escolha, não sugira um padrão, não troque se um falhar. Sem nome, o filme para no ensaio.
 4. **No Magnific, preço antes.** Sem `--creditos`, o motor só mostra o total. Diga o número, espere o sim e só então rode com `--creditos` igual a ele. Vale também para refazer uma cena.
 5. **`--direto` só se a pessoa pedir** para ir até o fim sem parar. A IA confere no lugar dela, e as regras 3 e 4 continuam.

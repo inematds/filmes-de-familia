@@ -48,7 +48,7 @@ def critica(F, pasta, nome="critica"):
     return ia.json_da_ia((AQUI / "critica.md").read_text(encoding="utf-8") + "\n" + tela(F), pasta, nome, confere, avisa=lambda *_: None)
 
 
-def leitor(C): return {"nota": C["nota"], "contou": C.get("recontou", ""), "parecer": parecer(C)}
+def leitor(C): return {"nota": C["nota"], "contou": C.get("recontou", ""), "parecer": parecer(C), "sugere": list(dict.fromkeys(x["cena"] for x in C["trava"] if x.get("cena")))}
 
 
 def parecer(C):
@@ -142,7 +142,7 @@ Você já escreveu este filme, que está abaixo. O dono do filme leu e pediu:
 Escreva o filme de novo, com esse pedido atendido por inteiro. O que ele não criticou e ainda serve fica como está. Responda com o JSON COMPLETO.
 
 {json.dumps({k: v for k, v in F.items() if k != "nome"}, ensure_ascii=False)}
-""" + (f"\nO que um leitor frio tinha dito, e o dono leu. Só atenda o que o pedido dele citar:\n\n{achou}\n" if achou else "") + "".join(f"\n{x}" for x in (["As ideias que nasceram deste assunto. Se ele escolheu uma delas, conte essa, inteira, no lugar da atual:\n"] + [conta(i) + "\n" for i in outras(pasta)] if outras(pasta) else []))
+""" + (f"\nO que um leitor frio tinha dito, e o dono leu. Só atenda o que o pedido dele citar; o resto do filme fica igual, palavra por palavra:\n\n{achou}\n" if achou else "") + "".join(f"\n{x}" for x in (["As ideias que nasceram deste assunto. Se ele escolheu uma delas, conte essa, inteira, no lugar da atual:\n"] + [conta(i) + "\n" for i in outras(pasta)] if outras(pasta) else []))
     N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"], segundos), segundos), avisa=avisa); return N, critica(N, pasta, f"critica-dono{n}")
 
 

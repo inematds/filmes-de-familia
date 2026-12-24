@@ -285,6 +285,7 @@ class Filme:
         if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nQuem leu sem saber de nada contou assim: {conta}" if (conta := (s.E.get("leitor") or {}).get("contou")) else ""))
         print(f"\nPronto: {e}. Olhe {s.P}/{onde}\n{OLHE[e]}\n")
         if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'quero esta: ' + L[-1]['titulo'] + chr(34))}\n")
+        if e == "historia" and (L := (s.E.get("leitor") or {}).get("sugere")): print(f"O leitor deixou {len(L)} {'sugestões' if len(L) > 1 else 'sugestão'} no HISTORIA.md: {', '.join(L)}. Ele sempre acha alguma coisa: aceite só o que fizer sentido para você. Para aceitar: {comando('refaz', s.nome, 'historia', chr(34) + 'aceito as sugestões: ' + ', '.join(L[:2]) + chr(34))}\n")
         if e in ("fichas", "quadros", "clipes"): print(f"Segunda opinião, da IA: {comando('olha', s.nome)}")
         if e != "filme": print(f"Está bom?   {comando('segue', s.nome)}" + (" --gerador agnes   (ou --gerador magnific, que mostra o preço antes)" if e == "ensaio" and not g else ""))
         print(f"Mudar algo? {comando('refaz', s.nome, 'historia' if e == 'historia' else 'c-…' if e == 'fichas' else 'C04', chr(34) + 'o que mudar' + chr(34))}")

@@ -100,7 +100,7 @@ Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa segu
 | `… segue mae --gerador agnes` | os clipes | os clipes, um por um, com som |
 | `… segue mae` | o filme | `entrega/`: o mp4 e o `LEIA.md` |
 
-- **Mudar uma coisa:** `python3 motor/filme.py refaz mae C04 "a mão dela está errada"`. Vale para cena (`C04`), ficha (`c-ana`) ou `historia`. O antigo vai para `antigo/`, e só é refeito o que depende daquilo: um desenho novo pede clipe novo; uma frase nova, só a montagem.
+- **Mudar uma coisa:** `python3 motor/filme.py refaz mae C04 "a mão dela está errada"`. Vale para cena (`C04`), ficha (`c-ana`) ou `historia`. Gostou de uma sugestão do leitor? `refaz mae historia "aceito as sugestões: C13, C17"`. O antigo vai para `antigo/`, e só é refeito o que depende daquilo: um desenho novo pede clipe novo; uma frase nova, só a montagem.
 - **Segunda opinião:** `python3 motor/filme.py olha mae` manda a IA comparar cada desenho com a ficha e o pedido.
 - **Sem o nome do gerador, ele para no ensaio.** No Magnific, mostra o preço e só gera com `--creditos` igual ou maior que o total. Refazer uma cena lá pede o preço de novo.
 - **Sem parar:** `--direto` faz tudo em seguida, com a IA conferindo no seu lugar. As duas regras de cima continuam.

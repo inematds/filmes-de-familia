@@ -125,7 +125,9 @@ class Motor(unittest.TestCase):
 
     def test_refaz_historia_leva_o_parecer_e_nao_reaproveita_desenho(s):
         """Quem reescreve recebe o que o leitor disse. E o desenho de uma rodada interrompida, sem registro, não vale para a história nova."""
-        s.ate("fichas"); f = s.base / "mae/estado.json"; E = s.estado(); E["feito"] = {}; f.write_text(json.dumps(E)); n = len(dubles.pedidos(s.T / "codex")); vistos = {}; antes = s.ia
+        s.respostas["critica-1"] = {"recontou": "a mãe e o filho", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": c, "problema": "p", "conserto": "k"} for c in ("C13", "C17", "C13")], "nota": 7.9}; s.respostas.update({f"plateia-v2-{k}": {"ordem": ["A", "B"] if k % 2 else ["B", "A"]} for k in range(1, 5)})          # a antiga ganha: as sugestões ficam para a pessoa
+        s.ate("historia"); s.assertIn('O leitor deixou 2 sugestões no HISTORIA.md: C13, C17.', s.tela); s.assertIn('python3 motor/filme.py refaz mae historia "aceito as sugestões: C13, C17"', s.tela); s.assertEqual(s.roda("segue", "mae"), 0)
+        f = s.base / "mae/estado.json"; E = s.estado(); E["feito"] = {}; f.write_text(json.dumps(E)); n = len(dubles.pedidos(s.T / "codex")); vistos = {}; antes = s.ia
         nova = json.loads(json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})); nova["fichas"][0]["pedido"] += " He wears a green shirt."; s.respostas["historia-dono1"] = nova
         def ia_(texto, pasta, nome, **k): vistos[nome] = texto; return antes(texto, pasta, nome, **k)
         with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("refaz", "mae", "historia", "aceito a sugestão da C13"), 0, s.tela)
