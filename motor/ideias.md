@@ -33,6 +33,8 @@ A história não pode precisar de: carta, diário, bilhete, placa, calendário, 
 
 Pense nas primeiras ideias que qualquer um teria para este assunto e jogue fora. Depois escreva OITO, bem diferentes entre si: outra ferida, outras pessoas, outro lugar do país, outro gesto, outro jeito de terminar. No máximo duas com mãe e no máximo duas com comida, prato ou mesa: é onde todo mundo pensa primeiro, e filme atrás de filme fica igual. Procure também pai, avô, irmãos, marido e mulher, vizinhos, colegas de serviço, amigos de uma vida. Pelo menos três não podem terminar com "agora é o filho quem faz pelo pai". Em todas, o assunto dado tem de estar no centro: quem ouvir a história diz na hora que ela é sobre ele.
 
+Nenhuma pode repetir a cor, o objeto nem o gesto dos filmes que já existem, listados no fim.
+
 Responda só com este JSON:
 
 ```json
@@ -40,7 +42,7 @@ Responda só com este JSON:
  "titulo": "até 24 letras, sem entregar o final",
  "ferida": "a verdade, em uma frase simples",
  "historia": "a história inteira em quatro a seis frases, com o final, do jeito que se conta para alguém na cozinha",
- "gesto": "o gesto, e com que objeto e de que cor",
+ "gesto": "o gesto, e com que objeto e de que cor viva (laranja, verde, turquesa, rosa, roxo, vermelho, amarelo, azul)",
  "corpo": "o segundo em que a garganta fecha, e o que quem vê sente no próprio corpo",
  "pecas": ["só o que precisa guardar na cabeça: duas ou três"],
  "ultima": "a última frase da tela"

@@ -67,6 +67,16 @@ def plateia(opcoes, pasta, nome, votos=3):
     return {"ordem": ordem, "pontos": pontos, "porque": dela.get("porque"), "cuidado": dela.get("cuidado")}
 
 
+FILMES = ["O Fio Vermelho: vermelho, o fio de lã; a neta trança o cabelo com a avó que esqueceu o nome dela", "No Colo: amarelo, a mantinha; o filho carrega no colo a mãe que o carregava, escada acima, até o mar",
+          "Depois Eu Ligo: azul, o telefone; o pai espera a ligação da filha, que deixa para depois"]
+
+
+def existentes(pasta):
+    """O que já foi feito, para um filme não sair igual ao outro: os três do repositório e os seus."""
+    L = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(Path(pasta).resolve().parent.glob("*/filme.json")) if f.parent != Path(pasta).resolve()]
+    return "\n".join(f"- {x}" for x in FILMES + [f"{x['titulo']}: {x['cor']['nome']}, {x['cor']['objeto_pt']}; {x['resumo']}" for x in L[-12:] if x.get("titulo") and x.get("cor")])
+
+
 def historia(assunto, segundos, pasta, avisa=print):
     """Oito ideias; a plateia escolhe três; as três viram história; a plateia escolhe uma; um leitor frio critica e ela é reescrita,
     enquanto a versão nova ganhar da antiga. Devolve (filme, crítica). Tudo fica em versoes/: se a IA parar no meio, rodar de novo continua dali."""
@@ -77,7 +87,7 @@ def historia(assunto, segundos, pasta, avisa=print):
         return json.loads(arq.read_text(encoding="utf-8"))
     def ideias():
         campos = ("titulo", "ferida", "historia", "gesto", "corpo", "pecas", "ultima")
-        return ia.json_da_ia((AQUI / "ideias.md").read_text(encoding="utf-8") + f"\n{assunto}\n", pasta, "ideias", lambda o: [] if len(o.get("ideias") or []) >= 4 and all(i.get(k) for i in o["ideias"] for k in campos) else ["ideias: uma lista de oito, cada uma com " + ", ".join(campos)])["ideias"]
+        return ia.json_da_ia((AQUI / "ideias.md").read_text(encoding="utf-8") + f"\n{assunto}\n\n## Os filmes que já existem\n\n{existentes(pasta)}\n", pasta, "ideias", lambda o: [] if len(o.get("ideias") or []) >= 4 and all(i.get(k) for i in o["ideias"] for k in campos) else ["ideias: uma lista de oito, cada uma com " + ", ".join(campos)])["ideias"]
     I = guardado("ideias", ideias); O = guardado("ideias-ordem", lambda: plateia([conta(i) for i in I], pasta, "ideias"))["ordem"][:TENTA]
     avisa(f"  {len(I)} ideias; a plateia ficou com {', '.join(I[i]['titulo'] for i in O)}. Escrevendo as {len(O)}")
     with ThreadPoolExecutor(TENTA) as ex: H = list(ex.map(lambda n: guardado(f"h{n}", lambda: ia.json_da_ia(pedido(assunto, segundos, I[O[n - 1]]), pasta, f"historia-h{n}", certo, avisa=avisa)), range(1, len(O) + 1)))
