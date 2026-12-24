@@ -1,6 +1,6 @@
 """O motor de ponta a ponta, sem rede e sem gasto: Codex, Agnes, Magnific, montagem e IA de texto são dublês que anotam o que recebem.
 O que se prova aqui são as paradas: sem gerador, sem preço aprovado, sem cota. E que refazer uma cena não mexe nas outras."""
-import contextlib, copy, io, json, os, shutil, subprocess, tempfile, unittest
+import contextlib, io, json, os, re, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import dubles
@@ -44,6 +44,8 @@ class Motor(unittest.TestCase):
     def ia(s, texto, pasta, nome, imagens=(), teto=0):
         s.perguntas.append(nome)
         if nome in s.respostas: r = s.respostas[nome]; return json.dumps(r.pop(0) if isinstance(r, list) else r)
+        if nome == "ideias": return json.dumps({"ideias": [{"titulo": f"Ideia {n}", "ferida": "f", "historia": f"história {n}", "gesto": "g", "corpo": "c", "pecas": ["a"], "ultima": "u"} for n in range(8)]})
+        if nome.startswith("plateia"): L = re.findall(r"^## Opção (\w)", texto, re.M); return json.dumps({"ordem": L, "porque": "p", "cuidado": "c"})
         if nome.startswith("historia"): return json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})
         if nome.startswith("critica"): return json.dumps({"recontou": "a mãe e o filho", "perguntas": [], "melhor": "C19", "trava": [], "nota": 9.0})
         if nome.startswith("olho"): return json.dumps({"vejo": "a cena", "aprova": True})
@@ -129,7 +131,20 @@ class Motor(unittest.TestCase):
             if nome.startswith("critica"): raise ia.Parou("o claude está sem cota até 03:00")
             return s.ia(texto, pasta, nome)
         with mock.patch.object(ia, "pergunta", cai): s.assertEqual(s.roda("novo", "a mãe que carregou o filho", "--nome", "mae", "--segundos", "93"), 3)
-        s.assertIn("sem cota até 03:00", s.tela); s.perguntas.clear(); s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertEqual(s.perguntas, ["critica-v1"]); s.assertEqual(s.estado()["etapa"], "historia")
+        s.assertIn("sem cota até 03:00", s.tela); s.assertEqual(sorted(x for x in s.perguntas if x.startswith("historia")), ["historia-h1", "historia-h2", "historia-h3"]); s.perguntas.clear()
+        s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertEqual(s.perguntas, ["critica-1"]); s.assertEqual(s.estado()["etapa"], "historia")          # nada do que já estava escrito foi pedido de novo
+
+    def test_reescrita_so_fica_se_ganhar(s):
+        trava = {"recontou": "r", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": "C05", "problema": "cena solta", "conserto": "tirar"}], "nota": 7.9}; nova = {**{k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}, "titulo": "Outro"}
+        s.respostas.update({"critica-1": trava, "historia-v2": nova}); voto = lambda melhor: {f"plateia-v2-{k}": {"ordem": ["B", "A"] if (k % 2 == 1) == melhor else ["A", "B"], "porque": "p"} for k in range(1, 5)}      # a nova é B nos votos 1 e 3, e A nos votos 2 e 4
+        for ganha, titulo in ((False, "No Colo"), (True, "Outro")):
+            s.respostas.update(voto(ganha)); s.assertEqual(s.roda("novo", "a mãe que carregou o filho", "--nome", f"mae{ganha}", "--segundos", "93"), 0, s.tela)
+            s.assertEqual(json.loads((s.base / f"mae{str(ganha).lower()}/filme.json").read_text())["titulo"], titulo)
+
+
+class Nome(unittest.TestCase):
+    def test_pasta_do_filme(s):
+        for a, b in (("o cachorro que envelheceu junto com o menino", "cachorro-que-envelheceu-junto"), ("saudade de quem foi morar longe", "saudade-de-quem-foi-morar-longe"), ("Avó", "avo"), ("O dia em que a gente vendeu a casa", "dia-em-que-a-gente-vendeu-a-casa"), ("!!!", "")): s.assertEqual(filme.apelido(a), b)
 
 
 class Musica(unittest.TestCase):

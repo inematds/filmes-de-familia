@@ -58,7 +58,7 @@ def plateia(opcoes, pasta, nome, votos=3):
     Devolve {"ordem": índices, do melhor ao pior, "porque", "cuidado"}. No empate, vale a que veio primeiro na lista."""
     n = len(opcoes); L = "ABCDEFGHIJ"[:n]
     def voto(k):
-        fila = [(i + k) % n for i in range(n)]; fila = fila[::-1] if k % 2 else fila
+        fila = [(i + k * max(1, n // votos)) % n for i in range(n)]              # cada voto começa por outra: ninguém ganha por vir primeiro
         o = ia.json_da_ia((AQUI / "plateia.md").read_text(encoding="utf-8") + "\n" + "\n\n".join(f"## Opção {L[p]}\n\n{opcoes[i]}" for p, i in enumerate(fila)), pasta, f"plateia-{nome}-{k + 1}",
                           lambda o: [] if sorted(str(x).strip().upper()[:1] for x in o.get("ordem") or []) == list(L) else [f"ordem tem de trazer todas as letras, uma vez cada: {' '.join(L)}"], avisa=lambda *_: None)
         return [fila[L.index(str(x).strip().upper()[0])] for x in o["ordem"]], o

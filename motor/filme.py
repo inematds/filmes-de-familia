@@ -45,8 +45,11 @@ def comando(*a): return "python3 motor/filme.py " + " ".join(a)
 
 
 def apelido(s):
-    """Nome de pasta a partir do assunto: sem acento, até 40 letras, sem cortar palavra."""
-    s = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()).strip("-"); return s if len(s) <= 40 else s[:41].rsplit("-", 1)[0]
+    """Nome de pasta a partir do assunto: sem acento, até 32 letras, sem palavra cortada nem "de" sobrando no fim."""
+    liga = "o a os as um uma de do da dos das e em no na com que por para ao".split(); P = re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode())
+    while len(P) > 1 and (P[0] in liga[:6]): P.pop(0)
+    while len(P) > 1 and (len("-".join(P)) > 32 or P[-1] in liga): P.pop()
+    return "-".join(P)[:32]
 
 
 class Filme:
