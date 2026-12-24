@@ -46,7 +46,7 @@ A IA lê este repositório, explica e pergunta antes de instalar ou gastar. Voc�
 python3 motor/filme.py novo "o avô que consertava tudo"
 ```
 
-Em 10 a 12 minutos ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
+Em 8 a 12 minutos ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
 português, e para. Daí em diante é uma etapa por vez, e nada anda sem você:
 
 | Você digita | Ele faz e mostra |
@@ -58,7 +58,8 @@ português, e para. Daí em diante é uma etapa por vez, e nada anda sem você:
 | `segue <nome>` | o filme montado, o crédito da música e a lista do que deu errado |
 
 Todo comando começa com `python3 motor/filme.py`. Não gostou de alguma coisa? `refaz <nome> C04 "a mão está errada"` ou
-`refaz <nome> historia "quero esta: O portão"` (as outras ideias vêm no fim da história): só o que mudou é feito de novo. `estado` diz onde cada filme parou.
+`refaz <nome> historia "quero esta: O portão"` (as outras ideias vêm no fim da história): só o que mudou é feito de novo. Arrependeu-se? `volta <nome>` desfaz a última mudança e
+traz de volta os desenhos e clipes de antes, sem gerar nem cobrar de novo. `estado` diz onde cada filme parou.
 
 - **Sem o nome do gerador, ele para no ensaio.** Não escolhe por você e não troca de serviço sozinho.
 - **No Magnific, mostra o preço e para.** Só gera com `--creditos` igual ou maior que o total.
@@ -81,9 +82,13 @@ um filme novo pelo motor. Os três filmes daqui foram feitos com o mesmo kit, pe
 
 Ninguém fala nos filmes. A imagem, poucas frases na tela e a música contam tudo.
 
-## Quanto custou
+## Quanto custa
 
-Medido em 22 e 23/12/2026. O preço dos serviços muda: confira antes de autorizar.
+O kit é grátis. Para fazer o seu filme, você precisa já ter um plano pago do ChatGPT, que inclui o Codex, a IA que desenha.
+A história e os desenhos gastam a cota da assinatura, sem cobrança por uso. Os clipes saíram a US$ 0 no Agnes; no Magnific,
+gastam créditos. Confira os preços nos sites oficiais antes de autorizar.
+
+**Quanto custaram os nossos três,** medido em 22 e 23/12/2026:
 
 | O quê | Custo |
 |---|---|
@@ -187,7 +192,7 @@ A primeira linha responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros`, e
 ### Arquivos
 
 ```text
-motor/filme.py      do assunto ao filme: novo, segue, refaz, olha, estado
+motor/filme.py      do assunto ao filme: novo, segue, refaz, volta, olha, estado
   ideias.md         a receita para achar uma história dentro de um assunto
   historia.md       a receita para escrever as cenas, as frases e os pedidos de desenho
   plateia.md, critica.md    quem escolhe e quem critica: nunca quem escreveu

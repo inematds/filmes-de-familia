@@ -88,7 +88,7 @@ python3 kit/som.py amostra output/amostra-som
 python3 motor/filme.py novo "a mãe que esperava no portão" --nome mae
 ```
 
-Ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Nas nossas medidas levou de 10 a 12 minutos. No fim, mostra as frases da tela e para. Leia `output/mae/HISTORIA.md`: tem a história cena por cena, em português, e as outras ideias, caso você prefira uma delas.
+Ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Nas nossas medidas levou de 8 a 12 minutos. No fim, mostra as frases da tela e para. Leia `output/mae/HISTORIA.md`: tem a história cena por cena, em português, e as outras ideias, caso você prefira uma delas.
 
 Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa seguinte:
 
@@ -100,7 +100,9 @@ Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa segu
 | `… segue mae --gerador agnes` | os clipes | os clipes, um por um, com som |
 | `… segue mae` | o filme | `entrega/`: o mp4 e o `LEIA.md` |
 
-- **Mudar uma coisa:** `python3 motor/filme.py refaz mae C04 "a mão dela está errada"`. Vale para cena (`C04`), ficha (`c-ana`) ou `historia`. Gostou de uma sugestão do leitor? `refaz mae historia "aceito as sugestões: C13, C17"`. O antigo vai para `antigo/`, e só é refeito o que depende daquilo: um desenho novo pede clipe novo; uma frase nova, só a montagem.
+- **Mudar uma coisa:** `python3 motor/filme.py refaz mae C04 "a mão dela está errada"`. Vale para cena (`C04`), ficha (`c-ana`) ou `historia`. Quer uma sugestão do leitor? `refaz mae historia "aceito a sugestão da C13"`. O antigo vai para `antigo/`, e só é refeito o que depende daquilo: um desenho novo pede clipe novo; uma frase nova, só a montagem.
+- **Desfazer:** `python3 motor/filme.py volta mae` desfaz a última mudança. Os desenhos e clipes de antes voltam de `antigo/`, sem gerar nem cobrar de novo. Depois de cada `refaz` na história, quatro leitores da IA comparam a versão de antes com a nova, sem saber qual é qual, e ele mostra o resultado.
+- **Cuidado com as sugestões do leitor.** Ele sempre acha alguma coisa. Nos nossos testes, aceitar todas deixou o filme mais explicado e mais fraco. Mude só o que incomodar você.
 - **Segunda opinião:** `python3 motor/filme.py olha mae` manda a IA comparar cada desenho com a ficha e o pedido.
 - **Sem o nome do gerador, ele para no ensaio.** No Magnific, mostra o preço e só gera com `--creditos` igual ou maior que o total. Refazer uma cena lá pede o preço de novo.
 - **Sem parar:** `--direto` faz tudo em seguida, com a IA conferindo no seu lugar. As duas regras de cima continuam.

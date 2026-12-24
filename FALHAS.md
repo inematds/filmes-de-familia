@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor: aceitar as sugestões do leitor deixou duas histórias piores (4 a 0 para a original), e não havia como voltar | comando `volta`; leitores cegos comparam antes e agora; a tela avisa que ele sempre acha alguma coisa | prompt |
 | 2026-12-24 | motor: "aceito a sugestão da C13" não funcionava, porque quem reescreve não recebia o parecer do leitor | o parecer vai junto no `refaz historia`; um teste confere | prompt |
 | 2026-12-24 | motor: desenho feito numa rodada interrompida podia passar por desenho de uma história reescrita depois | antes de mudar a história, o motor marca o que está pronto com o pedido de agora; um teste confere | infra |
 | 2026-12-24 | motor: a cota do Claude acabou de verdade e ele disse "não respondeu", porque não conhecia a frase "5-hour limit" | o texto real entrou na conferência e nos testes; agora diz até que horas | infra |

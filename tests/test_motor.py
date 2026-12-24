@@ -126,13 +126,36 @@ class Motor(unittest.TestCase):
     def test_refaz_historia_leva_o_parecer_e_nao_reaproveita_desenho(s):
         """Quem reescreve recebe o que o leitor disse. E o desenho de uma rodada interrompida, sem registro, não vale para a história nova."""
         s.respostas["critica-1"] = {"recontou": "a mãe e o filho", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": c, "problema": "p", "conserto": "k"} for c in ("C13", "C17", "C13")], "nota": 7.9}; s.respostas.update({f"plateia-v2-{k}": {"ordem": ["A", "B"] if k % 2 else ["B", "A"]} for k in range(1, 5)})          # a antiga ganha: as sugestões ficam para a pessoa
-        s.ate("historia"); s.assertIn('O leitor deixou 2 sugestões no HISTORIA.md: C13, C17.', s.tela); s.assertIn('python3 motor/filme.py refaz mae historia "aceito as sugestões: C13, C17"', s.tela); s.assertEqual(s.roda("segue", "mae"), 0)
+        s.ate("historia"); s.assertIn('O leitor deixou 2 sugestões no HISTORIA.md: C13, C17.', s.tela); s.assertEqual(s.roda("segue", "mae"), 0)
         f = s.base / "mae/estado.json"; E = s.estado(); E["feito"] = {}; f.write_text(json.dumps(E)); n = len(dubles.pedidos(s.T / "codex")); vistos = {}; antes = s.ia
         nova = json.loads(json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})); nova["fichas"][0]["pedido"] += " He wears a green shirt."; s.respostas["historia-dono1"] = nova
         def ia_(texto, pasta, nome, **k): vistos[nome] = texto; return antes(texto, pasta, nome, **k)
         with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("refaz", "mae", "historia", "aceito a sugestão da C13"), 0, s.tela)
         s.assertIn("Contou assim o que entendeu: a mãe e o filho", vistos["historia-dono1"]); s.assertIn("aceito a sugestão da C13", vistos["historia-dono1"])
         s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertGreater(len(dubles.pedidos(s.T / "codex")), n); s.assertTrue(list((s.base / "mae/antigo").glob(f"*{nova['fichas'][0]['id']}.png")))
+
+    def test_volta_desfaz_a_historia(s):
+        """A história de antes volta igual, com o parecer dela. A plateia compara as duas sem saber qual é a nova e só informa."""
+        s.ate("historia"); H = s.base / "mae/HISTORIA.md"; antes = H.read_text(); nova = {**{k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}, "titulo": "Outro"}; s.respostas["historia-dono1"] = nova
+        s.respostas.update({f"plateia-dono-{k}": {"ordem": ["A", "B"] if k % 2 else ["B", "A"]} for k in range(1, 5)}); s.assertEqual(s.roda("refaz", "mae", "historia", "outro título"), 0, s.tela)
+        s.assertIn("OUTRO", s.tela); s.assertIn("Preferiram a de antes: 4 a 0.\nNão gostou? python3 motor/filme.py volta mae", s.tela); s.assertNotEqual(H.read_text(), antes)
+        s.assertEqual(s.roda("volta", "mae"), 0, s.tela); s.assertEqual(H.read_text(), antes); s.assertEqual(len(list((s.base / "mae/antigo").glob("*-desfeito.json"))), 1)
+        with s.assertRaisesRegex(SystemExit, "nada para desfazer"): s.roda("volta", "mae")
+        s.assertEqual(H.read_text(), antes); s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(s.estado()["etapa"], "fichas")
+
+    def test_volta_traz_desenhos_e_clipes_sem_fazer_nem_pagar_de_novo(s):
+        s.ate("ensaio"); s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"); s.assertEqual(s.roda("segue", "mae"), 0, s.tela); P = s.base / "mae"; olha = lambda: {p.relative_to(P): p.read_bytes() for p in [*(P / "quadros").rglob("*.png"), *(P / "magnific").glob("*.mp4")]}
+        for p in (P / "magnific").glob("*.mp4"): p.write_bytes(p.name.encode() + b" primeiro")          # para reconhecer os clipes de antes
+        antes = olha(); s.muda("C04", "desenho", quadro=EXEMPLO["cenas"][3]["quadro"] + " No dog."); s.assertEqual(s.roda("refaz", "mae", "C04", "tira o cachorro"), 0, s.tela); s.roda("segue", "mae"); s.assertEqual(s.roda("segue", "mae"), 4); s.assertIn("2 clipes no Magnific custam", s.tela)
+        s.assertEqual(s.roda("segue", "mae", "--creditos", "9999"), 0, s.tela); s.assertNotEqual(olha(), antes); d, c = len(dubles.pedidos(s.T / "codex")), len([c for c in s.chamadas("magnific") if c[0] in ("custo", "lote")])
+        s.assertEqual(s.roda("volta", "mae"), 0, s.tela)
+        for e in ("ensaio", "clipes", "filme"): s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertEqual(s.estado()["etapa"], e)
+        s.assertEqual(olha(), antes); s.assertEqual((len(dubles.pedidos(s.T / "codex")), len([c for c in s.chamadas("magnific") if c[0] in ("custo", "lote")])), (d, c))          # nenhum desenho pedido, nenhum preço consultado
+
+    def test_outra_tentativa_com_o_mesmo_pedido(s):
+        """Recusado não volta sozinho; com o comando volta, sim."""
+        s.ate("quadros"); C5 = s.base / "mae/quadros/C05.png"; um = C5.read_bytes(); s.muda("C05", "desenho"); s.assertEqual(s.roda("refaz", "mae", "C05", "tenta outra vez"), 0, s.tela); dois = C5.read_bytes(); s.assertNotEqual(um, dois)
+        s.assertEqual(s.roda("volta", "mae"), 0, s.tela); s.assertEqual(C5.read_bytes(), um); s.assertEqual(s.roda("refaz", "mae", "C05", "mais uma"), 0, s.tela); s.assertNotIn(C5.read_bytes(), (um, dois))
 
     def test_mudanca_a_mao_no_filme_json(s):
         s.ate("ensaio"); f = s.base / "mae/filme.json"; F = json.loads(f.read_text()); n = len(dubles.pedidos(s.T / "codex")); F["cenas"][4]["quadro"] += " No dog."; f.write_text(json.dumps(F)); s.assertEqual(s.roda("segue", "mae"), 0)

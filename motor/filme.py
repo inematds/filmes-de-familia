@@ -4,6 +4,7 @@
   filme.py novo "<assunto>" [--nome x] [--segundos 90]      escreve a história e mostra
   filme.py segue <nome> [--gerador agnes|magnific] [--creditos N]      diz sim para o que você viu e faz a próxima etapa
   filme.py refaz <nome> <C04 | c-ana | historia> "<o que mudar>"       refaz só aquilo e o que depende dele
+  filme.py volta <nome>                                     desfaz a última mudança: história, desenhos e clipes de antes
   filme.py olha <nome> [C04 ...]                            a IA compara desenho ou clipe com a ficha e o pedido
   filme.py estado [nome]                                    onde cada filme parou e qual é o próximo comando
 
@@ -59,7 +60,7 @@ def apelido(s):
 class Filme:
     def __init__(s, nome):
         s.nome, s.P, s.tr = nome, BASE / nome, None; s.F = le(s.P / "filme.json")
-        s.E = {"nome": nome, "etapa": None, "fazendo": None, "gerador": None, "feito": {}, "visto": {}, "errado": [], **le(s.P / "estado.json")}
+        s.E = {"nome": nome, "etapa": None, "fazendo": None, "gerador": None, "feito": {}, "visto": {}, "guardado": {}, "errado": [], **le(s.P / "estado.json")}
 
     # ---------- pasta e estado ----------
     def tranca(s):
@@ -79,11 +80,31 @@ class Filme:
             for l in p.stdout: L.append(l); print("   " + l.rstrip()[:220], flush=True)
         return p.returncode, "".join(L)
 
-    def afasta(s, *arqs):
-        """O antigo nunca é apagado: vai para antigo/, com a hora."""
-        (s.P / "antigo").mkdir(exist_ok=True)
+    # nada é apagado: o que sai vai para antigo/. Lá, cada desenho e clipe fica com a soma do pedido que o fez, e volta sozinho se aquele pedido voltar
+    def antigo(s, fim):
+        """Um nome livre em antigo/, na ordem do tempo."""
+        (s.P / "antigo").mkdir(exist_ok=True); t = time.strftime("%y%m%d-%H%M%S"); return next(p for n in range(1, 1000) if not (p := s.P / "antigo" / f"{t}-{n:02d}-{fim}").exists())
+
+    def afasta(s, *arqs, recusa=False):
+        """recusa: a pessoa ou o olho não quis este. Só o comando volta o traz. Devolve os nomes em antigo/."""
+        nomes = []
         for f in arqs:
-            if f.exists() or f.is_symlink(): f.rename(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-{f.parent.name}-{f.name}")
+            if not (f.exists() or f.is_symlink()): continue
+            novo = s.antigo(f"{f.parent.name}-{f.name}"); f.rename(novo); k = f.stem if f.suffix == ".png" else f"{f.parent.name}/{f.stem}"
+            if f.suffix in (".png", ".mp4") and (sm := s.E["feito"].pop(k, None)): s.E["guardado"][novo.name] = {"de": k, "soma": sm, "recusa": recusa}; nomes.append(novo.name)
+        return nomes
+
+    def traz(s, k, sm, nome=None):
+        """O que já foi feito com este mesmo pedido volta, em vez de ser feito, e talvez cobrado, outra vez."""
+        nome = nome or next((n for n, g in reversed(list(s.E["guardado"].items())) if (g["de"], g["soma"], g["recusa"]) == (k, sm, False) and (s.P / "antigo" / n).exists()), None)
+        if nome: arq = s.arquivo(k); arq.parent.mkdir(parents=True, exist_ok=True); (s.P / "antigo" / nome).rename(arq); del s.E["guardado"][nome]; s.E["feito"][k] = sm; print(f"  {k} já estava pronto com este pedido: trouxe de volta", flush=True)
+        return bool(nome)
+
+    def arquivo(s, k): return s.P / f"{k}.mp4" if "/" in k else s.P / "quadros" / ("ficha" if "-" in k else "") / f"{k}.png"
+
+    def guarda(s, recusou=()):
+        """Antes de mudar: a história de agora, com o que o leitor disse dela, fica em antigo/ para o comando volta."""
+        poe(s.antigo("filme.json"), {**s.F, "leitor": s.E.get("leitor"), "recusou": list(recusou)})
 
     # ---------- o que já foi feito, e se ainda vale ----------
     def prepara(s, motor="agnes", trechos=None):
@@ -110,6 +131,7 @@ class Filme:
             if arq.exists() and sm and s.E["feito"].setdefault(k, sm) == sm: continue
             if arq.exists(): (tira or s.afasta)(arq); saiu.append(i)
             s.E["feito"].pop(k, None)
+            if sm and s.traz(k, sm) and i in saiu: saiu.remove(i)
         s.grava(); return saiu
 
     def registra(s):
@@ -177,11 +199,12 @@ class Filme:
 
     def sem_clipe(s, g): return [i for i, arq, _ in s.clipes_de(g) if not arq.exists()]
 
-    def tira_clipe(s, g, i, desenho=True):
+    def tira_clipe(s, g, i, desenho=True, recusa=False):
         """Tira do caminho o clipe e o registro dele, senão o kit acha que já foi feito. No Magnific, também o desenho enviado."""
-        s.afasta(s.P / g / f"{i}.mp4", s.P / g / f"{i}.task")
+        nomes = s.afasta(s.P / g / f"{i}.mp4", s.P / g / f"{i}.task", recusa=recusa)
         for f in ("geracoes.json", *(["ids.json"] if desenho else [])):
             if i in (d := le(s.P / "magnific" / f)) and g == "magnific": d.pop(i); poe(s.P / "magnific" / f, d)
+        return nomes
 
     def agnes(s, falta):
         print(f"{len(falta)} clipes no Agnes. Depois de uns 16 no dia, ele aceita um pedido a cada 5 minutos", flush=True); rc, txt = s.kit("agnes.py", "tudo", *falta)
@@ -261,10 +284,10 @@ class Filme:
     # ---------- mudar ----------
     def muda(s, alvo, pedido, so=None):
         """A IA muda só o pedido. Uma cena ou ficha por vez; o antigo fica guardado."""
-        poe(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-filme.json", s.F); s.F, que = escrita.muda(s.F, alvo, pedido, s.P, s.imagem(alvo), so); s.E.pop("leitor", None)
-        if que == "desenho": s.afasta(*s.imagem(alvo))                          # mesmo com o pedido igual: a pessoa quer outra tentativa
-        if que == "movimento" and s.E["gerador"]: s.tira_clipe(s.E["gerador"], alvo, desenho=False)
-        s.grava(); return que
+        novo, que = escrita.muda(s.F, alvo, pedido, s.P, s.imagem(alvo), so); fora = []
+        if que == "desenho": fora = s.afasta(*s.imagem(alvo), recusa=True)                          # mesmo com o pedido igual: a pessoa quer outra tentativa
+        if que == "movimento" and s.E["gerador"]: fora = s.tira_clipe(s.E["gerador"], alvo, desenho=False, recusa=True)
+        s.guarda(fora); s.F = novo; s.E.pop("leitor", None); s.grava(); return que
 
     def imagem(s, alvo): f = s.P / "quadros" / ("ficha" if "-" in alvo else "") / f"{alvo}.png"; return [f] if f.exists() else []
 
@@ -272,12 +295,29 @@ class Filme:
         if not s.F: raise SystemExit(f"{s.nome} ainda não tem história: {comando('segue', s.nome)}")
         s.E["gasto_agora"] = 0; tinha = s.E["etapa"]; s.registra()
         if alvo == "historia":
-            print("reescrevendo a história", flush=True); velho = json.loads(json.dumps(s.F)); s.F, C = escrita.reescreve(s.F, pedido, s.E["segundos"], s.P, (s.E.get("leitor") or {}).get("parecer")); poe(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-filme.json", velho)
-            s.E.update(etapa="historia", fazendo=None, leitor=escrita.leitor(C)); s.mostra_historia(); return s.mostra("historia")
+            print("reescrevendo a história", flush=True); velho = json.loads(json.dumps(s.F)); nova, C = escrita.reescreve(s.F, pedido, s.E["segundos"], s.P, (s.E.get("leitor") or {}).get("parecer"))
+            s.guarda(); s.F = nova; s.E.update(etapa="historia", fazendo=None, leitor=escrita.leitor(C)); s.mostra_historia(); achou = s.compara(velho); s.mostra("historia"); return print(f"{achou}Não gostou? {comando('volta', s.nome)}")
         if alvo not in [x["id"] for x in s.F["cenas"] + s.F["fichas"]]: raise SystemExit(f"não conheço {alvo}: use o código de uma cena (C04), de uma ficha ({s.F['fichas'][0]['id']}) ou historia")
         print(f"mudando o pedido de {alvo}", flush=True); que = s.muda(alvo, pedido); s.E["errado"].append(f"{agora()} · {alvo} refeito ({que}): {pedido}"); s.mostra_historia(); e = s.pendente()
-        if e: s.faz(e, **k); return s.mostra(e)
-        print(f"mudei {alvo} na história. Nada pronto precisou ser refeito."); s.mostra(tinha or "historia")
+        if e: s.faz(e, **k)
+        else: print(f"mudei {alvo} na história. Nada pronto precisou ser refeito.")
+        s.mostra(e or tinha or "historia"); print(f"Não gostou? {comando('volta', s.nome)}")
+
+    def compara(s, velho):
+        """Leitores novos veem a história de antes e a de agora, sem saber qual é qual. Só informa: quem decide é a pessoa."""
+        try: antes, agora_ = escrita.plateia(s.E["assunto"], [escrita.tela(velho, False), escrita.tela(s.F, False)], s.P, "dono", 4, pares=True)["pontos"]
+        except Parou: return ""
+        return "\nQuatro leitores da IA viram a versão de antes e a de agora, sem saber qual era qual. " + (f"Empate: {antes} a {agora_}.\n" if antes == agora_ else f"Preferiram a de {'agora' if agora_ > antes else 'antes'}: {max(antes, agora_)} a {min(antes, agora_)}.\n")
+
+    def volta(s, **k):
+        """Desfaz a última mudança. A história de agora fica em antigo/, e o que estava pronto com a de antes volta sem ser feito de novo."""
+        L = sorted((s.P / "antigo").glob("*-filme.json")); tinha = s.E["etapa"]
+        if not L: raise SystemExit(f"nada para desfazer em {s.nome}")
+        s.E["gasto_agora"] = 0; s.registra(); velho = le(L[-1]); leitor, recusou = velho.pop("leitor", None), velho.pop("recusou", []); poe(s.antigo("desfeito.json"), s.F); L[-1].rename(s.antigo("voltou.json")); s.F = velho; s.E["leitor"] = leitor
+        for nome in [n for n in recusou if n in s.E["guardado"]]: g = s.E["guardado"][nome]; s.afasta(s.arquivo(g["de"]), recusa=True); s.traz(g["de"], g["soma"], nome)
+        s.mostra_historia(); e = s.pendente(); print(f"voltei {s.nome} para como estava antes da última mudança")
+        if e: s.faz(e, **k)
+        s.mostra(e or tinha or "historia")
 
     # ---------- dizer onde está ----------
     def mostra(s, e):
@@ -285,7 +325,7 @@ class Filme:
         if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nQuem leu sem saber de nada contou assim: {conta}" if (conta := (s.E.get("leitor") or {}).get("contou")) else ""))
         print(f"\nPronto: {e}. Olhe {s.P}/{onde}\n{OLHE[e]}\n")
         if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'quero esta: ' + L[-1]['titulo'] + chr(34))}\n")
-        if e == "historia" and (L := (s.E.get("leitor") or {}).get("sugere")): print(f"O leitor deixou {len(L)} {'sugestões' if len(L) > 1 else 'sugestão'} no HISTORIA.md: {', '.join(L)}. Ele sempre acha alguma coisa: aceite só o que fizer sentido para você. Para aceitar: {comando('refaz', s.nome, 'historia', chr(34) + 'aceito as sugestões: ' + ', '.join(L[:2]) + chr(34))}\n")
+        if e == "historia" and (L := (s.E.get("leitor") or {}).get("sugere")): print(f"O leitor deixou {len(L)} {'sugestões' if len(L) > 1 else 'sugestão'} no HISTORIA.md: {', '.join(L)}. Ele sempre acha alguma coisa, e nos nossos testes aceitar tudo deixou o filme mais explicado e mais fraco. Mude só o que incomodar você.\n")
         if e in ("fichas", "quadros", "clipes"): print(f"Segunda opinião, da IA: {comando('olha', s.nome)}")
         if e != "filme": print(f"Está bom?   {comando('segue', s.nome)}" + (" --gerador agnes   (ou --gerador magnific, que mostra o preço antes)" if e == "ensaio" and not g else ""))
         print(f"Mudar algo? {comando('refaz', s.nome, 'historia' if e == 'historia' else 'c-…' if e == 'fichas' else 'C04', chr(34) + 'o que mudar' + chr(34))}")
@@ -305,11 +345,11 @@ def abre(nome):
 
 
 def main(args=None):
-    A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS); A.add_argument("acao", choices=["novo", "segue", "refaz", "olha", "estado"]); A.add_argument("resto", nargs="*")
+    A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS); A.add_argument("acao", choices=["novo", "segue", "refaz", "volta", "olha", "estado"]); A.add_argument("resto", nargs="*")
     A.add_argument("--nome"); A.add_argument("--segundos", type=int, default=90); A.add_argument("--ia", choices=["claude", "codex"]); A.add_argument("--gerador", choices=["agnes", "magnific"]); A.add_argument("--creditos", type=float); A.add_argument("--direto", action="store_true")
-    a = A.parse_args(args); r = a.resto; quer = {"novo": 1, "segue": 1, "refaz": 3}.get(a.acao, 0)
+    a = A.parse_args(args); r = a.resto; quer = {"novo": 1, "segue": 1, "refaz": 3, "volta": 1}.get(a.acao, 0)
     if a.acao in ("novo", "refaz"): r = r[:quer - 1] + ([" ".join(r[quer - 1:])] if r[quer - 1:] else [])          # sem aspas também vale
-    if len(r) < quer or a.acao in ("novo", "segue", "refaz") and len(r) > quer: raise SystemExit(__doc__)
+    if len(r) < quer or quer and len(r) > quer: raise SystemExit(__doc__)
     if a.ia: os.environ["FILMES_IA"] = a.ia
     f = None
     try:
@@ -324,6 +364,7 @@ def main(args=None):
         if a.gerador: f.E["gerador"] = a.gerador
         if a.acao == "olha": return 1 if olho.mostra(f, r[1:]) else 0
         if a.acao == "refaz": f.refaz(r[1], r[2], creditos=a.creditos)
+        elif a.acao == "volta": f.volta(creditos=a.creditos)
         else: f.anda(a.direto, creditos=a.creditos)
         return 0
     except Falta as x: print(f"\nPAREI, falta a sua autorização: {x}"); return 4
