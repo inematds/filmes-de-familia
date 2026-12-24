@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Monta um filme: clipes do gerador + letreiros + trilha, num comando. Lê roteiro/corte-<filme>.json.
-uso: monta.py <fio|colo|ligo> [--motor agnes|magnific] [--animatico] [--juntos 3] [--saida arq.mp4]
+uso: monta.py <fio|colo|ligo|filme do motor> [--motor agnes|magnific] [--animatico] [--juntos 3] [--saida arq.mp4]
 O filme é montado em pedaços de uns 10 s, alguns ao mesmo tempo. Mexeu numa cena? Rode de novo: só o pedaço dela é refeito.
 --animatico usa os quadros parados, para acertar o ritmo antes de gastar. Sai em entrega/<filme>-<motor>.mp4.
 --so-som refaz a trilha e troca só o áudio do filme já montado."""
@@ -9,7 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import cv2, numpy as np
 import telas
-from comum import RAIZ, SAIDA, cenas, corte
+from comum import ROTEIRO, SAIDA, cenas, corte
 from som import trilha
 
 L, A, QPS = telas.L, telas.A, telas.QPS
@@ -75,7 +75,7 @@ def pedaco(itens, a, b, motor, anim, falas):
     marca = lambda f: [f.name, f.stat().st_size, int(f.stat().st_mtime)] if f.exists() else [f.name]
     usa = [SAIDA / "quadros" / f"{i['id']}.png" if anim else SAIDA / motor / f"{i['id']}.mp4" for i in itens[a:b] if i["id"][0] != "U"]
     so_imagem = [{k: v for k, v in i.items() if k in ("id", "dur", "de", "vel", "funde", "entra_preto", "sai_preto")} for i in itens[a:b]]
-    chave = hashlib.sha256(json.dumps([so_imagem, [falas.get(i["id"]) for i in itens[a:b]], motor, anim, [marca(f) for f in usa], [Path(__file__).with_name(m).read_text() for m in ("telas.py", "monta.py")]]).encode()).hexdigest()[:16]
+    chave = hashlib.sha256(json.dumps([so_imagem, [falas.get(i["id"]) for i in itens[a:b]], [telas.cartao(i["id"]) for i in itens[a:b] if i["id"][0] == "U"], motor, anim, [marca(f) for f in usa], [Path(__file__).with_name(m).read_text() for m in ("telas.py", "monta.py")]]).encode()).hexdigest()[:16]
     arq = SAIDA / "montagem/partes" / f"{itens[a]['id']}-{chave}.mp4"
     if arq.exists(): return arq, "pronto"
     arq.parent.mkdir(parents=True, exist_ok=True); tmp = arq.with_suffix(f".{os.getpid()}.parte.mp4"); t0 = time.time()
@@ -128,7 +128,7 @@ def monta(filme, saida, motor, anim=False, juntos=3):
 if __name__ == "__main__":
     a = sys.argv[1:]; tem = lambda k: a[a.index(k) + 1] if k in a else None
     if not a or a[0].startswith("-"): raise SystemExit(__doc__)
-    an = "--animatico" in a; mo = tem("--motor") or json.loads((RAIZ / "roteiro" / f"corte-{a[0]}.json").read_text())["motor"]
+    an = "--animatico" in a; mo = tem("--motor") or json.loads((ROTEIRO / f"corte-{a[0]}.json").read_text())["motor"]
     s = Path(tem("--saida") or SAIDA / ("montagem" if an else "entrega") / f"{a[0]}-{'animatico' if an else mo}.mp4")
     if "--so-som" in a: C = corte(a[0], mo); trilha(C, SAIDA / "musica" / C["musica"], tempos(C), s.with_suffix(".wav"), mo); fecha(["-i", str(s)], s.with_suffix(".wav"), s); print(s.name, "trilha trocada")
     else: monta(a[0], s, mo, an, int(tem("--juntos") or 3))

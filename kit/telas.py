@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Letreiros e cartões finais, feitos em código: a IA nunca escreve na imagem. Mesma entrada, mesmo quadro.
 uso: telas.py amostra <pasta>   → os cartões e todos os letreiros, para conferir sem gastar nada"""
-import sys
+import json, os, sys
 from functools import lru_cache
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from comum import ROTEIRO
 
 L, A, QPS = 1920, 1080, 24
 suave = lambda x: float(np.clip(x, 0, 1)) ** 2 * (3 - 2 * float(np.clip(x, 0, 1)))
@@ -16,14 +17,25 @@ CARTAO = {
  "UC": dict(cor=(.98, .80, .08), linhas=["Quem te carregou a vida inteira", "também precisa de colo."], tam=84, titulo="NO COLO", musica="With These Hands, Scott Buckley (CC-BY 4.0)", forma="mar"),
  "UL": dict(cor=(.10, .36, .92), linhas=["Tem alguém segurando a linha por você.", "Liga hoje."], tam=80, titulo="DEPOIS EU LIGO", musica="Chasing Daylight, Scott Buckley (CC-BY 4.0)", forma="linha"),
 }
+if (ROTEIRO / "cartao.json").exists(): CARTAO.update(json.loads((ROTEIRO / "cartao.json").read_text(encoding="utf-8")))      # o cartão dos filmes do motor
+
+
+def cartao(nome): return {"assina": os.environ.get("FILMES_ASSINATURA", "um filme do inema.club"), **CARTAO[nome]}
+
+
+@lru_cache(maxsize=16)
+def letra(tam, peso):
+    f = ImageFont.truetype(str(Path(__file__).parent / "fontes/Sora.ttf"), tam); f.set_variation_by_axes([peso]); return f
+
+
+def cabe(s, tam=78, peso=600): return letra(tam, peso).getlength(s) <= L * .92
 
 
 @lru_cache(maxsize=64)
 def mascara(s, tam, y, peso):
-    f = ImageFont.truetype(str(Path(__file__).parent / "fontes/Sora.ttf"), tam); f.set_variation_by_axes([peso])
+    if not cabe(s, tam, peso): raise SystemExit(f"letreiro não cabe na tela: {s}")
     m = Image.new("L", (L, A), 0); d = ImageDraw.Draw(m)
-    if d.textlength(s, font=f) > L * .92: raise SystemExit(f"letreiro não cabe na tela: {s}")
-    d.text((L // 2, y), s, font=f, fill=255, anchor="mm")
+    d.text((L // 2, y), s, font=letra(tam, peso), fill=255, anchor="mm")
     a = np.asarray(m, np.float32) / 255; return a[..., None], cv2.GaussianBlur(a, (0, 0), 22)[..., None]
 
 
@@ -51,7 +63,7 @@ def tracado(forma):
 
 
 def tela(nome, t, d, n=0, **k):
-    c = CARTAO[nome]; img = np.full((A, L, 3), (.030, .034, .046), np.float32)
+    c = cartao(nome); img = np.full((A, L, 3), (.030, .034, .046), np.float32)
     P = tracado(c["forma"]); q = max(2, int(len(P) * rampa(t, .1, 2.0))); m = np.zeros((A, L), np.uint8)
     cv2.polylines(m, [P[:q].round().astype(np.int32)], False, 255, 6, cv2.LINE_AA)
     a = (m.astype(np.float32) / 255)[..., None]; img = img * (1 - a) + a * np.array(c["cor"], np.float32)
@@ -59,7 +71,7 @@ def tela(nome, t, d, n=0, **k):
     for i, s in enumerate(c["linhas"]): img = poe(img, s, c["tam"], ys[i], BRANCO, rampa(t, .6 + i * .9, 1.3 + i * .9), 700, 0)
     img = poe(img, c["titulo"], 66, 780, BRANCO, rampa(t, 1.8, 2.4), 600, 0)
     img = poe(img, f"Música: {c['musica']}" if c["musica"] else "", c.get("cred", 40), 1000, CINZA, rampa(t, 2.2, 2.8), 500, 0)
-    return np.clip(poe(img, "um filme do inema.club", c.get("sub", 52), 862, CINZA, rampa(t, 2.2, 2.8), 400, 0) * (1 - rampa(t, d - .8, d)), 0, 1)
+    return np.clip(poe(img, c["assina"], c.get("sub", 52), 862, CINZA, rampa(t, 2.2, 2.8), 400, 0) * (1 - rampa(t, d - .8, d)), 0, 1)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
 """Peças comuns: pastas, chaves em runtime, HTTP com nova tentativa, resposta crua gravada antes de ler."""
-import json, os, re, time, urllib.error, urllib.request
+import hashlib, json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = Path(os.environ.get("FILMES_SAIDA", RAIZ / "output"))
+ROTEIRO = Path(os.environ.get("FILMES_ROTEIRO", RAIZ / "roteiro"))          # o motor dá a cada filme novo a sua pasta
 ENVS = [Path(p).expanduser() for p in os.environ.get("FILMES_ENV", str(RAIZ / ".env")).split(":")]
 UA = {"User-Agent": "Mozilla/5.0"}
-FILMES = ("fio", "colo", "ligo")
 
 
 def chave(nome):
@@ -41,22 +41,36 @@ def baixar(url, destino, timeout=240):
     tmp.rename(destino); return destino
 
 
+def marca(arq): return hashlib.sha256(Path(arq).read_bytes()).hexdigest()[:16] if Path(arq).exists() else None      # o conteúdo do arquivo, em 16 letras
+
+
 def cru(pasta, nome, obj):
     p = Path(pasta) / "cru"; p.mkdir(parents=True, exist_ok=True); f = p / f"{nome}-{time.strftime('%m%d-%H%M%S')}-{os.getpid()}.json"
     f.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8"); return f
 
 
+MES = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+def cota(txt):
+    """Até quando a assinatura (Codex ou Claude) está sem cota, em português; None se o texto não fala de cota."""
+    if not re.search(r"(usage|session|weekly|rate|hit your|reached your) limit|limit reached|out of (credits|quota)", txt, re.I): return None
+    m = re.search(r"(?:try again (?:at|in)|resets?(?: at| in)?) ([^\"\\\n]+)", txt, re.I)
+    if not m: return " ".join(txt.split())[:300]                                       # sem data: mostra o texto como veio
+    q = m[1].strip(" ."); d = re.match(r"(?:([a-z]{3})[a-z]* (\d+)[a-z]*,? (?:(\d{4}),? )?(?:at )?)?(\d+):(\d\d) ?([ap])m", q, re.I)
+    if not d or d[1] and d[1].lower() not in MES: return q
+    return (f"{int(d[2]):02d}/{MES[d[1].lower()]:02d} às " if d[1] else "") + f"{int(d[4]) % 12 + 12 * (d[6].lower() == 'p'):02d}:{d[5]}"
+
+
 def cenas(pedido=()):
     """Todas as cenas, ou só as pedidas: por filme (colo) ou por cena (C04)."""
-    T = json.loads((RAIZ / "roteiro/cenas.json").read_text(encoding="utf-8")); p = set(pedido)
-    erro = p - {c["id"] for c in T} - set(FILMES)
-    if erro: raise SystemExit(f"não conheço {sorted(erro)}: use fio, colo, ligo ou o código da cena, como C04")
+    T = json.loads((ROTEIRO / "cenas.json").read_text(encoding="utf-8")); p = set(pedido); filmes = list(dict.fromkeys(c["filme"] for c in T))
+    erro = p - {c["id"] for c in T} - set(filmes)
+    if erro: raise SystemExit(f"não conheço {sorted(erro)}: use {', '.join(filmes)} ou o código da cena, como C04")
     return [c for c in T if not p or c["id"] in p or c["filme"] in p]
 
 
 def corte(filme, motor):
     """O corte do filme. "de@agnes" vale só para os clipes do Agnes: o mesmo gesto pode cair em outro segundo em cada gerador."""
-    C = json.loads((RAIZ / "roteiro" / f"corte-{filme}.json").read_text(encoding="utf-8"))
+    C = json.loads((ROTEIRO / f"corte-{filme}.json").read_text(encoding="utf-8"))
     for i, it in enumerate(C["itens"]):
         so = {k.split("@")[0]: v for k, v in it.items() if k.endswith("@" + motor)}; C["itens"][i] = {**{k: v for k, v in it.items() if "@" not in k}, **so}
     return C

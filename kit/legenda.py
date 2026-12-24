@@ -4,7 +4,7 @@ uso: legenda.py <fio|colo|ligo> <idioma> <saida.vtt|saida.srt>
 As traduções ficam em roteiro/legendas.json: {"en": {"colo": {"C01": "...", "UC": "..."}}}. O tempo vem de roteiro/corte-<filme>.json.
 Em .vtt a legenda aparece no alto da tela, para não cobrir a frase em português."""
 import json, sys
-from comum import RAIZ, cenas, corte
+from comum import ROTEIRO, cenas, corte
 
 
 def hora(t, sep):
@@ -14,7 +14,7 @@ def hora(t, sep):
 
 def trechos(filme, idioma):
     """[(começo, fim, texto)] de cada frase traduzida, na ordem do filme."""
-    T = json.loads((RAIZ / "roteiro/legendas.json").read_text())[idioma][filme]
+    T = json.loads((ROTEIRO / "legendas.json").read_text())[idioma][filme]
     entra = {c["id"]: c["frase"]["ini"] for c in cenas([filme]) if "frase" in c}
     t, saida, falta = 0, [], []
     for i in corte(filme, "magnific")["itens"]:

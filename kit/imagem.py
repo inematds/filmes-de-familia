@@ -2,11 +2,12 @@
 """Imagem pelo Codex image_gen (assinatura), sem dar escrita ao Codex.
 uso: imagem.py <saida.png> <prompt.txt> [ref.png ...]   |   imagem.py lote <lista.json> [lista2.json ...] [paralelo]
 lista.json = [{"saida": "...", "prompt": "...", "refs": ["..."]}], com caminhos a partir da pasta de saída; o que já existe é pulado.
-Várias listas rodam na ordem: a segunda pode usar como referência o que a primeira desenhou."""
+Várias listas rodam na ordem: a segunda pode usar como referência o que a primeira desenhou.
+Sem cota no Codex, para no primeiro aviso, diz até quando e sai com 3. Outra falha sai com 1."""
 import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from comum import SAIDA
+from comum import SAIDA, cota
 
 CASA = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
 PEDIDO = ("Generate exactly ONE image with your built-in image generation tool, landscape 16:9 (the widest size available), "
@@ -17,13 +18,16 @@ PEDIDO = ("Generate exactly ONE image with your built-in image generation tool, 
 
 COM_TEXTO = PEDIDO.replace("No text, letters, numbers, logos, flags or watermark anywhere in the picture.",
                            "Write ONLY the exact text given below, in Brazilian Portuguese, letter by letter with its accents, and nothing else: no other words, logos, flags or watermark.")
+SEM_COTA = []                                    # até quando; preenchido, ninguém mais pede nada
 
 
 def gera(saida, prompt, refs=(), teto=600, texto=False):
     saida = Path(saida); saida.parent.mkdir(parents=True, exist_ok=True)
     if saida.exists():
         return saida, "ja existe"
-    cmd = ["codex", "exec", "--json", "-s", "read-only", "--skip-git-repo-check"]
+    if SEM_COTA:
+        return saida, "FALHOU nem pedi: sem cota"
+    cmd =["codex", "exec", "--json", "-s", "read-only", "--skip-git-repo-check"]
     for r in refs:
         cmd += ["-i", str(r)]
     t0 = time.time()
@@ -34,6 +38,8 @@ def gera(saida, prompt, refs=(), teto=600, texto=False):
     fio = next((json.loads(l).get("thread_id") for l in r.stdout.splitlines() if '"thread_id"' in l), None)
     achadas = sorted((CASA / "generated_images" / str(fio)).glob("*.png"), key=lambda p: p.stat().st_mtime) if fio else []
     if not achadas:
+        if ate := cota(r.stdout):
+            SEM_COTA.append(ate); return saida, f"FALHOU sem cota no Codex até {ate}"
         return saida, "FALHOU " + (r.stdout[-300:] + r.stderr[-200:]).replace("\n", " ")
     saida.write_bytes(achadas[-1].read_bytes())
     return saida, f"ok {time.time() - t0:.0f}s"
@@ -47,6 +53,7 @@ if __name__ == "__main__":
             with ThreadPoolExecutor(n) as ex:
                 for s, st in ex.map(lambda x: gera(SAIDA / x["saida"], x["prompt"], [SAIDA / r for r in x.get("refs", [])], texto=x.get("texto", False)), json.loads(Path(lista).read_text())):
                     print(time.strftime("%H:%M:%S"), s.name, st, flush=True); falhou += [s.name] if st.startswith("FALHOU") else []
+            if SEM_COTA: print(f"parei: o Codex está sem cota até {SEM_COTA[0]}. Rode de novo depois: o que ficou pronto é pulado."); sys.exit(3)
             if falhou: raise SystemExit(f"parei em {lista}: faltou {falhou}. Rode de novo: o que ficou pronto é pulado.")
-    elif len(a) >= 2: print(*gera(a[0], Path(a[1]).read_text(), a[2:]))
+    elif len(a) >= 2: print(*gera(a[0], Path(a[1]).read_text(), a[2:])); sys.exit(3 if SEM_COTA else 0)
     else: raise SystemExit(__doc__)
