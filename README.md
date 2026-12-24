@@ -130,7 +130,7 @@ Este kit serve para transformar um assunto, ou a história de quem cuidou de voc
 - **[Legendas em outro idioma](kit/legenda.py)**: cria o arquivo de legenda no tempo de cada frase. As traduções dos três filmes, em inglês e espanhol, já vêm.
 - **[Comparador de geradores](kit/compara.py)**: põe a mesma cena do Agnes e do Magnific lado a lado e mede nitidez e movimento. Precisa dos dois clipes prontos.
 - **[Playbook](PLAYBOOK.md)**: ensina o caminho da pasta vazia ao filme, com um exemplo de três cenas e uma tabela do que fazer quando dá errado.
-- **[Custos e erros medidos](docs/DADOS.md)**: mostra quanto custou, quanto demorou e o que deu errado, com dados de 22 e 23/12/2026. Conta o final dos filmes.
+- **[Custos e erros medidos](docs/DADOS.md)**: mostra quanto custou, quanto demorou e o que deu errado, com dados de 22 a 24/12/2026. Conta o final dos filmes.
 
 ---
 

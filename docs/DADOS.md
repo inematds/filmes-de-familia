@@ -1,6 +1,6 @@
 # DADOS: fatos medidos do projeto (fonte do guia, do README e do PLAYBOOK)
 
-Tudo aqui foi medido em 22 e 23/12/2026, neste projeto. Número que não está aqui não entra em página nenhuma.
+Tudo aqui foi medido de 22 a 24/12/2026, neste projeto. Número que não está aqui não entra em página nenhuma.
 
 ## Os três filmes
 
