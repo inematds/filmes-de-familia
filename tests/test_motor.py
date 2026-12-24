@@ -112,6 +112,12 @@ class Motor(unittest.TestCase):
         s.ate("filme"); n = len(dubles.pedidos(s.T / "codex")); s.muda("C15", "montagem", frase={"ini": 1.0, "texto": "Ela pesava tão pouco."}); s.assertEqual(s.roda("refaz", "mae", "C15", "troca a frase"), 0)
         s.assertEqual(len(dubles.pedidos(s.T / "codex")), n); s.assertEqual(len(s.chamadas("agnes")), 1); s.assertEqual(s.chamadas("monta")[-1], ["mae", "--motor", "agnes"]); s.assertIn("Ela pesava tão pouco.", (s.base / "mae/HISTORIA.md").read_text())
 
+    def test_mudanca_a_mao_no_filme_json(s):
+        s.ate("ensaio"); f = s.base / "mae/filme.json"; F = json.loads(f.read_text()); n = len(dubles.pedidos(s.T / "codex")); F["cenas"][4]["quadro"] += " No dog."; f.write_text(json.dumps(F)); s.assertEqual(s.roda("segue", "mae"), 0)
+        s.assertEqual(s.estado()["etapa"], "quadros"); s.assertEqual(len(dubles.pedidos(s.T / "codex")), n + 1); s.roda("segue", "mae"); m = len(s.chamadas("monta"))
+        F["cenas"][14]["frase"]["texto"] = "Ela pesava tão pouco."; f.write_text(json.dumps(F)); s.assertEqual(s.roda("segue", "mae", "--gerador", "agnes"), 0); s.assertEqual((s.estado()["etapa"], len(s.chamadas("monta")), s.chamadas("agnes")), ("ensaio", m + 1, []))
+        s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(s.estado()["etapa"], "clipes")
+
     def test_refaz_movimento_no_magnific_cobra_so_o_clipe(s):
         s.ate("ensaio"); s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"); s.roda("segue", "mae"); s.muda("C05", "movimento", movimento="She climbs slowly. Static camera.")
         s.assertEqual(s.roda("refaz", "mae", "C05", "ela sobe rápido demais"), 4); s.assertIn("1 clipes no Magnific custam 550 créditos", s.tela); s.assertEqual(len([c for c in s.chamadas("magnific") if c[0] == "lote"]), 1)

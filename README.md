@@ -6,11 +6,11 @@
 
 ## O que é
 
-**Filmes de Família são três curtas de animação feitos com IA, e o kit que fez os três.** Serve para quem guarda a
-história de alguém que cuidou da família e nunca editou um vídeo. Você conta a história e aprova cada etapa. A IA
-escreve as cenas, desenha e anima; os programas deste repositório põem as frases, os sons e a música e montam o filme.
-Aqui estão o pedido de cada cena, a montagem, quanto custou e o que deu errado. Você precisa do Codex, por assinatura,
-e de um gerador de vídeo.
+**Filmes de Família são três curtas de animação feitos com IA, o kit que fez os três e um motor que faz o próximo: você
+dá um assunto e ele leva até o filme.** Serve para quem guarda a história de alguém que cuidou da família e nunca editou
+um vídeo. Você dá o assunto, ou conta a lembrança, e aprova cada etapa. A IA escreve as cenas, desenha e anima; os
+programas deste repositório põem as frases, os sons e a música e montam o filme. Aqui estão o pedido de cada cena, a
+montagem, quanto custou e o que deu errado. Você precisa do Codex, por assinatura, e de um gerador de vídeo.
 
 ## 📖 Guia de uso
 
@@ -24,32 +24,50 @@ Guia completo, com os três filmes inteiros, imagens de cada etapa e a comparaç
 
 No [aplicativo do ChatGPT](https://developers.openai.com/codex/app) para computador, abra uma pasta vazia e escolha **Codex** na barra
 do lado. Ou, no [aplicativo do Claude](https://code.claude.com/docs/en/desktop-quickstart), abra a aba **Code** e escolha a
-pasta. Preencha as três linhas e cole:
+pasta. Preencha a linha do assunto e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/filmes-de-familia: o README, o PLAYBOOK e a pasta roteiro. Explique em linguagem simples o que o kit faz, o que eu preciso ter e quanto custa. Não instale, não crie conta e não gaste nada antes do meu sim.
+Leia o repositório https://github.com/inematds/filmes-de-familia: o README e o arquivo skills/filme-de-familia/SKILL.md. Explique em linguagem simples o que o motor faz, o que eu preciso ter e quanto custa. Não instale, não crie conta e não gaste nada antes do meu sim.
 
-Quem cuidou de mim: (escreva aqui)
-Um gesto que essa pessoa sempre fazia: (escreva aqui)
-No fim, a minha família deve sentir: (escreva aqui)
+O assunto do meu filme, ou a lembrança que eu quero contar: (escreva aqui)
 
-Se faltar alguma coisa para contar a história, me pergunte, uma pergunta por vez.
-
-Faça uma etapa por vez e espere o meu sim em cada uma:
-1. A história em cenas, com as frases da tela e sem nenhuma fala.
-2. A ficha de cada pessoa e de cada lugar, a partir da minha descrição.
-3. O desenho inicial de cada cena.
-4. A música, com licença de uso, e um ensaio do filme com os desenhos parados.
-5. Os clipes, começando pelo gerador de US$ 0.
-6. As frases e os sons que faltarem.
-7. A montagem.
+Depois do meu sim, siga o SKILL.md. Faça uma etapa por vez, me mostre o resultado e espere o meu sim em cada uma: a história, as fichas das pessoas e dos lugares, os desenhos, o ensaio com a música, os clipes e o filme.
 
 Antes de qualquer gasto, diga o serviço, a quantidade e o preço total, e espere o meu sim. Vale também para tentar de novo.
 
-Confira cada desenho e cada clipe antes de me mostrar. No fim, me entregue o filme, o crédito da música e a lista do que deu errado.
+No fim, me entregue o filme, o crédito da música e a lista do que deu errado.
 ```
 
 A IA lê este repositório, explica e pergunta antes de instalar ou gastar. Você responde e aprova.
+
+## Do assunto ao filme, com o motor
+
+```bash
+python3 motor/filme.py novo "o avô que consertava tudo"
+```
+
+Em 10 a 15 minutos ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
+português, e para. Daí em diante é uma etapa por vez, e nada anda sem você:
+
+| Você digita | Ele faz e mostra |
+|---|---|
+| `segue <nome>` | o retrato de cada pessoa e de cada lugar |
+| `segue <nome>` | o desenho inicial de cada cena |
+| `segue <nome>` | o ensaio: desenhos parados, frases e música, com a música subindo na hora certa |
+| `segue <nome> --gerador agnes` | os clipes, no gerador que **você** disser |
+| `segue <nome>` | o filme montado, o crédito da música e a lista do que deu errado |
+
+Todo comando começa com `python3 motor/filme.py`. Não gostou de alguma coisa? `refaz <nome> C04 "a mão está errada"` ou
+`refaz <nome> historia "conte a outra ideia"`: só o que mudou é feito de novo. `estado` diz onde cada filme parou.
+
+- **Sem o nome do gerador, ele para no ensaio.** Não escolhe por você e não troca de serviço sozinho.
+- **No Magnific, mostra o preço e para.** Só gera com `--creditos` igual ou maior que o total.
+- **Acabou a cota do Codex?** Ele diz até quando e, depois, continua de onde parou.
+- **Quer ir direto?** `--direto` não para entre as etapas: a IA confere no seu lugar. As três regras acima continuam.
+- **Nunca publica.**
+
+**O que já rodou, em 24/12/2026:** a história, as paradas, o ensaio e a montagem. **O que ainda não rodou:** desenhar e animar
+um filme novo pelo motor. Os três filmes daqui foram feitos com o mesmo kit, peça por peça.
 
 ## Os três filmes
 
@@ -115,6 +133,7 @@ mkdir -p output/musica
 - **Magnific:** não usa chave. No Claude Code, adicione o conector `https://mcp.magnific.com` e entre na sua conta.
 - **Músicas:** baixe em https://www.scottbuckley.com.au e salve em `output/musica/` com estes nomes:
   `within-our-nature.mp3` (O Fio Vermelho), `with-these-hands.mp3` (No Colo) e `chasing-daylight.mp3` (Depois Eu Ligo).
+  O motor conhece mais quatro do mesmo autor (`motor/musicas.json`) e, quando chega a hora, diz qual falta e onde baixar.
 
 Tudo o que o kit gera fica em `output/`. Para usar outra pasta: `export FILMES_SAIDA=/caminho/da/pasta`.
 
@@ -124,6 +143,7 @@ Tudo o que o kit gera fica em `output/`. Para usar outra pasta: `export FILMES_S
 python3 roteiro/gera.py                              # grava as cenas e as listas de desenho
 python3 kit/telas.py amostra output/amostra-telas    # todas as frases e os cartões finais, em PNG
 python3 kit/som.py amostra output/amostra-som        # sete sons feitos em código, em WAV
+python3 -m unittest discover -s tests                # os testes do kit e do motor
 ```
 
 A primeira linha responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros`, e depois o mesmo para `colo` e `ligo`.
@@ -132,14 +152,25 @@ A primeira linha responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros`, e
 
 | Etapa | Onde |
 |---|---|
+| História, crítica e conferência, no motor | `FILMES_IA` (`claude` ou `codex`), `FILMES_IA_MODELO` e `FILMES_IA_ESFORCO`. Vazio = o padrão da sua conta |
 | Desenhos | `model`, na configuração do seu Codex |
 | Clipes no Agnes | `kit/agnes.py`, no código |
-| Clipes no Magnific | `MOTOR`, em `roteiro/gera.py` (modelo e tamanho de cada filme) |
+| Clipes no Magnific, pelo motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo e tamanho) |
+| Clipes no Magnific, nos três filmes | `MOTOR`, em `roteiro/gera.py` |
 | Quem chama o Magnific | `kit/magnific.py`, no código. Usa a cota do seu Claude Code |
 
 ### Arquivos
 
 ```text
+motor/filme.py      do assunto ao filme: novo, segue, refaz, olha, estado
+  ideias.md         a receita para achar uma história dentro de um assunto
+  historia.md       a receita para escrever as cenas, as frases e os pedidos de desenho
+  plateia.md, critica.md    quem escolhe e quem critica: nunca quem escreveu
+  olho.md           como a IA confere desenho e clipe
+  exemplo.json      No Colo, no formato do motor
+  musicas.json      as sete músicas que o motor conhece
+skills/filme-de-familia/    para o Claude Code ou o Codex usarem o motor por você
+tests/              os testes: sem rede, sem gasto
 roteiro/            fio.py, colo.py, ligo.py: um filme em cada arquivo
   gera.py           transforma os três em cenas.json e listas/
   corte-*.json      ordem, tempo, som e música de cada filme
@@ -149,6 +180,8 @@ kit/agnes.py        clipes a US$ 0
 kit/magnific.py     clipes pagos em créditos
 kit/telas.py        frases e cartões finais
 kit/som.py          música, som das cenas e sons em código
+kit/musica.py       acha o trecho em que a música sobe no auge
+kit/listas.py       transforma um filme em listas de trabalho
 kit/monta.py        monta o filme
 kit/grade.py, folha.py, tira.py    folhas para conferir desenhos e clipes
 kit/confere.sh      duração, tamanho, volume e tela preta do filme pronto
@@ -156,12 +189,30 @@ kit/legenda.py      legenda em outro idioma, para o YouTube (.srt) ou para um si
 kit/compara.py      a mesma cena, nos dois geradores, lado a lado
 docs/DADOS.md       custos, tempos e erros medidos
 FALHAS.md           o que quebrou e a menor correção
-output/             o que o kit gera (fora do Git)
+output/             o que o kit gera (fora do Git). Cada filme do motor tem a sua pasta aqui dentro
 ```
+
+Outras opções do motor: `FILMES_MUSICA` (onde estão as músicas; o padrão é `output/musica`) e `FILMES_ASSINATURA` (a linha
+embaixo do título, no cartão final; o padrão é `um filme do inema.club`).
 
 ## O processo, do início ao fim
 
-🧠 você, com a IA · ⚙️ programa · 🤖 IA geradora. O exemplo usa No Colo (`colo`).
+🧠 você, com a IA · ⚙️ programa · 🤖 IA geradora.
+
+**Com o motor.** `mae` é o nome do filme, que ele diz no primeiro passo.
+
+| # | Quem | O que acontece | Comando |
+|---|---|---|---|
+| 1 | 🧠 | Você dá o assunto | `python3 motor/filme.py novo "a mãe que esperava no portão" --nome mae` |
+| 2 | 🤖 | Oito ideias, três histórias, uma escolhida, criticada e reescrita | no mesmo comando |
+| 3 | 🧠 | Ler `output/mae/HISTORIA.md`. Se quiser, mudar | `python3 motor/filme.py refaz mae historia "o que mudar"` |
+| 4 | 🤖 🧠 | Fichas: o retrato de cada um. Olhar `ver/fichas.jpg` | `python3 motor/filme.py segue mae` |
+| 5 | 🤖 🧠 | O desenho de cada cena. Olhar `ver/quadros.jpg` | `python3 motor/filme.py segue mae` |
+| 6 | ⚙️ 🧠 | Música e ensaio. Assistir | `python3 motor/filme.py segue mae` |
+| 7 | 🤖 🧠 | Clipes, no gerador que você nomear. Olhar e escutar | `python3 motor/filme.py segue mae --gerador agnes` |
+| 8 | ⚙️ | O filme, em `output/mae/entrega/` | `python3 motor/filme.py segue mae` |
+
+**À mão, peça por peça,** como fizemos os três. O exemplo usa No Colo (`colo`).
 
 | # | Quem | O que acontece | Comando |
 |---|---|---|---|
@@ -186,8 +237,8 @@ output/             o que o kit gera (fora do Git)
 
 ## Como trocar a história pela sua
 
-O kit conhece três filmes: `fio`, `colo` e `ligo`. O caminho mais curto é reescrever um deles. O
-[PLAYBOOK](PLAYBOOK.md) mostra cada passo. Resumo, para `colo`:
+O caminho mais curto é o motor: ele cria a pasta do seu filme e não mexe nos nossos. Para decidir cada palavra à mão,
+reescreva um dos três filmes do kit. O [PLAYBOOK](PLAYBOOK.md) mostra cada passo. Resumo, para `colo`:
 
 1. Reescreva `roteiro/colo.py`: estilo, fichas, cenas e frases.
 2. Apague as listas antigas dele (`roteiro/listas/colo-*`) e rode `python3 roteiro/gera.py`.

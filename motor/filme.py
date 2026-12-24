@@ -93,6 +93,8 @@ class Filme:
     def clipes_de(s, g):
         for c in le(s.P / "roteiro/cenas.json"): yield c["id"], s.P / g / f"{c['id']}.mp4", soma(c["movimento"], c["seg"], marca(s.P / f"quadros/{c['id']}.png"))
 
+    def montagem(s): return soma(contrato.itens(s.F), [c.get("frase") for c in s.F["cenas"]], contrato.cartao(s.F), s.F["musica"], s.F["auge"])          # o que muda o ensaio e o filme sem mudar desenho nem clipe
+
     def vencidos(s, itens, prefixo="", tira=None):
         """Afasta o que foi feito com um pedido que mudou e anota o que é novo. Devolve os ids afastados."""
         saiu = []
@@ -143,6 +145,7 @@ class Filme:
     def ensaio(s, **_):
         s.prepara(trechos=s.musica()); rc, _ = s.kit("monta.py", s.nome, "--animatico")
         if rc: raise Parou("o ensaio não montou: a linha acima diz por quê")
+        s.E["montado"] = s.montagem()
 
     # ---------- clipes: aqui moram os dois portões ----------
     def clipes(s, creditos=None, **_):
@@ -195,7 +198,7 @@ class Filme:
         if rc or not mp4.exists(): raise Parou("o filme não montou: a linha acima diz por quê")
         _, txt = s.kit("confere.sh", mp4); m = contrato.credito(s.F["musica"]["arquivo"]); L = [f"# {s.F['titulo']}", "", f"Filme: `{mp4.name}`. Gerador dos clipes: {g}.", "", "## Crédito da música, obrigatório em quem publicar", ""]
         L += [f"'{m['titulo']}' by {m['autor']} - released under {m['licenca']}. {m['onde'].split('//')[-1]}" if m else s.F["musica"].get("credito", "a música é sua: confira a licença"), "", "## Conferência técnica", "", f"`{txt.strip()}`", "", "## O que deu errado no caminho", "", *([f"- {x}" for x in s.E["errado"]] or ["- Nada anotado."])]
-        (s.P / "entrega/LEIA.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        (s.P / "entrega/LEIA.md").write_text("\n".join(L) + "\n", encoding="utf-8"); s.E["montado"] = s.montagem()
 
     # ---------- andar ----------
     def faz(s, etapa, **k):
@@ -207,11 +210,11 @@ class Filme:
         s.E.update(etapa=etapa, fazendo=None); s.grava()
 
     def pendente(s):
-        """A primeira etapa que ficou devendo depois de uma mudança, sem passar de onde o filme já estava."""
+        """A primeira etapa que ficou devendo depois de uma mudança (com refaz ou à mão no filme.json), sem passar de onde o filme já estava."""
         i = ETAPAS.index(s.E["etapa"] or "historia"); g = s.E["gerador"]; s.prepara(); vale = lambda L, p="": all(arq.exists() and sm and s.E["feito"].get(p + k, sm) == sm for k, arq, sm in L)
         for e, ok in (("fichas", lambda: vale(s.desenhos("fichas"))), ("quadros", lambda: vale(s.desenhos("quadros"))), ("clipes", lambda: vale(s.clipes_de(g), g + "/"))):
             if i >= ETAPAS.index(e) and not ok(): return e
-        return {"ensaio": "ensaio", "filme": "filme"}.get(ETAPAS[i])          # só a montagem mudou
+        return ETAPAS[i] if ETAPAS[i] in ("ensaio", "filme") and s.E.get("montado") != s.montagem() else None          # só a montagem mudou
 
     def cabe(s, n, creditos):
         """No Magnific, refazer cobra de novo: só dentro do que foi autorizado."""
@@ -230,7 +233,7 @@ class Filme:
     def anda(s, direto=False, **k):
         s.E["gasto_agora"] = 0
         while True:
-            e = s.proxima()
+            e = (s.E["etapa"] and not s.E["fazendo"] and s.pendente()) or s.proxima()
             if not e: return print(f"{s.nome} já está pronto: {s.P / 'entrega'}\nPara mudar uma cena: {comando('refaz', s.nome, 'C04', chr(34) + 'o que mudar' + chr(34))}")
             if direto and e == "clipes" and not s.E["gerador"]: s.mostra("ensaio")
             print(f"\n== {s.nome}: {e}", flush=True); s.faz(e, **k)

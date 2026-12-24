@@ -24,6 +24,8 @@ Um filme de até um minuto e meio, com imagem, som, música e poucas frases na t
 
 🧠 você, com a sua IA · ⚙️ programa do kit · 🤖 IA que desenha ou anima
 
+Há dois caminhos. **Com o motor**, você dá um assunto e ele faz este desenho inteiro, parando em cada etapa: é o atalho, logo depois do passo 2. **À mão**, passos 3 a 10, você decide cada palavra.
+
 ## 2. Antes de começar
 
 | O quê | Como conferir | Resposta esperada |
@@ -42,7 +44,8 @@ Os passos marcados com ✅ foram refeitos numa cópia limpa em 23/12/2026, sem g
 ```text
 filmes-de-familia/
   .env                      a sua chave do Agnes (nunca vai para o Git)
-  roteiro/colo.py           a sua história: fichas, cenas e frases
+  motor/                    do assunto ao filme: as receitas e o programa
+  roteiro/colo.py           a sua história, à mão: fichas, cenas e frases
   roteiro/corte-colo.json   ordem, tempo, som e música
   roteiro/listas/           feitas pelo gera.py
   kit/                      os programas
@@ -52,6 +55,7 @@ filmes-de-familia/
   output/magnific/          os clipes do Magnific
   output/montagem/          o ensaio
   output/entrega/           o filme pronto
+  output/<nome>/            um filme do motor, com tudo dele dentro: HISTORIA.md, quadros/, ver/, entrega/
 ```
 
 ## 4. Passos
@@ -78,7 +82,36 @@ python3 kit/som.py amostra output/amostra-som
 
 **Deu certo se** `git status` não mostrar o `.env`.
 
-### Passo 3. Transformar a lembrança em cenas (🧠)
+### Atalho: do assunto ao filme, com o motor (🤖 faz, 🧠 aprova)
+
+```bash
+python3 motor/filme.py novo "a mãe que esperava no portão" --nome mae
+```
+
+Ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Nas nossas medidas levou de 10 a 13 minutos. No fim, mostra as frases da tela e para. Leia `output/mae/HISTORIA.md`: tem a história cena por cena, em português, e as outras ideias, caso você prefira uma delas.
+
+Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa seguinte:
+
+| Comando | O que ele faz | O que olhar antes do próximo `segue` |
+|---|---|---|
+| `python3 motor/filme.py segue mae` | as fichas | `ver/fichas.jpg`: é essa pessoa? |
+| o mesmo | os desenhos | `ver/quadros.jpg`: mãos, rosto, lugar, e nada que conte o final |
+| o mesmo | a música e o ensaio | `montagem/mae-animatico.mp4`: dá tempo de ler? A música sobe junto? |
+| `… segue mae --gerador agnes` | os clipes | os clipes, um por um, com som |
+| `… segue mae` | o filme | `entrega/`: o mp4 e o `LEIA.md` |
+
+- **Mudar uma coisa:** `python3 motor/filme.py refaz mae C04 "a mão dela está errada"`. Vale para cena (`C04`), ficha (`c-ana`) ou `historia`. O antigo vai para `antigo/`, e só é refeito o que depende daquilo: um desenho novo pede clipe novo; uma frase nova, só a montagem.
+- **Segunda opinião:** `python3 motor/filme.py olha mae` manda a IA comparar cada desenho com a ficha e o pedido.
+- **Sem o nome do gerador, ele para no ensaio.** No Magnific, mostra o preço e só gera com `--creditos` igual ou maior que o total. Refazer uma cena lá pede o preço de novo.
+- **Sem parar:** `--direto` faz tudo em seguida, com a IA conferindo no seu lugar. As duas regras de cima continuam.
+- **Mexer à mão:** a história mora em `output/mae/filme.json`. Mudou o arquivo? Rode `segue` ou `refaz`: ele percebe o que deixou de valer.
+- **Medida de um filme menor ou maior:** `--segundos 60`. O padrão é 90.
+
+**Deu certo se** `python3 motor/filme.py estado` disser em que etapa o filme está e qual é o próximo comando. ✅ História, paradas, ensaio e montagem rodaram em 24/12/2026. Desenhar e animar um filme novo por este caminho ainda não.
+
+**Trocar a receita:** a escrita está em `motor/ideias.md`, `historia.md`, `plateia.md` e `critica.md`, em português. Mudou? Teste com três assuntos bem diferentes e peça a alguém de fora para escolher entre a versão antiga e a nova, sem dizer qual é qual.
+
+### Passo 3. Transformar a lembrança em cenas, à mão (🧠)
 
 O kit conhece três filmes: `fio`, `colo` e `ligo`. O caminho mais curto é reescrever um deles. Aqui, `colo`. Cole na sua IA:
 
@@ -296,10 +329,15 @@ Não há nada para agendar: é um filme por vez. Para os lotes longos, deixe o t
 | A imagem desmente a frase | quem fez já sabe a história | passo 11, e diga no pedido quem faz o gesto e para onde olha |
 | Voz ou campainha fora de hora | o som veio com o clipe | `"som": false` na cena |
 | O Codex avisa que acabou a cota | limite do seu plano | espere voltar e rode o mesmo comando |
+| `PAREI: … sem cota até …` | o mesmo, no motor | rode `segue <nome>` depois da hora mostrada: ele continua na mesma etapa |
+| `PAREI, falta a sua autorização` | falta dizer o gerador ou aprovar o preço | a própria mensagem traz o comando |
+| `falta a música … em …` | a música escolhida não está na biblioteca | baixe no endereço mostrado e salve em `output/musica/` com aquele nome |
+| `já há uma etapa rodando` | outro terminal está fazendo este filme | espere terminar |
+| `a resposta ainda veio com erro` | a IA de texto errou o formato três vezes | rode de novo; a resposta crua fica em `cru/` |
 
 ## 7. Próximos passos
 
-- **Outro filme:** reescreva `fio` ou `ligo` do mesmo jeito. Os cartões deles são `UF` e `UL`.
+- **Outro filme:** `python3 motor/filme.py novo "outro assunto"`. À mão, reescreva `fio` ou `ligo` do mesmo jeito: os cartões deles são `UF` e `UL`.
 - **Outro idioma:** traduza as `FRASES` e o cartão, rode o `gera.py` e monte de novo. Os clipes são os mesmos.
 - **Só a legenda:** ponha as traduções em `roteiro/legendas.json` e rode `python3 kit/legenda.py colo en output/colo.en.srt`. O YouTube aceita esse arquivo.
 - **Publicar:** ponha o crédito da música na descrição e leia os termos do gerador que você usou.
