@@ -104,7 +104,7 @@ class Filme:
 
     def guarda(s, recusou=()):
         """Antes de mudar: a história de agora, com o que o leitor disse dela, fica em antigo/ para o comando volta."""
-        poe(s.antigo("filme.json"), {**s.F, "leitor": s.E.get("leitor"), "recusou": list(recusou)})
+        poe(s.antigo("filme.json"), {**s.F, "leitor": s.E.get("leitor"), "etapa": s.E["etapa"], "recusou": list(recusou)})
 
     # ---------- o que já foi feito, e se ainda vale ----------
     def prepara(s, motor="agnes", trechos=None):
@@ -311,13 +311,13 @@ class Filme:
 
     def volta(s, **k):
         """Desfaz a última mudança. A história de agora fica em antigo/, e o que estava pronto com a de antes volta sem ser feito de novo."""
-        L = sorted((s.P / "antigo").glob("*-filme.json")); tinha = s.E["etapa"]
+        L = sorted((s.P / "antigo").glob("*-filme.json"))
         if not L: raise SystemExit(f"nada para desfazer em {s.nome}")
-        s.E["gasto_agora"] = 0; s.registra(); velho = le(L[-1]); leitor, recusou = velho.pop("leitor", None), velho.pop("recusou", []); poe(s.antigo("desfeito.json"), s.F); L[-1].rename(s.antigo("voltou.json")); s.F = velho; s.E["leitor"] = leitor
+        s.E["gasto_agora"] = 0; s.registra(); velho = le(L[-1]); leitor, recusou = velho.pop("leitor", None), velho.pop("recusou", []); poe(s.antigo("desfeito.json"), s.F); L[-1].rename(s.antigo("voltou.json")); s.E.update(leitor=leitor, etapa=velho.pop("etapa", None) or "historia", fazendo=None); s.F = velho
         for nome in [n for n in recusou if n in s.E["guardado"]]: g = s.E["guardado"][nome]; s.afasta(s.arquivo(g["de"]), recusa=True); s.traz(g["de"], g["soma"], nome)
         s.mostra_historia(); e = s.pendente(); print(f"voltei {s.nome} para como estava antes da última mudança")
         if e: s.faz(e, **k)
-        s.mostra(e or tinha or "historia")
+        s.mostra(e or s.E["etapa"])
 
     # ---------- dizer onde está ----------
     def mostra(s, e):

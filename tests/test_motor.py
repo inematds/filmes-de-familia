@@ -141,7 +141,10 @@ class Motor(unittest.TestCase):
         s.assertIn("OUTRO", s.tela); s.assertIn("Preferiram a de antes: 4 a 0.\nNão gostou? python3 motor/filme.py volta mae", s.tela); s.assertNotEqual(H.read_text(), antes)
         s.assertEqual(s.roda("volta", "mae"), 0, s.tela); s.assertEqual(H.read_text(), antes); s.assertEqual(len(list((s.base / "mae/antigo").glob("*-desfeito.json"))), 1)
         with s.assertRaisesRegex(SystemExit, "nada para desfazer"): s.roda("volta", "mae")
-        s.assertEqual(H.read_text(), antes); s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(s.estado()["etapa"], "fichas")
+        s.assertEqual(H.read_text(), antes)
+        for e in ("fichas", "quadros", "ensaio"): s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(s.estado()["etapa"], e)
+        n, m = len(dubles.pedidos(s.T / "codex")), len(s.chamadas("monta")); s.roda("refaz", "mae", "historia", "outro título"); s.assertEqual(s.estado()["etapa"], "historia"); s.assertEqual(s.roda("volta", "mae"), 0, s.tela)
+        s.assertEqual((s.estado()["etapa"], len(dubles.pedidos(s.T / "codex")), len(s.chamadas("monta"))), ("ensaio", n, m))          # volta direto para onde estava, sem desenhar nem montar
 
     def test_volta_traz_desenhos_e_clipes_sem_fazer_nem_pagar_de_novo(s):
         s.ate("ensaio"); s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"); s.assertEqual(s.roda("segue", "mae"), 0, s.tela); P = s.base / "mae"; olha = lambda: {p.relative_to(P): p.read_bytes() for p in [*(P / "quadros").rglob("*.png"), *(P / "magnific").glob("*.mp4")]}
