@@ -2,27 +2,29 @@
 
 **Qué es:** el paso a paso para hacer un corto animado con tu historia. **Para quién es:** para ti, si vas a usar Claude Code o Codex y te animas a pegar comandos. Si solo quieres entender cómo funciona, consulta la [guía](https://inematds.github.io/filmes-de-familia/guia/es/).
 
-## 1. Lo que vas a crear
+## 1. Lo que vas a construir
 
-Una película de hasta un minuto y medio, con imágenes, sonido, música y unas pocas frases en pantalla. Nadie habla.
+Una película de hasta un minuto y medio, con imagen, sonido, música y pocas frases en pantalla. Nadie habla.
 
 ```text
- a sua lembrança
+ tu recuerdo
        │
- 🧠 cenas, fichas e frases ──► roteiro/colo.py
+ 🧠 escenas, fichas y frases ──► roteiro/colo.py
        │
- ⚙️ gera.py ──► listas de trabalho
+ ⚙️ gera.py ──► listas de trabajo
        │
- 🤖 fichas ──► 🤖 desenho inicial de cada cena ──► 🧠 você confere
+ 🤖 fichas ──► 🤖 dibujo inicial de cada escena ──► 🧠 tú revisas
        │
- 🧠 música e tempos ──► roteiro/corte-colo.json ──► ⚙️ ensaio com os desenhos parados
+ 🧠 música y tiempos ──► roteiro/corte-colo.json ──► ⚙️ ensayo con los dibujos quietos
        │
- 🤖 clipes: Agnes (US$ 0) ou Magnific (créditos) ──► 🧠 você olha e escuta
+ 🤖 clips: Agnes (US$ 0) o Magnific (créditos) ──► 🧠 tú miras y escuchas
        │
- ⚙️ monta.py: frases, som, música ──► o filme ──► 🧠 alguém de fora assiste
+ ⚙️ monta.py: frases, sonido, música ──► la película ──► 🧠 alguien de afuera la ve
 ```
 
 🧠 tú, con tu IA · ⚙️ programa del kit · 🤖 IA que dibuja o anima
+
+Hay dos caminos. **Con el motor**, le das un tema y él hace todo este esquema, deteniéndose en cada etapa: es el atajo, justo después del paso 2. **A mano**, pasos 3 a 10, tú decides cada palabra.
 
 ## 2. Antes de empezar
 
@@ -37,21 +39,23 @@ Una película de hasta un minuto y medio, con imágenes, sonido, música y unas 
 
 Volvimos a hacer los pasos marcados con ✅ en una copia limpia el 23/12/2026, sin gastar nada. En los demás pasos, la respuesta que ves viene de los registros de producción de nuestras películas.
 
-## 3. La estructura final
+## 3. El árbol final
 
 ```text
 filmes-de-familia/
-  .env                      a sua chave do Agnes (nunca vai para o Git)
-  roteiro/colo.py           a sua história: fichas, cenas e frases
-  roteiro/corte-colo.json   ordem, tempo, som e música
-  roteiro/listas/           feitas pelo gera.py
-  kit/                      os programas
-  output/musica/            a sua música
-  output/quadros/           os desenhos; em ficha/, os retratos
-  output/agnes/             os clipes do Agnes
-  output/magnific/          os clipes do Magnific
-  output/montagem/          o ensaio
-  output/entrega/           o filme pronto
+  .env                      tu clave de Agnes (nunca va a Git)
+  motor/                    del tema a la película: las recetas y el programa
+  roteiro/colo.py           tu historia, a mano: fichas de personaje, escenas y frases
+  roteiro/corte-colo.json   orden, tiempo, sonido y música
+  roteiro/listas/           hechas por gera.py
+  kit/                      los programas
+  output/musica/            tu música
+  output/quadros/           los dibujos; en ficha/, los retratos
+  output/agnes/             los clips de Agnes
+  output/magnific/          los clips de Magnific
+  output/montagem/          el ensayo
+  output/entrega/           la película lista
+  output/<nome>/            una película del motor, con todo lo suyo adentro: HISTORIA.md, quadros/, ver/, entrega/
 ```
 
 ## 4. Pasos
@@ -68,30 +72,62 @@ python3 kit/telas.py amostra output/amostra-telas
 python3 kit/som.py amostra output/amostra-som
 ```
 
-**Funcionó si** `gera.py` muestra `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros` (fio: 18 escenas, 90 s por generar, 3 fichas de personaje y 5 textos en pantalla) y dos líneas más, y si en las carpetas de muestra encuentras las frases en PNG y siete sonidos en WAV.
+**Salió bien si** `gera.py` responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros` (fio 18 escenas, 90 s por generar; 3 fichas; 5 letreros) y dos líneas más, y si las dos carpetas de muestra tienen las frases en PNG y siete sonidos en WAV.
 
 ### Paso 2. Preparar el generador de video (🧠)
 
-**Agnes:** crea la clave en https://agnes-ai.com, ejecuta `cp .env.example .env` y completa `AGNES_API_KEY`. Con una clave basta.
+**Agnes:** crea la clave en https://agnes-ai.com, ejecuta `cp .env.example .env` y completa `AGNES_API_KEY`. Con una basta.
 
-**Magnific:** en Claude Code, agrega el conector `https://mcp.magnific.com` e inicia sesión en tu cuenta. No hay ninguna clave que guardar.
+**Magnific:** en Claude Code, agrega el conector `https://mcp.magnific.com` y entra a tu cuenta. No hay clave que guardar.
 
-**Funcionó si** `git status` no muestra el archivo `.env`.
+**Salió bien si** `git status` no muestra el `.env`.
 
-### Paso 3. Convertir el recuerdo en escenas (🧠)
+### Atajo: del tema a la película, con el motor (🤖 hace, 🧠 aprueba)
 
-El kit trae tres películas: `fio`, `colo` y `ligo`. Lo más rápido es reescribir una de ellas. Aquí usamos `colo`. Pega esto en tu IA:
-
-```text
-Lee roteiro/colo.py y roteiro/gera.py. Voy a contarte quién me cuidó, un gesto de esa persona y qué
-quiero que sienta mi familia al final. Pregúntame lo que falte, una cosa a la vez. Luego reescribe
-roteiro/colo.py con MI historia y reemplaza todo lo anterior: estilo, fichas de personaje, escenas y frases.
-Reglas: nadie habla; un objeto de color vivo reaparece a lo largo de toda la historia; cada escena tiene un solo movimiento;
-usa como máximo una frase corta por escena; la frase nunca describe lo que ya se ve. Muéstrame el guion en
-portugués, escena por escena, antes de grabar. Todavía no dibujes nada.
+```bash
+python3 motor/filme.py novo "la mamá que esperaba en el portón" --nome mae
 ```
 
-El archivo siempre tiene estas seis partes. Este ejemplo funciona con tres escenas:
+Crea ocho ideas, descarta las que se salen del tema, escribe tres completas, elige una, la critica y la reescribe. En nuestras mediciones tardó de 8 a 12 minutos. Al final, muestra las frases de la pantalla y se detiene. Lee `output/mae/HISTORIA.md`: tiene la historia escena por escena, en portugués, y las otras ideas, por si prefieres alguna de ellas.
+
+Cada `segue` es tu sí a lo que acabas de ver, y hace solo la etapa siguiente:
+
+| Comando | Qué hace | Qué mirar antes del próximo `segue` |
+|---|---|---|
+| `python3 motor/filme.py segue mae` | las fichas de personaje | `ver/fichas.jpg`: ¿es esa persona? |
+| el mismo | los dibujos | `ver/quadros.jpg`: manos, rostro, lugar, y nada que cuente el final |
+| el mismo | la música y el ensayo | `montagem/mae-animatico.mp4`: ¿da tiempo de leer? ¿La música sube al mismo tiempo? |
+| `… segue mae --gerador agnes` | los clips | los clips, uno por uno, con sonido |
+| `… segue mae` | la película | `entrega/`: el mp4 y el `LEIA.md` |
+
+- **Cambiar una cosa:** `python3 motor/filme.py refaz mae C04 "su mano está mal"`. Sirve para escena (`C04`), ficha (`c-ana`), `cartao`, `titulo`, `musica` o `historia`. ¿Quieres una sugerencia del lector? `refaz mae historia "acepto la sugerencia de la C13"`. Lo anterior se va a `antigo/`, y solo se rehace lo que depende de eso: un dibujo nuevo pide un clip nuevo; una frase nueva, solo el montaje.
+- **Deshacer:** `python3 motor/filme.py volta mae` deshace el último cambio. Los dibujos y clips de antes vuelven desde `antigo/`, sin generar ni cobrar de nuevo. Después de cada `refaz` en la historia, cuatro lectores de la IA comparan la versión anterior con la nueva, sin saber cuál es cuál, y te muestra el resultado.
+- **Cuidado con las sugerencias del lector.** Siempre encuentra algo. En nuestras pruebas, aceptarlas todas dejó la película más explicada y más débil. Cambia solo lo que te moleste a ti.
+- **Segunda opinión:** `python3 motor/filme.py olha mae` le pide a la IA que compare cada dibujo con la ficha y el pedido.
+- **Sin el nombre del generador, se detiene en el ensayo.** En Magnific, muestra el precio y solo genera con `--creditos` igual o mayor que el total. Rehacer una escena ahí pide el precio de nuevo.
+- **Sin parar:** `--direto` hace todo de corrido, con la IA revisando en tu lugar. Las dos reglas de arriba siguen valiendo.
+- **Tocar a mano:** la historia vive en `output/mae/filme.json`. ¿Cambiaste el archivo? Ejecuta `segue` o `refaz`: se da cuenta de lo que dejó de valer.
+- **Película más corta o más larga:** `--segundos 60`. El valor normal es 90.
+- **Otra película sale distinta:** quien crea las ideas recibe la lista de tus películas y de las tres de aquí. No repite objeto ni gesto, ni el color de las tres últimas.
+
+**Salió bien si** `python3 motor/filme.py estado` dice en qué etapa está la película y cuál es el próximo comando. ✅ Historia, pausas, ensayo y montaje funcionaron el 24/12/2026. Dibujar y animar una película nueva por este camino, todavía no.
+
+**Cambiar la receta:** la escritura está en `motor/ideias.md`, `fiel.md`, `historia.md`, `plateia.md` y `critica.md`, en portugués. ¿La cambiaste? Prueba con tres temas bien distintos. Pídele a alguien de afuera que elija entre la versión anterior y la nueva, sin decirle cuál es cuál, y pregúntale: "¿de qué trata la película?". La respuesta tiene que ser el tema que pediste.
+
+### Paso 3. Convertir el recuerdo en escenas, a mano (🧠)
+
+El kit conoce tres películas: `fio`, `colo` y `ligo`. El camino más corto es reescribir una de ellas. Aquí, `colo`. Pega esto en tu IA:
+
+```text
+Lee roteiro/colo.py y roteiro/gera.py. Te voy a contar quién me cuidó, un gesto de esa persona y lo que
+la familia debe sentir al final. Pregunta lo que falte, una pregunta a la vez. Después reescribe
+roteiro/colo.py con MI historia, sin dejar nada de la anterior: estilo, fichas, escenas y frases.
+Reglas: nadie habla; un objeto de color vivo vuelve a lo largo de toda la historia; cada escena tiene un solo movimiento;
+como máximo una frase corta por escena; la frase nunca describe lo que ya se ve. Muestra el guion en
+español, escena por escena, antes de grabar. No dibujes nada todavía.
+```
+
+El archivo tiene siempre estas seis partes. Este ejemplo, con tres escenas, funciona:
 
 ```python
 """O Lenço Verde: a avó que esperava no portão."""
@@ -107,7 +143,7 @@ FICHAS = {
     "c-pedro8": f"Character sheet, full body, plain grey background: {NETO8}, happy.",
     "c-casa": "The place, no people: a small white house with a low wooden gate, a dirt road and one mango tree.",
 }
-DERIVA = {}                      # {"c-rosa30": ["c-rosa80"]}: esta ficha se basa en la otra (la misma persona a otra edad)
+DERIVA = {}                      # {"c-rosa30": ["c-rosa80"]}: esta ficha sale de aquella (la misma persona, a otra edad)
 
 C = [   # código, segundos, referencias, lo que se ve, lo que se mueve
     ("C01", 5, ["c-rosa80", "c-casa"],
@@ -123,16 +159,16 @@ C = [   # código, segundos, referencias, lo que se ve, lo que se mueve
 FRASES = [("C01", .7, "Todo dia ela me esperava no portão."), ("C03", .7, "Ainda procuro o verde na estrada.")]
 ```
 
-- **El código de la ficha lleva guion** (`c-casa`). El de la escena (`C01`) va sin guion y nunca empieza con `U`.
-- **Una escena sin referencias** (`[]`) usa la ficha que termina en `casa`. Esa ficha muestra el lugar de la película.
-- **Las instrucciones para el generador van en inglés.** Así hicimos las tres películas. Las frases en pantalla van en tu idioma.
-- **Si la frase es larga,** `|` la divide en dos líneas. Si tapa a alguien, un cuarto valor cambia su altura: `("C01", .7, "Texto.", 330)`. ¿La escena tiene demasiada luz? Un quinto valor oscurece el fondo del texto: `("C01", .7, "Texto.", None, 2.6)`.
+- **El código de ficha lleva guion** (`c-casa`); el código de escena no lleva (`C01`) y no empieza con `U`.
+- **Una escena sin referencia** (`[]`) usa la ficha que termina en `casa`: es el lugar de la película.
+- **Los pedidos van en inglés.** Así hicimos las tres. Las frases de la pantalla quedan en tu idioma.
+- **Frase larga:** `|` la parte en dos líneas. Si tapa a alguien, un 4.º valor cambia la altura: `("C01", .7, "Texto.", 330)`. ¿Escena demasiado clara? Un 5.º valor oscurece detrás de la letra: `("C01", .7, "Texto.", None, 2.6)`.
 
-**Funcionó si** el guion te emociona al leerlo, antes de tener una sola imagen.
+**Salió bien si** te emocionas leyendo el guion, antes de que exista cualquier imagen.
 
 ### Paso 4. Cambiar la tarjeta final y generar las listas (⚙️) ✅
 
-La tarjeta final es el elemento `UC` de `CARTAO`, en `kit/telas.py`. Cambia la frase, el título, el color y el crédito de la música. En ese mismo archivo, cambia también la firma `um filme do inema.club` (una película de inema.club). **Si te saltas este paso, tu película termina con nuestra frase y nuestra firma.** Luego ejecuta:
+La tarjeta del final es el ítem `UC` de `CARTAO`, en `kit/telas.py`. Cambia la frase, el título, el color y el crédito de la música. Cambia también la firma `um filme do inema.club` (una película de inema.club), en el mismo archivo. **Sin eso, tu película termina con la frase y la firma de la nuestra.** Después:
 
 ```bash
 rm -f roteiro/listas/colo-*.json      # sin esto, quedan listas de la película anterior
@@ -140,37 +176,37 @@ python3 roteiro/gera.py
 python3 kit/telas.py amostra output/amostra-telas
 ```
 
-**Funcionó si** la línea de `colo` muestra tus números. En el ejemplo aparece `colo 3 cenas, 15 s a gerar; 3 fichas; 2 letreiros` (colo: 3 escenas, 15 s por generar, 3 fichas de personaje y 2 textos en pantalla). Abre `output/amostra-telas/UC.png` y comprueba que aparezcan la frase, el título, la firma y el crédito que elegiste. Si una frase no cabe en la pantalla, el programa se detiene y te avisa.
+**Salió bien si** la línea de `colo` tiene tus números. En el ejemplo: `colo 3 cenas, 15 s a gerar; 3 fichas; 2 letreiros` (colo 3 escenas, 15 s por generar; 3 fichas; 2 letreros). Abre `output/amostra-telas/UC.png`: la frase, el título, la firma y el crédito tienen que ser los tuyos. Si una frase no cabe en la pantalla, el programa se detiene y avisa.
 
-### Paso 5. Dibujar las fichas de personaje (🤖 dibuja, 🧠 revisa)
+### Paso 5. Dibujar las fichas (🤖 dibuja, 🧠 revisa)
 
 ```bash
 python3 kit/imagem.py lote roteiro/listas/colo-fichas-*.json 4
 ```
 
-El `4` indica cuántas imágenes se generan al mismo tiempo. La mitad de las nuestras tardó 84 segundos o menos. La más lenta tardó 177.
+El `4` es cuántas imágenes se hacen al mismo tiempo. La mitad de las nuestras salió en hasta 84 segundos; la más lenta tardó 177.
 
-**Revisa:** ¿se parece a la persona? Fíjate en el pelo, la marca en la cara y la edad. Para rehacer la ficha, cambia su texto, ejecuta `gera.py`, borra el PNG en `output/quadros/ficha/` y vuelve a ejecutar el lote. El programa se salta las imágenes que ya existen.
+**Revisa:** ¿es esa persona? El pelo, la marca del rostro, la edad. Para rehacer, cambia el texto de la ficha, ejecuta `gera.py`, borra el PNG en `output/quadros/ficha/` y ejecuta el lote de nuevo. Lo que ya existe se salta.
 
-### Paso 6. Dibujar el inicio de cada escena (🤖 dibuja, 🧠 revisa)
+### Paso 6. Dibujar el comienzo de cada escena (🤖 dibuja, 🧠 revisa)
 
 ```bash
 python3 kit/imagem.py lote roteiro/listas/colo-quadros-*.json 4
 python3 kit/grade.py output/colo.jpg 4 480 output/quadros/C*.png
 ```
 
-Abre `output/colo.jpg` y revisa las imágenes una por una:
+Abre `output/colo.jpg` y mira una por una:
 
-- ¿La cara y la ropa coinciden con las de la ficha?
-- ¿La sala, la calle y la luz se mantienen iguales de una escena a otra?
-- ¿Cada mano sostiene lo que debe?
-- ¿Alguna imagen revela el final antes de tiempo?
+- ¿el rostro y la ropa son los mismos de la ficha?
+- ¿la sala, la calle y la luz siguen iguales de una escena a la otra?
+- ¿cada mano sostiene lo que debía sostener?
+- ¿alguna imagen cuenta el final antes de tiempo?
 
-**¿Dos escenas en el mismo lugar?** Agrega el código de la primera a las referencias de la segunda, como aparece `C01` dentro de `C03` en el ejemplo. **Este es el momento más barato para corregir errores.** Después, cada error también te cuesta un clip.
+**¿El mismo lugar en dos escenas?** Pon el código de la primera en las referencias de la segunda, como el `C01` dentro de la `C03` del ejemplo. **Este es el paso más barato para corregir.** Después de él, cada error cuesta también un clip.
 
 ### Paso 7. Elegir la música y ajustar los tiempos (🧠 decide, ⚙️ monta) ✅
 
-Elige música que tengas permiso de usar y guárdala en `output/musica/`. Usamos música de Scott Buckley con licencia CC-BY 4.0. Puedes usarla libremente si le das crédito.
+Elige una música que puedas usar y guárdala en `output/musica/`. Las nuestras son de Scott Buckley, con licencia CC-BY 4.0: uso libre, con crédito.
 
 Reescribe `roteiro/corte-colo.json`. Para el ejemplo de tres escenas:
 
@@ -192,66 +228,66 @@ Reescribe `roteiro/corte-colo.json`. Para el ejemplo de tres escenas:
 
 | Campo | Qué hace |
 |---|---|
-| `dur`, `de` | cuántos segundos dura la escena en pantalla y desde qué segundo del clip empieza |
-| `funde`, `entra_preto` | duración del fundido con la escena anterior o de la entrada desde negro, en segundos |
-| `amb` | sonido de respaldo si el clip llega casi mudo: `vento`, `mar`, `chuva` o `tempestade` |
-| `alvo` | volumen promedio del sonido de la escena, en dB. Cuanto más cerca de cero, más alto |
-| `"som": false` | silencia el clip. `"som": ["magnific"]` conserva el sonido solo en la versión de ese generador |
+| `dur`, `de` | cuántos segundos queda la escena en pantalla, y desde qué segundo del clip |
+| `funde`, `entra_preto` | se mezcla con la escena anterior, o empieza en negro (segundos) |
+| `amb` | sonido de reserva, si el clip viene casi mudo: `vento`, `mar`, `chuva` o `tempestade` |
+| `alvo` | volumen medio del sonido de la escena, en dB. Más cerca de cero, más fuerte |
+| `"som": false` | apaga el sonido del clip. `"som": ["magnific"]` deja el sonido solo en la versión de ese generador |
 | `"de@agnes"` | cambia un campo solo para un generador |
-| `musicas` | fragmento de la música: `de` indica el segundo de la canción, `ini` el segundo de la película, `dur` la duración, y también puedes ajustar la entrada y la salida |
+| `musicas` | tramo de la música: `de` (segundo de la música), `ini` (segundo de la película), `dur`, entrada y salida |
 
-Prueba el ritmo con las imágenes fijas, sin gastar en clips:
+Mira el ritmo con los dibujos quietos, sin gastar en clips:
 
 ```bash
 python3 kit/monta.py colo --animatico
 ```
 
-El video se guarda en `output/montagem/colo-animatico.mp4`. **Funcionó si** tienes tiempo de leer las frases y el giro de la historia coincide con el cambio en la música.
+Sale en `output/montagem/colo-animatico.mp4`. **Salió bien si** las frases dan tiempo de leer y el giro de la historia cae junto con el giro de la música.
 
-### Paso 8a. Generar los clips en Agnes (🤖, US$ 0 por clip en diciembre de 2026)
+### Paso 8a. Hacer los clips en Agnes (🤖, US$ 0 por clip en diciembre de 2026)
 
 ```bash
 python3 kit/agnes.py tudo colo
 ```
 
-En nuestros registros apareció `C02 enviado 5s AGNES_API_KEY tentativa 1` (C02 enviado, 5 s, AGNES_API_KEY, intento 1) y luego `L10 baixado em 8.8 min` (L10 descargado en 8,8 min).
+Respuesta, como en nuestros registros: `C02 enviado 5s AGNES_API_KEY tentativa 1` (C02 enviado 5 s AGNES_API_KEY intento 1), después `L10 baixado em 8.8 min` (L10 descargado en 8,8 min).
 
-- **Indica siempre la película o la escena.** Si no lo haces, el programa las envía todas.
-- Después de 16 clips en un día, Agnes aceptó un pedido cada 5 minutos. En ese caso, agrega `--fila` al final para enviarlos de uno en uno.
+- **Di siempre la película o la escena.** Sin eso, las envía todas.
+- Después de 16 clips en el día, Agnes aceptó un pedido cada 5 minutos. Ahí usa `--fila` al final: uno a la vez.
 
-### Paso 8b. O generar los clips en Magnific (🤖, consume créditos)
+### Paso 8b. O hacer los clips en Magnific (🤖, gasta créditos)
 
-Primero revisa `MOTOR` en `roteiro/gera.py`. Ahí se definen el modelo y el tamaño. Si cambiaste algo, vuelve a ejecutar `gera.py`.
+Antes, revisa `MOTOR` en `roteiro/gera.py`: es el modelo y el tamaño. ¿Lo cambiaste? Ejecuta `gera.py` de nuevo.
 
 ```bash
-python3 kit/magnific.py custo roteiro/listas/colo-magnific.json    # solo consulta el precio
-python3 kit/magnific.py sobe colo                                  # sube las imágenes
-python3 kit/magnific.py gera roteiro/listas/colo-magnific.json 1 --so C01   # UNA escena para revisarla primero
+python3 kit/magnific.py custo roteiro/listas/colo-magnific.json    # solo pregunta el precio
+python3 kit/magnific.py sobe colo                                  # envía los dibujos
+python3 kit/magnific.py gera roteiro/listas/colo-magnific.json 1 --so C01   # UNA escena, para ver antes
 python3 kit/magnific.py baixa
-python3 kit/magnific.py lote roteiro/listas/colo-magnific.json     # genera las demás escenas y cobra
+python3 kit/magnific.py lote roteiro/listas/colo-magnific.json     # el resto: genera y cobra
 ```
 
-**Funcionó si** la última línea es `fim | sem clipe: []` (fin | sin clip: []). El programa se salta las escenas que ya están listas o que ya enviaste. Para volver a pedir una escena que falló, usa `gera … --so C04 --de-novo`.
+**Salió bien si** la última línea es `fim | sem clipe: []` (fin | sin clip: []). Una escena lista o ya enviada no se pide de nuevo. Una escena que falló solo vuelve con `gera … --so C04 --de-novo`. Un pedido que vuelve sin respuesta se repite hasta 4 veces, y puede que uno de ellos se haya cobrado: para que nunca repita solo, agrega `--uma-vez`. El motor siempre lo usa así.
 
-### Paso 9. Ver y escuchar cada clip (🧠)
+### Paso 9. Mirar y escuchar cada clip (🧠)
 
 ```bash
 python3 kit/folha.py output/clipes.jpg 6 output/agnes/C*.mp4
 ```
 
-La hoja muestra seis momentos de cada clip. Luego abre los clips uno por uno **con sonido**. Fíjate si aparece una mano de más, si desaparece un objeto, si a alguien le cambia la cara o si se oye una voz o un timbre que la historia no necesita.
+La hoja muestra seis momentos de cada clip. Después abre los clips, uno por uno, **con sonido**. Busca una mano de más, un objeto que desaparece, gente que cambia de rostro, una voz o un timbre que la historia no pide.
 
-- **¿El defecto aparece al final?** Reduce `dur` en el montaje. Es gratis.
-- **¿El sonido estorba?** Usa `"som": false` en esa escena.
-- **¿Tienes que rehacer el clip?** Cambia el texto que describe el movimiento y ejecuta `gera.py`. Luego:
+- **¿El defecto está al final?** Acorta `dur` en el montaje. Es gratis.
+- **¿El sonido molesta?** `"som": false` en esa escena.
+- **¿Hay que rehacer?** Cambia el texto del movimiento y ejecuta `gera.py`. Después:
 
-| Generador | Qué quitar antes de volver a pedir el clip |
+| Generador | Qué quitar del camino antes de pedir de nuevo |
 |---|---|
 | Agnes | `output/agnes/C04.mp4` y `output/agnes/C04.task` |
-| Magnific | `output/magnific/C04.mp4` y el elemento `"C04"` de `output/magnific/geracoes.json` |
-| Magnific, si también cambiaste la imagen | quita además el elemento `"C04"` de `output/magnific/ids.json` y ejecuta `sobe C04`. Si te saltas este paso, el generador anima la imagen anterior |
+| Magnific | `output/magnific/C04.mp4` y el ítem `"C04"` de `output/magnific/geracoes.json` |
+| Magnific, si el dibujo también cambió | además, el ítem `"C04"` de `output/magnific/ids.json`, y ejecuta `sobe C04`. Sin esto, anima el dibujo anterior |
 
-Magnific cobra cada vez que vuelves a generar un clip.
+En Magnific, cada vez que rehaces es un cobro nuevo.
 
 ### Paso 10. Montar la película (⚙️)
 
@@ -260,18 +296,18 @@ python3 kit/monta.py colo --motor agnes
 bash kit/confere.sh output/entrega/colo-agnes.mp4
 ```
 
-El programa monta la película en tramos de unos 10 segundos y procesa tres a la vez (`--juntos`). ¿Cambiaste una escena? Vuelve a ejecutarlo y solo se rehace el tramo de esa escena. Para cambiar únicamente la pista de audio, usa `--so-som`.
+La película se monta en pedazos de unos 10 segundos, tres al mismo tiempo (`--juntos`). ¿Tocaste una escena? Ejecuta de nuevo: solo se rehace su pedazo. Para cambiar solo la banda sonora, `--so-som`.
 
-**Funcionó si** `confere.sh` muestra 1920×1080, un volumen cercano a −14 LUFS y pantalla negra solo donde tú querías.
+**Salió bien si** `confere.sh` muestra 1920×1080, volumen cerca de −14 LUFS y pantalla negra solo donde tú quisiste.
 
 ### Paso 11. Mostrársela a alguien que no participó (🧠)
 
-Invita a alguien que no haya visto el guion. Deja que vea la película sin explicarle nada de antemano. Luego pregúntale qué pasó, quién es quién y si alguna imagen contradijo la frase en pantalla. En nuestro caso, alguien que no participó en la película detectó el error más grave.
+Llama a una persona que no haya visto el guion. No expliques nada antes. Pregunta: ¿qué pasó? ¿Quién es quién? ¿Alguna imagen contradijo la frase de la pantalla? En nuestro caso, el error más serio lo vio alguien que no hizo la película.
 
 ### Paso 12. Comparar los generadores (⚙️, opcional)
 
 ```bash
-python3 kit/compara.py lado C04        # la misma escena de ambos generadores, lado a lado, en guia/assets/
+python3 kit/compara.py lado C04        # la misma escena en los dos, lado a lado, en guia/assets/
 python3 kit/compara.py mede C04        # nitidez y movimiento, solo en pantalla
 ```
 
@@ -279,27 +315,32 @@ python3 kit/compara.py mede C04        # nitidez y movimiento, solo en pantalla
 
 No tienes que programar nada: se hace una película a la vez. Si un lote tarda mucho, deja la terminal abierta y sigue los mensajes que aparecen. Si se interrumpe, vuelve a ejecutar el mismo comando. El programa omite lo que ya está listo y solo descarga lo que ya se envió.
 
-## 6. Si algo sale mal
+## 6. Cuando algo sale mal
 
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
-| `faltam em …/output/agnes: C02 …` | la escena no se generó o hubo un error | ejecuta `agnes.py tudo C02` o arma el montaje con `--animatico` |
-| `falta a música …` | el archivo que se indica en el montaje no está en la carpeta | guarda la música en `output/musica/` con ese nombre |
-| `não conheço ['X01']` | el código no aparece en `cenas.json` | ejecuta `gera.py` y revisa el código |
-| `referência que ninguém desenha` | la escena hace referencia a una ficha que no existe | corrige el nombre en `FICHAS` o en la escena |
-| Aparece un dibujo de la película anterior | el kit salta los archivos que ya existen | saca los PNG antiguos de `output/quadros/` |
-| La película termina con nuestra frase | falta cambiar la tarjeta `UC` | ve al paso 4 |
-| Volví a hacer la escena y reapareció el clip anterior | quedó guardado el registro de la generación anterior | consulta la tabla del paso 9 |
-| La sala cambió de color entre dos escenas | solo se usó la ficha del lugar como referencia | envía también el dibujo de la escena anterior |
-| Un dibujo revela el final | el pedido solo indicaba qué mostrar | indica también qué debe quedar fuera |
-| La ropa mojada se volvió transparente | se usó una tela clara en una escena de lluvia | describe el abrigo abrochado y el tipo de tela |
-| La imagen contradice la frase | quien hizo la escena ya conoce la historia | ve al paso 11 e indica en el pedido quién hace el gesto y hacia dónde mira |
-| Se oye una voz o un timbre a destiempo | el sonido venía con el clip | pon `"som": false` en la escena |
-| Codex avisa que se agotó la cuota | alcanzaste el límite de tu plan | espera a que se renueve la cuota y ejecuta el mismo comando |
+| `faltam em …/output/agnes: C02 …` (faltan en …/output/agnes: C02 …) | la escena no se generó, o falló | ejecuta `agnes.py tudo C02`, o arma el montaje con `--animatico` |
+| `falta a música …` (falta la música …) | el archivo que menciona el montaje no está en la carpeta | guarda la música en `output/musica/` con ese nombre |
+| `não conheço ['X01']` (no conozco ['X01']) | un código que no está en `cenas.json` | ejecuta `gera.py` y revisa el código |
+| `referência que ninguém desenha` (referencia que nadie dibuja) | la escena menciona una ficha que no existe | corrige el nombre en `FICHAS` o en la escena |
+| Aparece un dibujo de la película anterior | el kit se salta lo que ya existe | saca los PNG viejos de `output/quadros/` |
+| La película termina con nuestra frase | no se cambió la tarjeta `UC` | paso 4 |
+| Rehíce la escena y volvió el clip viejo | quedó el registro de la generación | tabla del paso 9 |
+| La sala cambió de color entre dos escenas | solo se envió la ficha del lugar como referencia | envía también el dibujo de la escena anterior |
+| Un dibujo revela el final | el pedido solo decía qué mostrar | escribe también lo que no puede aparecer |
+| La ropa mojada quedó transparente | tela clara en una escena de lluvia | describe un abrigo cerrado y la tela |
+| La imagen contradice la frase | quien la hizo ya conoce la historia | paso 11, y di en el pedido quién hace el gesto y hacia dónde mira |
+| Voz o timbre a destiempo | el sonido vino con el clip | `"som": false` en la escena |
+| Codex avisa que se acabó la cuota | límite de tu plan | espera a que vuelva y ejecuta el mismo comando |
+| `PAREI: … sem cota até …` (ME DETUVE: … sin cuota hasta …) | lo mismo, en el motor | ejecuta `segue <nome>` después de la hora indicada: continúa en la misma etapa |
+| `PAREI, falta a sua autorização` (ME DETUVE, falta tu autorización) | falta indicar el generador o aprobar el precio | el mismo mensaje trae el comando |
+| `falta a música … em …` (falta la música … en …) | la música elegida no está en la biblioteca | descárgala de la dirección indicada y guárdala en `output/musica/` con ese nombre |
+| `já há uma etapa rodando` (ya hay una etapa en marcha) | otra terminal está trabajando en esta película | espera a que termine |
+| `a resposta ainda veio com erro` (la respuesta volvió a llegar con error) | la IA de texto se equivocó de formato tres veces | ejecútalo de nuevo; la respuesta sin procesar queda en `cru/` |
 
 ## 7. Próximos pasos
 
-- **Otra película:** reescribe `fio` o `ligo` de la misma manera. Sus tarjetas son `UF` y `UL`.
-- **Otro idioma:** traduce las `FRASES` y la tarjeta, ejecuta `gera.py` y vuelve a hacer el montaje. Los clips son los mismos.
+- **Otra película:** `python3 motor/filme.py novo "outro assunto"`. A mano, reescribe `fio` o `ligo` de la misma forma: sus tarjetas son `UF` y `UL`.
+- **Otro idioma:** traduce las `FRASES` y la tarjeta, ejecuta `gera.py` y vuelve a montar. Los clips son los mismos.
 - **Solo los subtítulos:** pon las traducciones en `roteiro/legendas.json` y ejecuta `python3 kit/legenda.py colo en output/colo.en.srt`. YouTube acepta ese archivo.
-- **Publicar:** incluye el crédito de la música en la descripción y lee los términos del generador que usaste.
+- **Publicar:** pon el crédito de la música en la descripción y lee los términos del generador que usaste.

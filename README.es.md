@@ -6,11 +6,14 @@
 
 ## Qué es
 
-**Filmes de Família son tres cortos animados hechos con IA y el kit que se usó para crearlos.** Es para ti si guardas
-la historia de alguien que cuidó de la familia y nunca has editado un video. Tú cuentas la historia y apruebas cada etapa.
-La IA escribe las escenas, dibuja y anima. Los programas de este repositorio agregan las frases, los sonidos y la música,
-y montan la película. Aquí encuentras las instrucciones para generar cada escena, el montaje, cuánto costó y qué salió mal.
-Necesitas una suscripción a Codex y un generador de video.
+**Filmes de Família son tres cortos de animación hechos con IA, el kit que hizo los tres y un motor que hace el siguiente: tú
+le das un tema y él lo lleva hasta la película.** Sirve para quien guarda la historia de alguien que cuidó a la familia y nunca ha editado
+un video. Tú das el tema, o cuentas el recuerdo, y apruebas cada etapa. La IA escribe las escenas, dibuja y anima; los
+programas de este repositorio ponen las frases, los sonidos y la música y arman la película. Aquí están el pedido de cada escena, el
+montaje, cuánto costó y lo que salió mal. Necesitas Claude Code y Codex, por suscripción, y un generador de video.
+
+**El motor es nuevo.** Ya escribió historias, hizo el ensayo y armó una película. Dibujar y animar una película nueva completa con él
+todavía no se ha probado.
 
 ## 📖 Guía de uso
 
@@ -22,32 +25,57 @@ Guía completa con las tres películas, imágenes de cada etapa y una comparaci�
 
 ## Para empezar sin programar
 
-En la [aplicación de ChatGPT](https://developers.openai.com/codex/app) (página en inglés) para computadora, abre una carpeta vacía y elige **Codex** en la barra lateral. Si usas la [aplicación de Claude](https://code.claude.com/docs/en/desktop-quickstart) (página en inglés), abre la pestaña **Code** y elige la carpeta. Completa las tres líneas y pega este texto:
+En la [aplicación de Claude](https://claude.com/download) para computadora, abre la pestaña **Code** y elige una carpeta vacía. Los dibujos
+salen de Codex, de tu cuenta de ChatGPT: la IA te ayuda a conectar uno con el otro. ¿Solo tienes ChatGPT? En
+[su aplicación](https://chatgpt.com/download/), abre la carpeta y elige **Codex** en la barra lateral; por ese camino, escribir la
+historia todavía no se ha probado. Completa la línea del tema y pega:
 
 ```text
-Lee el repositorio https://github.com/inematds/filmes-de-familia: el README, el PLAYBOOK y la carpeta roteiro. Explícame en palabras simples qué hace el kit, qué necesito y cuánto cuesta. No instales nada, no crees ninguna cuenta y no gastes nada hasta que te dé permiso.
+Lee el repositorio https://github.com/inematds/filmes-de-familia: el README y el archivo skills/filme-de-familia/SKILL.md. Explica en lenguaje sencillo qué hace el motor, qué necesito tener y cuánto cuesta. No instales nada, no crees ninguna cuenta y no gastes nada antes de mi sí.
 
-Quién me cuidó: (escribe aquí)
-Un gesto que esa persona hacía siempre: (escribe aquí)
-Lo que quiero que sienta mi familia al final: (escribe aquí)
+El tema de mi película, o el recuerdo que quiero contar: (escribe aquí)
 
-Si te falta algo para contar la historia, hazme una pregunta a la vez.
+Después de mi sí, sigue el SKILL.md. Haz una etapa a la vez, muéstrame el resultado y espera mi sí en cada una: la historia, las fichas de personaje de las personas y de los lugares, los dibujos, el ensayo con la música, los clips y la película.
 
-Haz una etapa a la vez y espera mi aprobación en cada una:
-1. La historia en escenas, con las frases que aparecen en pantalla y sin diálogos.
-2. La ficha de cada personaje y de cada lugar, a partir de mi descripción.
-3. El dibujo inicial de cada escena.
-4. La música, con licencia de uso, y una versión de prueba de la película con los dibujos fijos.
-5. Los clips, empezando por el generador de US$ 0.
-6. Las frases y los sonidos que falten.
-7. El montaje.
+Antes de cualquier gasto, dime el servicio, la cantidad y el precio total, y espera mi sí. También vale para volver a intentarlo.
 
-Antes de gastar, dime qué servicio vas a usar, en qué cantidad y cuál es el precio total. Espera mi aprobación. Esto también vale si vas a intentarlo de nuevo.
-
-Revisa cada dibujo y cada clip antes de mostrármelos. Al final, entrégame la película, el crédito de la música y la lista de lo que salió mal.
+Al final, entrégame la película, el crédito de la música y la lista de lo que salió mal.
 ```
 
-La IA lee este repositorio, te explica cómo funciona el kit y te pide permiso antes de instalar algo o gastar dinero. Tú respondes y das tu aprobación.
+La IA lee este repositorio, te lo explica y pregunta antes de instalar o gastar. Tú respondes y apruebas.
+
+## Del tema a la película, con el motor
+
+```bash
+python3 motor/filme.py novo "el abuelo que lo arreglaba todo"
+```
+
+En 8 a 12 minutos crea ocho ideas, descarta las que se salen del tema, escribe tres completas, elige una, la critica y la reescribe. Te muestra la historia, en
+portugués, y se detiene. Un ejemplo del 24/12/2026: le dimos "el perro que envejeció junto con el niño" y nos devolvió
+"A Lanterna do Faísca (La linterna de Faísca)", que empieza así en la pantalla: *O nosso banheiro era no quintal. / Eu tinha medo de ir sozinho. / O Faísca só
+saía dali comigo.* (*Nuestro baño estaba en el patio. / Me daba miedo ir solo. / Faísca solo salía de ahí conmigo.*) De ahí en adelante es una etapa a la vez, y nada avanza sin ti:
+
+| Tú escribes | Él hace y te muestra |
+|---|---|
+| `segue <nome>` | el retrato de cada persona y de cada lugar |
+| `segue <nome>` | el dibujo inicial de cada escena |
+| `segue <nome>` | el ensayo: dibujos fijos, frases y música, con la música subiendo en el momento justo |
+| `segue <nome> --gerador agnes` | los clips, en el generador que **tú** digas |
+| `segue <nome>` | la película montada, el crédito de la música y la lista de lo que salió mal |
+
+Todos los comandos empiezan con `python3 motor/filme.py`. ¿Algo no te gustó? `refaz <nome> C04 "la mano está mal"`,
+`refaz <nome> cartao "la frase que yo quiero"` o `refaz <nome> historia "quiero esta: O portão"` (las otras ideas vienen al final de la historia): solo se vuelve a hacer lo que cambió. ¿Te arrepentiste? `volta <nome>` deshace el último cambio y
+trae de vuelta los dibujos y clips de antes, sin generar ni cobrar de nuevo. `estado` te dice dónde quedó cada película.
+
+- **Sin el nombre del generador, se detiene en el ensayo.** No elige por ti y no cambia de servicio por su cuenta.
+- **En Magnific, te muestra el precio y se detiene.** Solo genera con `--creditos` igual o mayor que el total.
+- **¿Se acabó la cuota de Codex?** Te dice hasta cuándo y, después, sigue desde donde quedó.
+- **¿Quieres ir directo?** `--direto` no se detiene entre las etapas: la IA revisa en tu lugar. Las tres reglas de arriba siguen valiendo.
+- **Escribe en portugués de Brasil.** Para otro idioma, traduce las frases en `filme.json` antes del ensayo.
+- **Nunca publica.**
+
+**Lo que ya se probó, al 24/12/2026:** la historia, las pausas, el ensayo y el montaje. **Lo que todavía no se probó:** dibujar y animar
+una película nueva con el motor. Las tres películas de aquí se hicieron con el mismo kit, pieza por pieza.
 
 ## Las tres películas
 
@@ -61,49 +89,57 @@ La IA lee este repositorio, te explica cómo funciona el kit y te pide permiso a
 
 En las películas nadie habla. Las imágenes, unas pocas frases en pantalla y la música lo cuentan todo.
 
-## Cuánto costó
+## Cuánto cuesta
 
-Medición del 22 y el 23/12/2026. Los precios de los servicios cambian. Revísalos antes de autorizar.
+El kit es gratis. Para hacer tu película, necesitas tener ya un plan de pago de ChatGPT, que incluye Codex, la IA que dibuja.
+En el camino que probamos, también necesitas un plan de pago de Claude, que escribe la historia y es obligatorio para Magnific.
+La historia y los dibujos gastan la cuota de esas suscripciones, sin cobro por uso. Los clips salieron a US$ 0 en Agnes; en Magnific,
+gastan créditos. Los precios de hoy: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) y
+[Magnific](https://www.magnific.com/pricing).
 
-| Concepto | Costo |
+**Cuánto costaron las tres nuestras,** medido el 22 y el 23/12/2026:
+
+| Qué | Costo |
 |---|---|
-| Historia, escenas y montaje | Cuota de uso de la suscripción de Claude o Codex |
-| Dibujos: 12 fichas de personaje y 40 cuadros en las dos últimas películas, más 7 dibujos que se volvieron a hacer | Cuota de uso de la suscripción de Codex. La mitad estuvo lista en 84 s o menos |
-| Clips en Agnes, 1280×720 | US$ 0 por clip. Después de 16 clips en el día, acepta un pedido cada 5 minutos |
-| Clips en Magnific, MiniMax H3, 2560×1440 | 110 créditos por segundo. No Colo (En brazos) costó 11 990 créditos, incluida una escena que se volvió a hacer. Depois Eu Ligo (Después lo llamo) costó 12 320 créditos |
-| Clips en Magnific, HappyWan, 1080p | 280 créditos por segundo. Para O Fio Vermelho (El hilo rojo) se generaron 90 s por 25 200 créditos |
-| Música | US$ 0. Es obligatorio dar crédito al autor |
+| Historia, escenas y montaje | cuota de la suscripción de Claude o de Codex |
+| Dibujos: 12 fichas de personaje y 40 cuadros en las dos últimas películas, más 7 rehechos | cuota de la suscripción de Codex. La mitad salió en 84 s o menos |
+| Clips en Agnes, 1280×720 | US$ 0 por clip. Después de 16 en el día, acepta un pedido cada 5 minutos |
+| Clips en Magnific, MiniMax H3, 2560×1440 | 110 créditos por segundo. No Colo (En brazos): 11 990 créditos, con una escena rehecha. Depois Eu Ligo (Después lo llamo): 12 320 |
+| Clips en Magnific, HappyWan, 1080p | 280 créditos por segundo. O Fio Vermelho (El hilo rojo) generó 90 s: 25 200 créditos |
+| Música | US$ 0, con crédito obligatorio al autor |
 
-El cálculo no incluye el precio de las suscripciones.
+Las suscripciones quedan fuera de la cuenta.
 
 ## Lo que no hace
 
-- **No sale bien al primer intento.** Tuvimos que rehacer dibujos y clips. Reserva tiempo para revisar todo.
-- **No copia la cara de nadie.** El personaje se crea a partir de una descripción. No hicimos pruebas con fotos de personas reales.
-- **No garantiza precios ni plazos.** Cada generador tiene su propia fila de espera, límites de uso y tarifas.
-- **No se encarga de los derechos.** Lee los términos de cada generador antes de publicar o vender tu película.
+- **No acierta a la primera.** Tuvimos que rehacer dibujos y clips. Reserva tiempo para revisarlo todo.
+- **No copia el rostro de nadie.** El personaje nace de una descripción. No lo probamos con fotos de personas reales.
+- **No garantiza precio ni plazo.** Los generadores tienen fila de espera, cuota y tarifas propias.
+- **No se ocupa de los derechos.** Lee los términos de cada generador antes de publicar o vender tu película.
 
 ## Qué incluye el kit
 
-Este kit te ayuda a convertir la historia de quien te cuidó en un corto animado. La IA dibuja y anima, y tú das el visto bueno en cada etapa. Para eso, recibes lo siguiente:
+Este kit sirve para convertir un tema, o la historia de quien te cuidó, en un corto de animación. La IA escribe, dibuja y anima, y tú apruebas cada etapa. Para eso, recibes:
 
-**Las piezas para armar la película**
+**Las piezas que hacen la película**
 
-- **[Guiones de las tres películas](roteiro)**: incluye fichas, escenas y frases para que las cambies por las tuyas, y un programa que las convierte en listas de trabajo. Revela el final de las películas.
-- **[Dibujante](kit/imagem.py)**: le pide a Codex las fichas de las personas y los lugares, y el dibujo inicial de cada escena. Se salta lo que ya está listo.
-- **[Clips en Agnes](kit/agnes.py)**: envía cada dibujo con las instrucciones de movimiento y descarga el clip. El 22/12/2026 costó US$ 0 por clip.
-- **[Clips en Magnific](kit/magnific.py)**: consulta el precio en créditos y, cuando le das el visto bueno, usa Claude Code para solicitar y descargar los clips de pago.
-- **[Frases en pantalla y tarjeta final](kit/telas.py)**: pone las frases en pantalla y crea la tarjeta final. Si una frase no cabe, se detiene y te avisa.
-- **[Pista de audio](kit/som.py)**: combina la música que elegiste con el sonido de las escenas, ajusta los volúmenes y crea sonidos como los de la lluvia, el mar y el viento.
-- **[Programa de montaje](kit/monta.py)**: junta los clips, las frases y el audio para armar la película. También prepara una vista previa con los dibujos fijos antes de que se animen.
+- **[Motor](motor/filme.py)**: recibe un tema, escribe la historia y la lleva hasta la película, usando las piezas de abajo. Se detiene en cada etapa y solo avanza con tu sí.
+- **[Guiones de las tres películas](roteiro)**: trae fichas de personaje, escenas y frases para que las cambies por las tuyas, y un programa que las convierte en listas de trabajo. Cuenta el final.
+- **[Dibujante](kit/imagem.py)**: le pide a Codex el retrato de cada persona y lugar y el dibujo inicial de cada escena. Se salta lo que ya está listo.
+- **[Clips en Agnes](kit/agnes.py)**: envía cada dibujo con el pedido de movimiento y descarga el clip. Salió a US$ 0 por clip el 22/12/2026.
+- **[Clips en Magnific](kit/magnific.py)**: consulta el precio en créditos y, cuando le dices que genere, pide y descarga los clips pagos, usando Claude Code.
+- **[Frases y tarjeta final](kit/telas.py)**: escribe las frases sobre las escenas y crea la tarjeta del final. Si una frase no cabe en la pantalla, se detiene y te avisa.
+- **[Banda sonora](kit/som.py)**: une la música que elegiste con el sonido de las escenas, ajusta los volúmenes y crea sonidos como lluvia, mar y viento.
+- **[Montador](kit/monta.py)**: une clips, frases y banda sonora en la película lista. También hace un ensayo con los dibujos quietos, antes de los clips.
 
-**Qué más incluye**
+**Lo que viene además**
 
-- **[Revisión](kit/folha.py)**: reúne varios momentos de cada clip en una sola imagen para que los revises. Otras piezas reúnen los dibujos y toman medidas de la película terminada.
-- **[Subtítulos en otro idioma](kit/legenda.py)**: crea el archivo de subtítulos y sincroniza cada frase con el momento en que aparece en pantalla. Ya incluye las traducciones al inglés y al español de las tres películas.
-- **[Comparador de generadores](kit/compara.py)**: pone lado a lado las versiones de la misma escena hechas en Agnes y Magnific y mide la nitidez y el movimiento. Necesita que los dos clips estén listos.
-- **[Playbook](PLAYBOOK.es.md)**: te guía desde una carpeta vacía hasta la película terminada, con un ejemplo de tres escenas y una tabla que te dice qué hacer si algo sale mal.
-- **[Registro de costos, tiempos y errores (en portugués)](docs/DADOS.md)**: muestra cuánto costó, cuánto tardó y qué salió mal, con datos del 22 y 23 de diciembre de 2026. Revela el final de las películas.
+- **[Skill](skills/filme-de-familia/SKILL.md)**: le enseña a Claude Code o a Codex a usar el motor contigo, mostrando cada etapa en la conversación.
+- **[Revisión](kit/folha.py)**: reúne momentos de cada clip en una sola imagen, para que los mires. Otras piezas juntan los dibujos y miden la película lista.
+- **[Subtítulos en otro idioma](kit/legenda.py)**: crea el archivo de subtítulos con el tiempo de cada frase. Las traducciones de las tres películas, en inglés y español, ya vienen incluidas.
+- **[Comparador de generadores](kit/compara.py)**: pone la misma escena de Agnes y de Magnific lado a lado y mide nitidez y movimiento. Necesita los dos clips listos.
+- **[Playbook](PLAYBOOK.es.md)**: enseña el camino de la carpeta vacía a la película, con un ejemplo de tres escenas y una tabla de qué hacer cuando algo sale mal.
+- **[Costos y errores medidos](docs/DADOS.md)**: muestra cuánto costó, cuánto tardó y qué salió mal, con datos del 22 al 24/12/2026. Cuenta el final de las películas.
 
 ---
 
@@ -111,14 +147,15 @@ Este kit te ayuda a convertir la historia de quien te cuidó en un corto animado
 
 ### Requisitos previos
 
-| Qué necesitas | Para qué sirve | Dónde lo probamos |
+| Qué | Para qué | Dónde lo probamos |
 |---|---|---|
-| Python con OpenCV, NumPy y Pillow | textos en pantalla, sonido y montaje | Python 3.12, OpenCV 5.0, NumPy 2.4, Pillow 10.2, en Linux |
-| ffmpeg | leer los clips y guardar la película | 6.1 |
-| Codex con suscripción (el plan gratuito de ChatGPT no incluye la generación de imágenes en Codex) | dibujar fichas de personaje y fotogramas | codex-cli 0.179 |
+| Python con OpenCV, NumPy y Pillow | carteles, sonido y montaje | Python 3.12, OpenCV 5.0, NumPy 2.4, Pillow 10.2, en Linux |
+| ffmpeg | leer los clips y grabar la película | 6.1 |
+| Claude Code **o** Codex, con suscripción | escribir, criticar y revisar la historia, en el motor | Claude Code 2.1. El camino por Codex todavía no se ha probado de verdad |
+| Codex, con suscripción (el plan gratis de ChatGPT no incluye imagen en Codex) | dibujar fichas de personaje y cuadros | codex-cli 0.179 |
 | Clave de Agnes **o** Claude Code con el conector de Magnific | generar los clips | diciembre de 2026 |
 
-El montaje no requiere una tarjeta gráfica.
+El montaje no usa tarjeta gráfica.
 
 ### Descargar y preparar
 
@@ -131,90 +168,140 @@ cp .env.example .env                 # solo para Agnes: completa AGNES_API_KEY
 mkdir -p output/musica
 ```
 
-- **Agnes:** crea una clave en https://agnes-ai.com y ponla en `.env`. Con una basta. El archivo `.env` nunca se sube a Git.
-- **Magnific:** no requiere clave. En Claude Code, agrega el conector `https://mcp.magnific.com` e inicia sesión en tu cuenta.
-- **Música:** descarga las pistas de https://www.scottbuckley.com.au y guárdalas en `output/musica/` con estos nombres:
-  `within-our-nature.mp3` (O Fio Vermelho (El hilo rojo)), `with-these-hands.mp3` (No Colo (En brazos)) y `chasing-daylight.mp3` (Depois Eu Ligo (Después lo llamo)).
+- **Agnes:** crea la clave en https://agnes-ai.com y ponla en el `.env`. Con una basta. El `.env` nunca va a Git.
+- **Magnific:** no usa clave. En Claude Code, agrega el conector `https://mcp.magnific.com` y entra a tu cuenta.
+- **Músicas:** descárgalas en https://www.scottbuckley.com.au y guárdalas en `output/musica/` con estos nombres:
+  `within-our-nature.mp3` para O Fio Vermelho (El hilo rojo), `with-these-hands.mp3` para No Colo (En brazos) y `chasing-daylight.mp3` para Depois Eu Ligo (Después lo llamo).
+  El motor conoce otras cuatro del mismo autor (`motor/musicas.json`) y, cuando llega el momento, te dice cuál falta y dónde descargarla.
 
-Todo lo que genera el kit se guarda en `output/`. Para usar otra carpeta, ejecuta `export FILMES_SAIDA=/caminho/da/pasta`.
+Todo lo que el kit genera queda en `output/`. Para usar otra carpeta: `export FILMES_SAIDA=/caminho/da/pasta`.
 
-### Comprobar la instalación sin gastar nada
+### Revisar la instalación, sin gastar nada
 
 ```bash
-python3 roteiro/gera.py                              # guarda las escenas y las listas de dibujos
+python3 roteiro/gera.py                              # graba las escenas y las listas de dibujo
 python3 kit/telas.py amostra output/amostra-telas    # todas las frases y las tarjetas finales, en PNG
-python3 kit/som.py amostra output/amostra-som        # siete sonidos generados por código, en WAV
+python3 kit/som.py amostra output/amostra-som        # siete sonidos hechos en código, en WAV
+python3 -m unittest discover -s tests                # las pruebas del kit y del motor
 ```
 
-El primer comando muestra `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros` (fio: 18 escenas, 90 s por generar, 3 fichas de personaje y 5 textos en pantalla). Luego muestra los mismos datos para `colo` y `ligo`.
+La primera línea responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros` (hilo 18 escenas, 90 s por generar; 3 fichas de personaje; 5 carteles), y después lo mismo para `colo` y `ligo`.
 
-### Dónde cambiar el modelo
+### Activar la skill, para pedir la película conversando
+
+La skill le enseña a Claude Code o a Codex a usar el motor. En la carpeta del repositorio:
+
+```bash
+ln -s "$PWD/skills/filme-de-familia" ~/.claude/skills/filme-de-familia     # Claude Code
+ln -s "$PWD/skills/filme-de-familia" ~/.agents/skills/filme-de-familia     # Codex
+```
+
+Abre una conversación nueva y pide: "crea una película sobre el abuelo que arreglaba todo".
+
+### Dónde se cambia el modelo
 
 | Etapa | Dónde |
 |---|---|
+| Historia, crítica y revisión, en el motor | `FILMES_IA` (`claude` o `codex`), `FILMES_IA_MODELO` y `FILMES_IA_ESFORCO`. Vacío = el predeterminado de tu cuenta |
 | Dibujos | `model`, en la configuración de tu Codex |
 | Clips en Agnes | `kit/agnes.py`, en el código |
-| Clips en Magnific | `MOTOR`, en `roteiro/gera.py` (modelo y tamaño de cada película) |
-| Archivo que llama a Magnific | `kit/magnific.py`, en el código. Usa la cuota de tu Claude Code |
+| Clips en Magnific, por el motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo y tamaño) |
+| Clips en Magnific, en las tres películas | `MOTOR`, en `roteiro/gera.py` |
+| Quién llama a Magnific | `kit/magnific.py`, en el código. Usa la cuota de tu Claude Code |
 
 ### Archivos
 
 ```text
-roteiro/            fio.py, colo.py, ligo.py: una película por archivo
-  gera.py           convierte los tres archivos en escenas guardadas en cenas.json y listas guardadas en listas/
-  corte-*.json      orden, duración, sonido y música de cada película
+motor/filme.py      del tema a la película: novo, segue, refaz, volta, olha, estado
+  ideias.md         la receta para encontrar una historia dentro de un tema
+  historia.md       la receta para escribir las escenas, las frases y los pedidos de dibujo
+  fiel.md           revisa si la historia trata de verdad sobre el tema pedido
+  plateia.md, critica.md    quién elige y quién critica: nunca quien escribió
+  muda.md, detalhe.md       cómo cambiar una escena, una ficha de personaje, la tarjeta, el título o la música
+  olho.md           cómo la IA revisa el dibujo y el clip
+  exemplo.json      No Colo, en el formato del motor
+  musicas.json      las siete músicas que el motor conoce
+  escrita.py, contrato.py, ia.py, olho.py    el programa que sigue las recetas, revisa el formato y llama a la IA
+skills/filme-de-familia/    para que Claude Code o Codex usen el motor por ti
+tests/              las pruebas: sin red, sin gasto
+roteiro/            fio.py, colo.py, ligo.py: una película en cada archivo
+  gera.py           convierte las tres en cenas.json y listas/
+  corte-*.json      orden, tiempo, sonido y música de cada película
   legendas.json     las frases de las tres películas, en inglés y español
-kit/imagem.py       genera los dibujos con Codex
+kit/imagem.py       dibuja, por medio de Codex
 kit/agnes.py        clips a US$ 0
-kit/magnific.py     clips que se pagan con créditos
+kit/magnific.py     clips pagados con créditos
 kit/telas.py        frases y tarjetas finales
-kit/som.py          música, sonido de las escenas y sonidos generados por código
-kit/monta.py        arma el montaje de la película
+kit/som.py          música, sonido de las escenas y sonidos en código
+kit/musica.py       encuentra el tramo en que la música sube en el clímax
+kit/listas.py       convierte una película en listas de trabajo
+kit/monta.py        monta la película
 kit/grade.py, folha.py, tira.py    hojas para revisar dibujos y clips
-kit/confere.sh      duración, tamaño, volumen y pantalla negra en la película terminada
-kit/legenda.py      subtítulos en otro idioma para YouTube (.srt) o para un sitio web (.vtt)
-kit/compara.py      la misma escena en los dos generadores, lado a lado
-docs/DADOS.md       costos, tiempos y errores registrados
-FALHAS.md           qué falló y cuál fue la corrección más pequeña
-output/             lo que genera el kit (fuera de Git)
+kit/confere.sh      duración, tamaño, volumen y pantalla negra de la película terminada
+kit/legenda.py      subtítulos en otro idioma, para YouTube (.srt) o para un sitio web (.vtt)
+kit/compara.py      la misma escena, en los dos generadores, lado a lado
+docs/DADOS.md       costos, tiempos y errores medidos
+FALHAS.md           lo que se rompió y la corrección más pequeña
+output/             lo que el kit genera (fuera de Git). Cada película del motor tiene su carpeta aquí dentro
 ```
+
+Otras opciones del motor: `FILMES_MUSICA` (dónde están las músicas; el valor predeterminado es `output/musica`) y `FILMES_ASSINATURA` (la línea
+debajo del título, en la tarjeta final; el valor predeterminado es `um filme do inema.club`, "una película de inema.club").
+
+Para no repetir una opción en cada comando, escribe la línea en el archivo `.env`, como `FILMES_ASSINATURA=um filme da família Silva`.
+Vale para toda opción que empieza con `FILMES_`. Lo que digas en el comando gana.
 
 ## El proceso, de principio a fin
 
-🧠 tú, con la IA · ⚙️ programa · 🤖 IA generativa. El ejemplo usa No Colo (En brazos) (`colo`).
+🧠 tú, con la IA · ⚙️ programa · 🤖 IA generadora.
+
+**Con el motor.** `mae` es el nombre de la película, que se dice en el primer paso.
 
 | # | Quién | Qué pasa | Comando |
 |---|---|---|---|
-| 1 | 🧠 | La historia se convierte en escenas, fichas de personaje y frases | edita `roteiro/colo.py` |
-| 2 | ⚙️ | Las escenas se convierten en listas de trabajo | `python3 roteiro/gera.py` |
-| 3 | 🤖 | Se crea una imagen de cada persona y lugar | `python3 kit/imagem.py lote roteiro/listas/colo-fichas-*.json 4` |
-| 4 | 🤖 | Se crea el dibujo inicial de cada escena | `python3 kit/imagem.py lote roteiro/listas/colo-quadros-*.json 4` |
-| 5 | 🧠 | Revisa todo y vuelve a hacer lo que salió mal | `python3 kit/grade.py output/colo.jpg 5 480 output/quadros/C*.png` |
-| 6 | 🧠 ⚙️ | Ajusta el ritmo a la música con los dibujos estáticos | edita `roteiro/corte-colo.json` y ejecuta `python3 kit/monta.py colo --animatico` |
-| 7a | 🤖 | Genera los clips en Agnes | `python3 kit/agnes.py tudo colo` |
-| 7b | 🤖 | O usa Magnific: consulta el precio, envía los dibujos y genera los clips | `python3 kit/magnific.py custo roteiro/listas/colo-magnific.json`, luego `sobe colo` y `lote roteiro/listas/colo-magnific.json` |
-| 8 | 🧠 | Mira y escucha cada clip | `python3 kit/folha.py output/clipes.jpg 6 output/agnes/C*.mp4` |
-| 9 | ⚙️ | Haz el montaje | `python3 kit/monta.py colo --motor agnes` |
-| 10 | ⚙️ 🧠 | Revisa los números y muéstrale el video a alguien que no participó | `bash kit/confere.sh output/entrega/colo-agnes.mp4` |
+| 1 | 🧠 | Tú das el tema | `python3 motor/filme.py novo "la madre que esperaba en el portón" --nome mae` |
+| 2 | 🤖 | Ocho ideas, tres historias, una elegida, criticada y reescrita | en el mismo comando |
+| 3 | 🧠 | Leer `output/mae/HISTORIA.md`. Si quieres, cambiarla | `python3 motor/filme.py refaz mae historia "qué cambiar"` |
+| 4 | 🤖 🧠 | Fichas de personaje: el retrato de cada uno. Mirar `ver/fichas.jpg` | `python3 motor/filme.py segue mae` |
+| 5 | 🤖 🧠 | El dibujo de cada escena. Mirar `ver/quadros.jpg` | `python3 motor/filme.py segue mae` |
+| 6 | ⚙️ 🧠 | Música y ensayo. Verlo | `python3 motor/filme.py segue mae` |
+| 7 | 🤖 🧠 | Clips, en el generador que tú nombres. Mirar y escuchar | `python3 motor/filme.py segue mae --gerador agnes` |
+| 8 | ⚙️ | La película, en `output/mae/entrega/` | `python3 motor/filme.py segue mae` |
 
-- **El paso 7b consume créditos.** El comando `custo` solo consulta el precio. El comando `lote` genera los clips y cobra.
-- **El programa se salta lo que ya está listo o ya se envió.** Para rehacer una escena, también tienes que borrar su registro. La tabla está en el
-  [paso 9 del PLAYBOOK](PLAYBOOK.es.md). En Magnific, para volver a generar una escena que falló, usa `--de-novo`. Cada intento se cobra.
-- **En Agnes, indica siempre la película o la escena.** Si no lo haces, se envían todas las escenas.
-- **Cuando llegues al límite diario de Agnes,** usa `python3 kit/agnes.py tudo colo --fila` para enviar un pedido a la vez.
-- **¿Cambiaste una escena?** Ejecuta `monta.py` otra vez. Solo se vuelve a montar el fragmento de esa escena. Para cambiar solo la música, usa `--so-som`.
+**A mano, pieza por pieza,** como hicimos las tres. El ejemplo usa No Colo (En brazos) (`colo`).
+
+| # | Quién | Qué pasa | Comando |
+|---|---|---|---|
+| 1 | 🧠 | La historia se convierte en escenas, fichas de personaje y frases | editar `roteiro/colo.py` |
+| 2 | ⚙️ | Las escenas se convierten en listas de trabajo | `python3 roteiro/gera.py` |
+| 3 | 🤖 | El retrato de cada persona y lugar | `python3 kit/imagem.py lote roteiro/listas/colo-fichas-*.json 4` |
+| 4 | 🤖 | El dibujo inicial de cada escena | `python3 kit/imagem.py lote roteiro/listas/colo-quadros-*.json 4` |
+| 5 | 🧠 | Mirar todo y rehacer lo que salió mal | `python3 kit/grade.py output/colo.jpg 5 480 output/quadros/C*.png` |
+| 6 | 🧠 ⚙️ | Ajustar el ritmo con la música, con los dibujos quietos | editar `roteiro/corte-colo.json` y `python3 kit/monta.py colo --animatico` |
+| 7a | 🤖 | Clips en Agnes | `python3 kit/agnes.py tudo colo` |
+| 7b | 🤖 | O en Magnific: ver el precio, enviar los dibujos, generar | `python3 kit/magnific.py custo roteiro/listas/colo-magnific.json`, después `sobe colo` y `lote roteiro/listas/colo-magnific.json` |
+| 8 | 🧠 | Mirar y escuchar cada clip | `python3 kit/folha.py output/clipes.jpg 6 output/agnes/C*.mp4` |
+| 9 | ⚙️ | Montar | `python3 kit/monta.py colo --motor agnes` |
+| 10 | ⚙️ 🧠 | Revisar los números y mostrárselo a alguien que no participó | `bash kit/confere.sh output/entrega/colo-agnes.mp4` |
+
+- **El paso 7b gasta créditos.** `custo` solo pregunta el precio. `lote` genera y cobra.
+- **Lo que ya está listo o ya se envió se salta.** Para rehacer una escena también hay que borrar su registro: la tabla está en el
+  [paso 9 del PLAYBOOK](PLAYBOOK.es.md). En Magnific, una escena que falló solo vuelve con `--de-novo`, y cada vez que la rehaces se cobra.
+- **En Agnes, di siempre la película o la escena.** Si no lo haces, envía todas.
+- **Cuando se acabe el cupo del día en Agnes,** usa `python3 kit/agnes.py tudo colo --fila`: un pedido a la vez.
+- **¿Cambiaste una escena?** Ejecuta `monta.py` otra vez: solo se rehace el pedazo de esa escena. Para cambiar solo la música, `--so-som`.
 
 ## Cómo cambiar la historia por la tuya
 
-El kit incluye tres películas: `fio`, `colo` y `ligo`. Lo más rápido es reescribir una de ellas. El
-[PLAYBOOK](PLAYBOOK.es.md) explica cada paso. Resumen para `colo`:
+El camino más corto es el motor: crea la carpeta de tu película y no toca las nuestras. Si quieres decidir cada palabra a mano,
+reescribe una de las tres películas del kit. El [PLAYBOOK](PLAYBOOK.es.md) muestra cada paso. Resumen, para `colo`:
 
-1. Reescribe `roteiro/colo.py` con tu estilo, tus fichas de personaje, tus escenas y tus frases.
-2. Borra las listas anteriores de `colo` (`roteiro/listas/colo-*`) y ejecuta `python3 roteiro/gera.py`.
+1. Reescribe `roteiro/colo.py`: estilo, fichas de personaje, escenas y frases.
+2. Borra sus listas viejas (`roteiro/listas/colo-*`) y ejecuta `python3 roteiro/gera.py`.
 3. Reescribe `roteiro/corte-colo.json` con tus escenas y tu música.
-4. Cambia la tarjeta final en `kit/telas.py`. Edita la frase, el título y el crédito de la música en el elemento `UC` de `CARTAO`. Cambia también la firma
+4. Cambia la tarjeta final en `kit/telas.py`: frase, título y crédito de la música, en el ítem `UC` de `CARTAO`, y la firma
    `um filme do inema.club` (una película de inema.club).
-5. Empieza con la carpeta `output/` vacía. El kit se salta los archivos que ya existen, así que una ilustración antigua podría aparecer en tu película.
+5. Empieza con `output/` vacía. El kit se salta lo que ya existe, y un dibujo viejo terminaría en tu película.
 
 ## Licencia y créditos
 
