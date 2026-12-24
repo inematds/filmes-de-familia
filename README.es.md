@@ -83,6 +83,28 @@ El cálculo no incluye el precio de las suscripciones.
 - **No garantiza precios ni plazos.** Cada generador tiene su propia fila de espera, límites de uso y tarifas.
 - **No se encarga de los derechos.** Lee los términos de cada generador antes de publicar o vender tu película.
 
+## Qué incluye el kit
+
+Este kit te ayuda a convertir la historia de quien te cuidó en un corto animado. La IA dibuja y anima, y tú das el visto bueno en cada etapa. Para eso, recibes lo siguiente:
+
+**Las piezas para armar la película**
+
+- **[Guiones de las tres películas](roteiro)**: incluye fichas, escenas y frases para que las cambies por las tuyas, y un programa que las convierte en listas de trabajo. Revela el final de las películas.
+- **[Dibujante](kit/imagem.py)**: le pide a Codex las fichas de las personas y los lugares, y el dibujo inicial de cada escena. Se salta lo que ya está listo.
+- **[Clips en Agnes](kit/agnes.py)**: envía cada dibujo con las instrucciones de movimiento y descarga el clip. El 22/12/2026 costó US$ 0 por clip.
+- **[Clips en Magnific](kit/magnific.py)**: consulta el precio en créditos y, cuando le das el visto bueno, usa Claude Code para solicitar y descargar los clips de pago.
+- **[Frases en pantalla y tarjeta final](kit/telas.py)**: pone las frases en pantalla y crea la tarjeta final. Si una frase no cabe, se detiene y te avisa.
+- **[Pista de audio](kit/som.py)**: combina la música que elegiste con el sonido de las escenas, ajusta los volúmenes y crea sonidos como los de la lluvia, el mar y el viento.
+- **[Programa de montaje](kit/monta.py)**: junta los clips, las frases y el audio para armar la película. También prepara una vista previa con los dibujos fijos antes de que se animen.
+
+**Qué más incluye**
+
+- **[Revisión](kit/folha.py)**: reúne varios momentos de cada clip en una sola imagen para que los revises. Otras piezas reúnen los dibujos y toman medidas de la película terminada.
+- **[Subtítulos en otro idioma](kit/legenda.py)**: crea el archivo de subtítulos y sincroniza cada frase con el momento en que aparece en pantalla. Ya incluye las traducciones al inglés y al español de las tres películas.
+- **[Comparador de generadores](kit/compara.py)**: pone lado a lado las versiones de la misma escena hechas en Agnes y Magnific y mide la nitidez y el movimiento. Necesita que los dos clips estén listos.
+- **[Playbook](PLAYBOOK.es.md)**: te guía desde una carpeta vacía hasta la película terminada, con un ejemplo de tres escenas y una tabla que te dice qué hacer si algo sale mal.
+- **[Registro de costos, tiempos y errores (en portugués)](docs/DADOS.md)**: muestra cuánto costó, cuánto tardó y qué salió mal, con datos del 22 y 23 de diciembre de 2026. Revela el final de las películas.
+
 ---
 
 ## Instalación técnica
