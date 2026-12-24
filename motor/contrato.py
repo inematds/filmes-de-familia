@@ -162,7 +162,7 @@ def _frase(i, q, tela, e):
 
 
 # ---------- para gente ler ----------
-def leitura(F, nota=None):
+def leitura(F, nota=None, outras=()):
     """HISTORIA.md: as frases na ordem, cada cena em português e quem aparece."""
     C = F["cenas"]; linhas = [x["frase"]["texto"].replace("|", " ") for x in C if x.get("frase")]; m = credito(F["musica"].get("arquivo")); seg = lambda v: f"{v:g}".replace(".", ",")
     T = [f"# {F['titulo']}", "", f"**Assunto:** {F['assunto']}", "", f"**A história:** {F['resumo']}", "",
@@ -173,4 +173,5 @@ def leitura(F, nota=None):
          "## Quem e o que aparece", "", *[f"- {f['ve']}" for f in F["fichas"]], "",
          "## Música", "", (f"{m['titulo']}, de {m['autor']} ({m['licenca']}). " if m else "") + F["musica"].get("clima", "")]
     if nota: T += ["", "## O que o leitor da IA achou", "", nota]
+    if outras: T += ["", "## As outras histórias que ficaram de fora", "", "Prefere uma delas? Peça para trocar.", "", *[f"- **{a}.** {b}" for a, b in outras]]
     return "\n".join(T) + "\n"

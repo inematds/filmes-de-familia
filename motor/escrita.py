@@ -1,10 +1,11 @@
-"""A história: escreve, confere, dá para um leitor frio e reescreve. A receita está em historia.md e o leitor em critica.md."""
+"""A história, do assunto ao filme.json. As receitas: ideias.md (achar), historia.md (escrever), plateia.md (escolher), critica.md (criticar)."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import contrato, ia
 
 AQUI = Path(__file__).resolve().parent
-VOLTAS, PASSA = 3, 8.5                          # até 3 voltas; abaixo de 8,5, ou com trava, reescreve
+TENTA, VOLTAS, PASSA = 3, 3, 8.5                # três ideias viram história; a melhor tem até 3 versões; com 8,5 e nada travando, para antes
 
 
 def exemplo():
@@ -14,10 +15,16 @@ def exemplo():
                        "cenas": pega(F["cenas"], ("C04", "C14")), "cartao": {"linhas": ["…", "…"], "forma": "mar"}}, ensure_ascii=False, indent=1)
 
 
-def pedido(assunto, segundos):
+def pedido(assunto, segundos, ideia=None):
     musicas = "\n".join(f"- `{m['arquivo']}`: {m['clima']}" for m in contrato.MUSICAS)
     return ((AQUI / "historia.md").read_text(encoding="utf-8") + f"\n## 7. As músicas\n\n{musicas}\n\n## 8. Um pedaço de outro filme, só para ver o formato\n\nNão reaproveite pessoa, lugar, gesto nem objeto dele.\n\n```json\n{exemplo()}\n```\n"
-            + f"\n## O assunto\n\n{assunto}\n\nO filme inteiro tem {segundos} segundos: as cenas somam {segundos - 6:.0f} e o cartão final, 6. São de {segundos / 5.6:.0f} a {segundos / 4.2:.0f} cenas.\n")
+            + f"\n## O assunto\n\n{assunto}\n\nO filme inteiro tem {segundos} segundos: as cenas somam {segundos - 6:.0f} e o cartão final, 6. São de {segundos / 5.6:.0f} a {segundos / 4.6:.0f} cenas.\n"
+            + (f"\n## A ideia escolhida\n\n{conta(ideia)}\n" if ideia else ""))
+
+
+def conta(i):
+    """Uma ideia em texto corrido, para a plateia e para quem escreve."""
+    return "\n".join([f"**{i['titulo']}.** {i['historia']}", f"O gesto: {i['gesto']}", f"No corpo: {i['corpo']}", f"Para guardar na cabeça: {'; '.join(i['pecas'])}.", f"A última frase: \"{i['ultima']}\"", f"A ferida: {i['ferida']}"])
 
 
 def arruma(F, assunto):
@@ -46,30 +53,62 @@ def parecer(C):
     return "\n".join([f"Contou assim o que entendeu: {C.get('recontou', '')}", *[f"- Ficou sem saber: {x}" for x in C.get("perguntas") or []], f"- Não mexer: {C.get('melhor', '')}", *[f"- {x.get('cena', '')}: {x['problema']} Sugestão: {x.get('conserto', '')}" for x in C["trava"]]])
 
 
+def plateia(opcoes, pasta, nome, votos=3):
+    """Quem escolhe não é quem escreveu: cada voto é um processo novo, que vê as opções em outra ordem.
+    Devolve {"ordem": índices, do melhor ao pior, "porque", "cuidado"}. No empate, vale a que veio por último na lista."""
+    n = len(opcoes); L = "ABCDEFGHIJ"[:n]
+    def voto(k):
+        fila = [(i + k) % n for i in range(n)]; fila = fila[::-1] if k % 2 else fila
+        o = ia.json_da_ia((AQUI / "plateia.md").read_text(encoding="utf-8") + "\n" + "\n\n".join(f"## Opção {L[p]}\n\n{opcoes[i]}" for p, i in enumerate(fila)), pasta, f"plateia-{nome}-{k + 1}",
+                          lambda o: [] if sorted(str(x).strip().upper()[:1] for x in o.get("ordem") or []) == list(L) else [f"ordem tem de trazer todas as letras, uma vez cada: {' '.join(L)}"], avisa=lambda *_: None)
+        return [fila[L.index(str(x).strip().upper()[0])] for x in o["ordem"]], o
+    with ThreadPoolExecutor(4) as ex: R = list(ex.map(voto, range(votos)))
+    pontos = [sum(n - r.index(i) for r, _ in R) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], -i)); dela = next((o for r, o in R if r[0] == ordem[0]), R[0][1])
+    return {"ordem": ordem, "pontos": pontos, "porque": dela.get("porque"), "cuidado": dela.get("cuidado")}
+
+
 def historia(assunto, segundos, pasta, avisa=print):
-    """Escreve, dá para um leitor frio e reescreve, até três voltas; fica a de maior nota. Devolve (filme, crítica).
-    Cada volta fica gravada em versoes/: se a IA parar no meio, rodar de novo continua dali."""
-    V = Path(pasta) / "versoes"; V.mkdir(parents=True, exist_ok=True); P = pedido(assunto, segundos); R = []
-    def guardado(arq, faz):
+    """Oito ideias; a plateia escolhe três; as três viram história; a plateia escolhe uma; um leitor frio critica e ela é reescrita,
+    enquanto a versão nova ganhar da antiga. Devolve (filme, crítica). Tudo fica em versoes/: se a IA parar no meio, rodar de novo continua dali."""
+    V = Path(pasta) / "versoes"; V.mkdir(parents=True, exist_ok=True); certo = lambda F: contrato.valida(arruma(F, assunto), segundos)
+    def guardado(nome, faz):
+        arq = V / f"{nome}.json"
         if not arq.exists(): o = faz(); arq.write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
         return json.loads(arq.read_text(encoding="utf-8"))
-    for v in range(1, VOLTAS + 1):
-        texto = P if v == 1 else P + f"""
+    def ideias():
+        campos = ("titulo", "ferida", "historia", "gesto", "corpo", "pecas", "ultima")
+        return ia.json_da_ia((AQUI / "ideias.md").read_text(encoding="utf-8") + f"\n{assunto}\n", pasta, "ideias", lambda o: [] if len(o.get("ideias") or []) >= 4 and all(i.get(k) for i in o["ideias"] for k in campos) else ["ideias: uma lista de oito, cada uma com " + ", ".join(campos)])["ideias"]
+    I = guardado("ideias", ideias); O = guardado("ideias-ordem", lambda: plateia([conta(i) for i in I], pasta, "ideias"))["ordem"][:TENTA]
+    avisa(f"  {len(I)} ideias; a plateia ficou com {', '.join(I[i]['titulo'] for i in O)}. Escrevendo as {len(O)}")
+    with ThreadPoolExecutor(TENTA) as ex: H = list(ex.map(lambda n: guardado(f"h{n}", lambda: ia.json_da_ia(pedido(assunto, segundos, I[O[n - 1]]), pasta, f"historia-h{n}", certo, avisa=avisa)), range(1, len(O) + 1)))
+    D = guardado("h-ordem", lambda: plateia([tela(F, False) for F in H], pasta, "historias")); F = H[D["ordem"][0]]; C = guardado("critica-1", lambda: critica(F, pasta, "critica-1"))
+    avisa(f"  a plateia escolheu {F['titulo']}: {D['porque']}")
+    for v in range(2, VOLTAS + 1):
+        if C["nota"] >= PASSA and not C["trava"]: break
+        N = guardado(f"v{v}", lambda: ia.json_da_ia(pedido(assunto, segundos) + REESCREVA.format(nota=C["nota"], parecer=parecer(C), filme=json.dumps(F, ensure_ascii=False)), pasta, f"historia-v{v}", certo, avisa=avisa))
+        venceu = guardado(f"v{v}-ordem", lambda: plateia([tela(F, False), tela(N, False)], pasta, f"v{v}", 4))["ordem"][0] == 1
+        avisa(f"  volta {v}: {len(C['trava'])} coisa(s) a consertar, e a plateia preferiu a versão {'nova' if venceu else 'antiga'}")
+        if not venceu: break
+        F, C = N, guardado(f"critica-{v}", lambda: critica(N, pasta, f"critica-{v}"))
+    return F, C
+
+
+REESCREVA = """
 ---
 
-Você já escreveu este filme, que está abaixo. Um leitor frio, que só viu as cenas e as frases, deu nota {R[-1][1]['nota']}. O que ele disse:
+Você já escreveu este filme, que está abaixo. Um leitor frio, que só viu as cenas e as frases, deu nota {nota}. O que ele disse:
 
-{parecer(R[-1][1])}
+{parecer}
 
-Escreva a versão seguinte do filme inteiro. As sugestões são só sugestões: ache um conserto melhor, se houver. Se ele contou uma história diferente da sua, o erro está nas cenas. Quase sempre o conserto é uma imagem mais clara ou uma frase a menos, nunca uma explicação a mais. O que funciona fica como está. Responda com o JSON COMPLETO.
+Escreva a versão seguinte do filme inteiro. Ela tem de ser mais simples que esta, nunca mais complicada: conserto que acrescenta objeto, pessoa, lugar, regra ou frase é quase sempre errado. Tire, junte, mostre com mais clareza. As sugestões são só sugestões. Se ele contou uma história diferente da sua, o erro está nas cenas. O que funciona fica como está. Responda com o JSON COMPLETO.
 
-{json.dumps(R[-1][0], ensure_ascii=False)}
+{filme}
 """
-        F = guardado(V / f"v{v}.json", lambda: ia.json_da_ia(texto, pasta, f"historia-v{v}", lambda F: contrato.valida(arruma(F, assunto), segundos), avisa=avisa))
-        C = guardado(V / f"v{v}-critica.json", lambda: critica(F, pasta, f"critica-v{v}")); R.append((F, C, v))
-        avisa(f"  volta {v}: {F['titulo']}, nota {C['nota']:g} do leitor frio, {len(C['trava'])} coisa(s) a consertar")
-        if C["nota"] >= PASSA and not C["trava"]: break
-    return max(R, key=lambda r: (r[1]["nota"], r[2]))[:2]
+
+
+def outras(pasta, F):
+    """As histórias que ficaram de fora, para o dono poder trocar: [(título, resumo)]."""
+    L = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((Path(pasta) / "versoes").glob("h[0-9].json"))]; return [(x["titulo"], x["resumo"]) for x in L if x["resumo"] != F.get("resumo") and x["titulo"] != F.get("titulo")]
 
 
 def reescreve(F, pedido_dono, segundos, pasta, avisa=print):
@@ -82,10 +121,10 @@ Você já escreveu este filme, que está abaixo. O dono do filme leu e pediu:
 
 {pedido_dono}
 
-Escreva o filme de novo, com esse pedido atendido por inteiro. Se ele escolheu outra ideia da lista, conte essa. O que ele não criticou e ainda serve fica como está. Responda com o JSON COMPLETO.
+Escreva o filme de novo, com esse pedido atendido por inteiro. O que ele não criticou e ainda serve fica como está. Responda com o JSON COMPLETO.
 
 {json.dumps({k: v for k, v in F.items() if k != "nome"}, ensure_ascii=False)}
-"""
+""" + "".join(f"\nOutra história que ficou de fora, caso ele a tenha escolhido (aí conte esta, inteira): {a}. {b}\n" for a, b in outras(pasta, F))
     N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"]), segundos), avisa=avisa); return N, critica(N, pasta, f"critica-dono{n}")
 
 

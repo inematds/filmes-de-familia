@@ -23,9 +23,10 @@ def partes(f, tipo, i, T):
     if tipo == "clipes":
         c = next(c for c in F["cenas"] if c["id"] == i)
         return [momentos(f.P / f.E["gerador"] / f"{i}.mp4", T / f"{i}.jpg"), arq(i)], f"A primeira imagem são seis instantes do clipe da cena {i}, na ordem. A segunda é o desenho de onde ele partiu.\n\nO que se deve ver: {c['ve']}\n\nMovimento pedido: {contrato.texto(F, c['movimento'])}\n\nNo clipe, reprove também: gente ou objeto que surge do nada, some ou se transforma; rosto que vira outro; movimento que conta outra coisa."
+    depois = ""
     if tipo == "fichas": x = next(x for x in F["fichas"] if x["id"] == i); R, pede = x.get("de", []), contrato.texto(F, x["pedido"])
-    else: x = next(x for x in F["cenas"] if x["id"] == i); R, pede = contrato.refs(F, x), contrato.texto(F, x["quadro"])
-    return [arq(i), *map(arq, R)], f"A primeira imagem é {i}.\n" + "".join(f"Imagem {n}: referência {r}. {nome[r]}\n" for n, r in enumerate(R, 2)) + f"\nO que se deve ver: {x['ve']}\n\nPedido do desenho: {pede}"
+    else: x = next(x for x in F["cenas"] if x["id"] == i); R, pede = contrato.refs(F, x), contrato.texto(F, x["quadro"]); depois = f"\n\nO que só vai acontecer depois, no clipe, e por isso NÃO precisa estar no desenho: {contrato.texto(F, x['movimento'])}"
+    return [arq(i), *map(arq, R)], f"A primeira imagem é {i}.\n" + "".join(f"Imagem {n}: referência {r}. {nome[r]}\n" for n, r in enumerate(R, 2)) + f"\nPedido do desenho: {pede}{depois}\n\nA cena inteira, para você entender a história: {x['ve']}"
 
 
 def ve(f, tipo, i):

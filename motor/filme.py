@@ -106,7 +106,7 @@ class Filme:
         print("escrevendo a história: até três voltas, uns 4 minutos cada", flush=True)
         s.F, C = escrita.historia(s.E["assunto"], s.E["segundos"], s.P, avisa); s.E["leitor"] = {"nota": C["nota"], "parecer": escrita.parecer(C)}; s.mostra_historia()
 
-    def mostra_historia(s): s.F["nome"] = s.nome; s.grava(); (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, f"Nota {s.E['leitor']['nota']:g}".replace(".", ",") + f".\n\n{s.E['leitor']['parecer']}" if s.E.get("leitor") else None), encoding="utf-8")
+    def mostra_historia(s): s.F["nome"] = s.nome; s.grava(); (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, f"Nota {s.E['leitor']['nota']:g}".replace(".", ",") + f".\n\n{s.E['leitor']['parecer']}" if s.E.get("leitor") else None, escrita.outras(s.P, s.F)), encoding="utf-8")
 
     def desenha(s, tipo):
         s.prepara(); saiu = s.vencidos(s.desenhos(tipo)); falta = [i for i, arq, _ in s.desenhos(tipo) if not arq.exists()]

@@ -10,16 +10,18 @@ Leia só as linhas "o que se vê" e as frases da tela, na ordem, como quem abriu
 
 Trava é o que faz a pessoa se perder, desacreditar ou lembrar que está vendo um vídeo feito para emocionar. Gosto pessoal não é trava. Procure:
 
-1. **Quem é quem.** Até a segunda cena dá para saber quem conta e quem é a pessoa da tela? Cada salto no tempo se entende só pela imagem?
-2. **Coisa que cai do céu.** Um ofício, um objeto, uma roupa ou um lugar que aparece de repente, sem ter sido mostrado antes.
-3. **A pergunta óbvia.** O que qualquer tia perguntaria ("mas por que ela nunca foi visitar?") e o filme não responde.
-4. **Cena solta.** Dá para tirar e nada muda.
-5. **Exagero.** Número que ninguém acredita, sacrifício de santo, coincidência, sol que abre na hora certa.
-6. **Conta de cabeça.** Dois números de anos, idades ou datas que obrigam a parar para calcular.
-7. **Frase falsa.** Descreve o que já se vê, explica o sentimento, dá lição, ou ninguém falaria assim em casa.
-8. **Cartão de propaganda.** Se um banco, uma operadora ou um plano de saúde pudesse assinar, trava. Conselho e ordem também.
-9. **Final adivinhado** antes da metade, ou uma imagem que o entrega.
-10. **Auge que não se sustenta** sem frase, ou gesto da virada que não se reconhece como o gesto do começo.
+1. **Coisa demais.** Conte o que a pessoa precisa guardar para entender o fim: objetos, hábitos, marcas, regras, lugares. Mais de três trava, e o conserto é TIRAR.
+2. **Golpe que não acerta.** Qual é o momento que se sente no corpo? Se não há, ou se passa depressa, ou se é preciso ligar uma coisa na outra para sentir, trava.
+3. **Quem é quem.** Até a segunda cena dá para saber quem conta e quem é a pessoa da tela? Cada salto no tempo se entende só pela imagem?
+4. **Coisa que cai do céu.** Um ofício, um objeto, uma roupa ou um lugar que aparece de repente, sem ter sido mostrado antes.
+5. **A pergunta óbvia.** O que qualquer tia perguntaria ("mas por que ela nunca foi visitar?") e o filme não responde.
+6. **Cena solta.** Dá para tirar e nada muda.
+7. **Exagero.** Número que ninguém acredita, sacrifício de santo, coincidência, sol que abre na hora certa.
+8. **Conta de cabeça.** Dois números de anos, idades ou datas que obrigam a parar para calcular.
+9. **Frase falsa.** Descreve o que já se vê, explica o sentimento, dá lição, ou ninguém falaria assim em casa.
+10. **Cartão de propaganda.** Se um banco, uma operadora ou um plano de saúde pudesse assinar, trava. Conselho, ordem e pergunta de campanha também. O bom cartão é uma frase que alguém da história diria em casa.
+11. **Final adivinhado** antes da metade, ou uma imagem que o entrega.
+12. **Auge que não se sustenta** sem frase, ou gesto da virada que não se reconhece como o gesto do começo.
 
 ## Por último, confira os pedidos de desenho
 
@@ -39,12 +41,12 @@ Só agora leia os pedidos em inglês. Trava também é:
  "recontou": "três frases",
  "perguntas": ["o que ficou sem resposta"],
  "melhor": "a cena ou a frase que não pode ser mexida, e por quê",
- "trava": [{"cena": "C05", "problema": "o que acontece com quem vê", "conserto": "a menor mudança que resolve, na imagem ou na frase"}],
+ "trava": [{"cena": "C05", "problema": "o que acontece com quem vê", "conserto": "a menor mudança que resolve; de preferência, o que tirar"}],
  "nota": 8.2
 }
 ```
 
-- `trava`: no máximo 7, as mais graves primeiro. Use "cartao" ou "todas" quando não for de uma cena só. Lista vazia se nada trava.
+- `trava`: no máximo 6, as mais graves primeiro. Nenhum conserto pode acrescentar objeto, pessoa, lugar ou regra nova: um filme que fica mais complicado a cada conserto perde quem está vendo. Use "cartao" ou "todas" quando não for de uma cena só. Lista vazia se nada trava.
 - `nota`, de 0 a 10, com uma casa decimal, para a vontade de rever e mandar para alguém: 6 = entendi e esqueço hoje; 7 = bonito, igual a muitos; 8 = uma cena ficou comigo; 9 = fiquei quieto no fim; 10 = vou lembrar daqui a um ano. Uma trava grave não deixa passar de 8.
 
 # O filme
