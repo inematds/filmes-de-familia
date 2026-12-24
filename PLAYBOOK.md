@@ -110,7 +110,7 @@ Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa segu
 
 **Deu certo se** `python3 motor/filme.py estado` disser em que etapa o filme está e qual é o próximo comando. ✅ História, paradas, ensaio e montagem rodaram em 24/12/2026. Desenhar e animar um filme novo por este caminho ainda não.
 
-**Trocar a receita:** a escrita está em `motor/ideias.md`, `historia.md`, `plateia.md` e `critica.md`, em português. Mudou? Teste com três assuntos bem diferentes e peça a alguém de fora para escolher entre a versão antiga e a nova, sem dizer qual é qual.
+**Trocar a receita:** a escrita está em `motor/ideias.md`, `historia.md`, `plateia.md` e `critica.md`, em português. Mudou? Teste com três assuntos bem diferentes. Peça a alguém de fora para escolher entre a versão antiga e a nova, sem dizer qual é qual, e pergunte: "é um filme sobre o quê?". A resposta tem de ser o assunto que você pediu.
 
 ### Passo 3. Transformar a lembrança em cenas, à mão (🧠)
 

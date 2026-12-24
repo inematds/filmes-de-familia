@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor: a cota do Claude acabou de verdade e ele disse "não respondeu", porque não conhecia a frase "5-hour limit" | o texto real entrou na conferência e nos testes; agora diz até que horas | infra |
+| 2026-12-24 | motor: três votos entre três histórias davam quase empate, e a melhor ficava de fora | a plateia compara as histórias aos pares, nas duas ordens | prompt |
 | 2026-12-24 | motor: a história emocionava, mas era de outro assunto. Pedimos um cachorro que envelhece e veio um pai que passava fome | a receita de ideias começa pela ferida do próprio assunto, e quem escolhe sabe o que foi pedido | prompt |
 | 2026-12-24 | motor: a nota de leitor quase não separava história boa de história comum (8,0 a 8,8 em tudo, até sem a receita) | duelo às cegas: um leitor vê duas e diz qual ficou, nas duas ordens. A nota só mostra se há trava | prompt |
 | 2026-12-24 | motor: cada volta de crítica deixava a história mais inteligente e menos emocionante | a receita conta as peças (no máximo três), a crítica só pode tirar, e a reescrita só fica se ganhar da versão antiga | prompt |

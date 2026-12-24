@@ -11,7 +11,8 @@ import magnific
 class Cota(unittest.TestCase):
     def test_diz_ate_quando(self):
         for txt, quer in ((dubles.SEM_COTA, "26/12 às 20:16"), ("You've hit your usage limit. Try again at 8:16 PM.", "20:16"), ("Weekly limit reached · resets Dec 27, 9:30am", "27/12 às 09:30"),
-                          ("You've hit your limit · resets 3am (America/Sao_Paulo)", "3am (America/Sao_Paulo)"), ("usage limit reached", "usage limit reached"), ("content policy", None)):
+                          ("You've hit your 5-hour limit · resets 3am (America/Sao_Paulo)", "03:00"), ("You've hit your limit · resets Dec 27 at 3pm (America/Sao_Paulo)", "27/12 às 15:00"),          # o primeiro é o texto real do Claude, 24/12/2026
+                          ("usage limit reached", "usage limit reached"), ("content policy", None)):
             self.assertEqual(cota(txt), quer, txt)
 
 

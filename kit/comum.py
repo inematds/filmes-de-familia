@@ -52,12 +52,12 @@ def cru(pasta, nome, obj):
 MES = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 def cota(txt):
     """Até quando a assinatura (Codex ou Claude) está sem cota, em português; None se o texto não fala de cota."""
-    if not re.search(r"(usage|session|weekly|rate|hit your|reached your) limit|limit reached|out of (credits|quota)", txt, re.I): return None
+    if not re.search(r"\b(usage|session|weekly|rate|hour) limit|(hit|reached) your [\w -]{0,20}limit|limit reached|out of (credits|quota)", txt, re.I): return None
     m = re.search(r"(?:try again (?:at|in)|resets?(?: at| in)?) ([^\"\\\n]+)", txt, re.I)
     if not m: return " ".join(txt.split())[:300]                                       # sem data: mostra o texto como veio
-    q = m[1].strip(" ."); d = re.match(r"(?:([a-z]{3})[a-z]* (\d+)[a-z]*,? (?:(\d{4}),? )?(?:at )?)?(\d+):(\d\d) ?([ap])m", q, re.I)
+    q = m[1].strip(" ."); d = re.match(r"(?:([a-z]{3})[a-z]* (\d+)[a-z]*,? (?:(\d{4}),? )?(?:at )?)?(\d+)(?::(\d\d))? ?([ap])m", q, re.I)
     if not d or d[1] and d[1].lower() not in MES: return q
-    return (f"{int(d[2]):02d}/{MES[d[1].lower()]:02d} às " if d[1] else "") + f"{int(d[4]) % 12 + 12 * (d[6].lower() == 'p'):02d}:{d[5]}"
+    return (f"{int(d[2]):02d}/{MES[d[1].lower()]:02d} às " if d[1] else "") + f"{int(d[4]) % 12 + 12 * (d[6].lower() == 'p'):02d}:{d[5] or '00'}"
 
 
 def cenas(pedido=()):

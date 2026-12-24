@@ -35,8 +35,8 @@ class IA(unittest.TestCase):
         v = s.visto(); s.assertEqual(v["chaves"], []); s.assertIn("read-only", v["args"]); s.assertEqual(v["args"][v["args"].index("-m") + 1], "um-modelo")
 
     def test_sem_cota_diz_ate_quando(s):
-        s.diz(s.claude("You've hit your limit · resets 3:30am (America/Sao_Paulo)", is_error=True) | {"rc": 1})
-        with s.assertRaisesRegex(ia.Parou, "sem cota até 03:30"): ia.pergunta("p", s.T, "x")
+        s.diz(s.claude("You've hit your 5-hour limit · resets 3am (America/Sao_Paulo)", is_error=True) | {"rc": 1})
+        with s.assertRaisesRegex(ia.Parou, "sem cota até 03:00"): ia.pergunta("p", s.T, "x")
         s.diz({"sai": json.dumps({"type": "error", "message": dubles.SEM_COTA}), "rc": 1})
         with mock.patch.dict(os.environ, {"FILMES_IA": "codex"}), s.assertRaisesRegex(ia.Parou, "sem cota até 26/12 às 20:16"): ia.pergunta("p", s.T, "x")
 
