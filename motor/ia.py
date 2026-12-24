@@ -15,6 +15,11 @@ class Parou(Exception):
     """A IA não respondeu: sem cota, sem login ou sem resposta. O texto diz o que fazer."""
 
 
+def ambiente():
+    """O ambiente sem as chaves de API da IA de texto e de desenho: aqui só vale a assinatura. A do Agnes continua, porque é ela que faz os clipes."""
+    return {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY")}
+
+
 def qual(): return os.environ.get("FILMES_IA") or next((x for x in ("claude", "codex") if shutil.which(x)), "claude")
 
 
@@ -22,8 +27,7 @@ def pergunta(texto, pasta, nome, imagens=(), teto=1500):
     """Devolve o texto da resposta. O pedido e a resposta crua ficam em <pasta>/cru antes de qualquer leitura."""
     ia = qual(); modelo, esforco = os.environ.get("FILMES_IA_MODELO"), os.environ.get("FILMES_IA_ESFORCO")
     cru = Path(pasta) / "cru"; cru.mkdir(parents=True, exist_ok=True); base = cru / f"{nome}-{time.strftime('%m%d-%H%M%S')}-{os.getpid()}"
-    amb = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY")}
-    amb.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+    amb = {**ambiente(), "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
     with tempfile.TemporaryDirectory(prefix="filme-") as vazia:
         fotos = [reduz(f, Path(vazia) / f"{n}-{Path(f).stem}.jpg") for n, f in enumerate(imagens, 1)]
         if fotos and ia == "claude": texto += "\n\nAs imagens estão nesta pasta. Abra cada uma com a ferramenta Read antes de responder:\n" + "\n".join(str(f) for f in fotos)

@@ -1,9 +1,11 @@
 """O kit: os três filmes continuam iguais e a falta de cota no Codex para tudo no primeiro aviso."""
-import json, subprocess, sys, tempfile, unittest
+import contextlib, io, json, subprocess, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 import dubles
 from dubles import RAIZ
 from comum import cota
+import magnific
 
 
 class Cota(unittest.TestCase):
@@ -26,6 +28,18 @@ class Desenho(unittest.TestCase):
             self.assertLessEqual(len(dubles.pedidos(T / "a")), 5)                    # 3 desenhos e, no máximo, os 2 que já estavam no ar
             r = self.lote(T, dubles.codex(T / "b")); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertEqual(len(list((T / "filme/quadros/ficha").glob("*.png"))), 7); self.assertEqual(len(dubles.pedidos(T / "b")), 4)      # só o que faltava
+
+
+class Magnific(unittest.TestCase):
+    def lote(self, respostas, **k):
+        """Quantas vezes o lote pede a mesma cena, conforme o que o serviço responde. `gera` é dublê: nada sai daqui."""
+        with tempfile.TemporaryDirectory() as T, mock.patch.object(magnific, "P", Path(T)), mock.patch.object(magnific, "passada", dict), mock.patch.object(magnific.time, "sleep"), \
+             mock.patch.object(magnific, "gera", side_effect=lambda x: ("C01", respostas.pop(0) if respostas else "SEM ID: ")) as g, contextlib.redirect_stdout(io.StringIO()):
+            plano = Path(T) / "plano.json"; plano.write_text('[{"id": "C01", "nome": "C01"}]'); magnific.lote([plano], **k); return g.call_count
+
+    def test_pedido_sem_resposta_so_se_repete_se_for_permitido(self):
+        self.assertEqual(self.lote([]), 4); self.assertEqual(self.lote([], vezes=1), 1)
+        self.assertEqual(self.lote(["SEM ID: too many parallel generations"] * 3, vezes=1), 4)          # fila cheia não gera nem cobra: espera a vez
 
 
 class TresFilmes(unittest.TestCase):

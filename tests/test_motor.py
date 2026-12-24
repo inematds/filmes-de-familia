@@ -26,6 +26,7 @@ if a[0] == "lote":
     d = json.loads(g("geracoes.json").read_text()) if g("geracoes.json").exists() else {}
     for x in json.loads(Path(a[1]).read_text()):
         if x["id"] in d: continue
+        if (S / "mudo").exists() and x["id"] == "C02": print("10:00:00 C02 SEM ID: "); continue
         ruim = (S / "falha").exists() and x["id"] == "C02"; d[x["id"]] = {**x, "criacao": "1", **({"falhou": "status: failed"} if ruim else {})}
         if not ruim: toca(M / (x["id"] + ".mp4"))
     g("geracoes.json").write_text(json.dumps(d))
@@ -88,6 +89,16 @@ class Motor(unittest.TestCase):
 
     def test_magnific_sem_preco_nao_gera(s):
         s.ate("ensaio"); (s.base / "mae/sem-preco").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "999999"), 3); s.assertEqual({c[0] for c in s.chamadas("magnific")}, {"custo"})
+
+    def test_magnific_sem_confirmacao_nao_repete_sozinho(s):
+        s.ate("ensaio"); (s.base / "mae/mudo").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"), 3); s.assertIn("sem clipe: C02", s.tela)
+        L = [c for c in s.chamadas("magnific") if c[0] == "lote"]; s.assertEqual(len(L), 1); s.assertEqual(L[0][-1], "--uma-vez"); s.assertTrue(any("C02" in x and "Veja no site se foi cobrado" in x for x in s.estado()["errado"]))
+        s.assertEqual(s.roda("segue", "mae"), 4); s.assertIn("1 clipes no Magnific custam", s.tela); s.assertEqual(len([c for c in s.chamadas("magnific") if c[0] == "lote"]), 1)          # outra vez, só com outro sim
+
+    def test_o_kit_roda_sem_chave_de_ia(s):
+        (s.T / "kit/monta.py").write_text(KIT["monta.py"] + '(S / "chaves.txt").write_text(" ".join(sorted(k for k in os.environ if k.endswith("_API_KEY"))))\n')
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "nunca", "OPENAI_API_KEY": "nunca", "AGNES_API_KEY": "sim"}): s.ate("ensaio")
+        chaves = (s.base / "mae/chaves.txt").read_text().split(); s.assertIn("AGNES_API_KEY", chaves); s.assertFalse({"ANTHROPIC_API_KEY", "OPENAI_API_KEY"} & set(chaves))
 
     def test_magnific_cena_que_falhou_pede_preco_de_novo(s):
         s.ate("ensaio"); (s.base / "mae/falha").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"), 3); s.assertIn("sem clipe: C02", s.tela); (s.base / "mae/falha").unlink()

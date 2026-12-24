@@ -265,7 +265,7 @@ python3 kit/magnific.py baixa
 python3 kit/magnific.py lote roteiro/listas/colo-magnific.json     # o resto: gera e cobra
 ```
 
-**Deu certo se** a última linha for `fim | sem clipe: []`. Cena pronta ou já enviada não é pedida de novo. Cena que falhou só volta com `gera … --so C04 --de-novo`.
+**Deu certo se** a última linha for `fim | sem clipe: []`. Cena pronta ou já enviada não é pedida de novo. Cena que falhou só volta com `gera … --so C04 --de-novo`. Pedido que volta sem resposta é repetido até 4 vezes, e um deles pode ter sido cobrado: para nunca repetir sozinho, acrescente `--uma-vez`. O motor sempre usa assim.
 
 ### Passo 9. Olhar e escutar cada clipe (🧠)
 

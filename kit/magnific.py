@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Clipes no Magnific pelo MCP, sem script de API: cada passo é um `claude -p` que só pode usar o MCP do Magnific.
-uso: magnific.py sobe [colo | C04 ...] | gera <plano.json> [paralelo] [--so C04,C15] [--de-novo] | lote <plano.json> [...] | baixa | saldo | custo <plano.json>
+uso: magnific.py sobe [colo | C04 ...] | gera <plano.json> [paralelo] [--so C04,C15] [--de-novo] | lote <plano.json> [...] [--uma-vez] | baixa | saldo | custo <plano.json>
 plano.json = [{"id": "C04", "nome": "C04", "slug": "minimax-video-3_0", "res": "2k", "seg": 5}]; "som": true pede o som da cena
 Regra: UMA geração paga por chamada, resposta crua gravada antes de ler; o que já tem id não é gerado de novo.
-Cena que falhou é avisada e só volta a ser pedida com --de-novo."""
+Cena que falhou é avisada e só volta a ser pedida com --de-novo.
+No lote, pedido que volta sem resposta é repetido até 4 vezes, e um deles pode ter sido cobrado. Com --uma-vez, nunca repete."""
 import fcntl, io, json, os, re, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -101,11 +102,11 @@ def baixa(teto=2400):
     print("pendentes:", list(falta), "| falharam:", [n for n, g in le(P / "geracoes.json").items() if g.get("falhou") and not (P / f"{n}.mp4").exists()])
 
 
-def lote(planos, juntos=14, teto=3600):
+def lote(planos, juntos=14, teto=3600, vezes=4):
     """O plano inteiro: manda no máximo `juntos` por vez (o serviço recusa por volta de 17), baixa e completa a fila."""
     L = [x for f in planos for x in json.loads(Path(f).read_text())]; t0 = time.time(); reg = P / "geracoes.json"; fora = {}
     while time.time() - t0 < teto:
-        anda = passada(); g = le(reg); falta = [x for x in L if x["nome"] not in g and not (P / f"{x['nome']}.mp4").exists() and fora.get(x["nome"], 0) < 4]
+        anda = passada(); g = le(reg); falta = [x for x in L if x["nome"] not in g and not (P / f"{x['nome']}.mp4").exists() and fora.get(x["nome"], 0) < vezes]
         if not falta and not anda: break
         with ThreadPoolExecutor(5) as ex:
             for n, r in ex.map(gera, falta[:max(0, juntos - len(anda))]):
@@ -133,14 +134,14 @@ def custo(plano):
 
 if __name__ == "__main__":
     so = sys.argv[sys.argv.index("--so") + 1].split(",") if "--so" in sys.argv else None
-    a = [v for v in sys.argv[1:] if v not in ("--de-novo", "--so") and v.split(",") != so]
+    a = [v for v in sys.argv[1:] if v not in ("--de-novo", "--so", "--uma-vez") and v.split(",") != so]
     if not a: raise SystemExit(__doc__)
     if a[0] == "sobe": sobe([c["id"] for c in cenas(a[1:])])
     elif a[0] == "gera":
         L = [x for x in json.loads(Path(a[1]).read_text()) if not so or x["id"] in so]
         with ThreadPoolExecutor(int(a[2]) if len(a) > 2 else 4) as ex:
             for r in ex.map(lambda x: gera(x, "--de-novo" in sys.argv), L): print(*r, flush=True)
-    elif a[0] == "lote": lote(a[1:])
+    elif a[0] == "lote": lote(a[1:], vezes=1 if "--uma-vez" in sys.argv else 4)
     elif a[0] == "baixa": baixa()
     elif a[0] == "saldo": print(saldo())
     elif a[0] == "custo": custo(json.loads(Path(a[1]).read_text()))

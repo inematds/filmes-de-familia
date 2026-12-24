@@ -74,7 +74,7 @@ class Filme:
 
     def kit(s, prog, *a):
         """Roda um programa do kit dentro da pasta deste filme e mostra o que ele diz. Devolve (saída, texto)."""
-        amb = {**os.environ, "FILMES_SAIDA": str(s.P), "FILMES_ROTEIRO": str(s.P / "roteiro"), "PYTHONUNBUFFERED": "1"}; L = []
+        amb = {**ia.ambiente(), "FILMES_SAIDA": str(s.P), "FILMES_ROTEIRO": str(s.P / "roteiro"), "PYTHONUNBUFFERED": "1"}; L = []
         with subprocess.Popen(["bash" if prog.endswith(".sh") else sys.executable, str(KIT / prog), *map(str, a)], env=amb, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as p:
             for l in p.stdout: L.append(l); print("   " + l.rstrip()[:220], flush=True)
         return p.returncode, "".join(L)
@@ -196,7 +196,9 @@ class Filme:
         s.E["gasto_agora"] = s.E.get("gasto_agora", 0) + total; s.E["creditos"] = s.E.get("creditos", 0) + total; s.E["por_clipe"] = math.ceil(total / len(falta)); s.grava(); print(f"autorizado: {total} créditos, {len(falta)} clipes", flush=True)
         s.kit("magnific.py", "sobe", *falta); fora = [i for i in falta if i not in le(s.P / "magnific/ids.json")]
         if fora: raise Parou(f"o Magnific não recebeu os desenhos {' '.join(fora)}. Nada foi gerado. Rode de novo")
-        s.kit("magnific.py", "lote", plano)
+        _, txt = s.kit("magnific.py", "lote", plano, "--uma-vez")          # repetir sozinho poderia passar do que foi autorizado
+        for i, r in re.findall(r"^\S+ (C\d\d) SEM ID:(.*)$", txt, re.M):
+            if "parallel" not in r.lower(): s.anota(f"Magnific, {i}: o pedido saiu e a confirmação não voltou. Veja no site se foi cobrado antes de autorizar de novo.{r[:160].rstrip()}")
         for i, g in le(s.P / "magnific/geracoes.json").items():
             if g.get("falhou"): s.anota(f"Magnific, {i}: {' '.join(str(g['falhou']).split())[:200]}")
 
