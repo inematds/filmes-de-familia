@@ -63,7 +63,7 @@ def plateia(opcoes, pasta, nome, votos=3):
                           lambda o: [] if sorted(str(x).strip().upper()[:1] for x in o.get("ordem") or []) == list(L) else [f"ordem tem de trazer todas as letras, uma vez cada: {' '.join(L)}"], avisa=lambda *_: None)
         return [fila[L.index(str(x).strip().upper()[0])] for x in o["ordem"]], o
     with ThreadPoolExecutor(4) as ex: R = list(ex.map(voto, range(votos)))
-    pontos = [sum(n - r.index(i) for r, _ in R) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], i)); dela = next((o for r, o in R if r[0] == ordem[0]), R[0][1])
+    pontos = [sum(n - r.index(i) for r, _ in R) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], i)); dela = next((o for r, o in R if r[0] == ordem[0]), {})          # a razão de quem votou na vencedora
     return {"ordem": ordem, "pontos": pontos, "porque": dela.get("porque"), "cuidado": dela.get("cuidado")}
 
 
@@ -72,8 +72,11 @@ FILMES = ["O Fio Vermelho: vermelho, o fio de lã; a neta trança o cabelo com a
 
 
 def existentes(pasta):
-    """O que já foi feito, para um filme não sair igual ao outro: os três do repositório e os seus."""
-    L = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(Path(pasta).resolve().parent.glob("*/filme.json")) if f.parent != Path(pasta).resolve()]
+    """O que já foi feito, para um filme não sair igual ao outro: os três do repositório e os seus 12 mais novos."""
+    L, eu = [], Path(pasta).resolve()
+    for f in sorted(eu.parent.glob("*/filme.json"), key=lambda f: f.stat().st_mtime):
+        try: L += [json.loads(f.read_text(encoding="utf-8"))] if f.parent != eu else []
+        except ValueError: pass          # um filme com o arquivo quebrado não impede o próximo
     return "\n".join(f"- {x}" for x in FILMES + [f"{x['titulo']}: {x['cor']['nome']}, {x['cor']['objeto_pt']}; {x['resumo']}" for x in L[-12:] if x.get("titulo") and x.get("cor")])
 
 
@@ -92,7 +95,7 @@ def historia(assunto, segundos, pasta, avisa=print):
     avisa(f"  {len(I)} ideias; a plateia ficou com {', '.join(I[i]['titulo'] for i in O)}. Escrevendo as {len(O)}")
     with ThreadPoolExecutor(TENTA) as ex: H = list(ex.map(lambda n: guardado(f"h{n}", lambda: ia.json_da_ia(pedido(assunto, segundos, I[O[n - 1]]), pasta, f"historia-h{n}", certo, avisa=avisa)), range(1, len(O) + 1)))
     D = guardado("h-ordem", lambda: plateia([tela(F, False) for F in H], pasta, "historias")); F = H[D["ordem"][0]]; C = guardado("critica-1", lambda: critica(F, pasta, "critica-1"))
-    avisa(f"  a plateia escolheu {F['titulo']}: {D['porque']}")
+    avisa(f"  a plateia escolheu {F['titulo']}" + (f": {D['porque']}" if D["porque"] else ""))
     for v in range(2, VOLTAS + 1):
         if C["nota"] >= PASSA and not C["trava"]: break
         N = guardado(f"v{v}", lambda: ia.json_da_ia(pedido(assunto, segundos) + REESCREVA.format(nota=C["nota"], parecer=parecer(C), filme=json.dumps(F, ensure_ascii=False)), pasta, f"historia-v{v}", certo, avisa=avisa))

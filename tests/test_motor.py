@@ -141,7 +141,7 @@ class Motor(unittest.TestCase):
         s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertEqual(s.perguntas, ["critica-1"]); s.assertEqual(s.estado()["etapa"], "historia")          # nada do que já estava escrito foi pedido de novo
 
     def test_ideias_sabem_dos_filmes_que_ja_existem(s):
-        s.ate("historia"); vistos = {}; antes = s.ia
+        s.ate("historia"); vistos = {}; antes = s.ia; (filme.BASE / "quebrado").mkdir(); (filme.BASE / "quebrado/filme.json").write_text("{")
         def ia_(texto, pasta, nome, **k): vistos[nome] = texto; return antes(texto, pasta, nome, **k)
         with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("novo", "o pai pescador", "--segundos", "93"), 0, s.tela)
         s.assertIn("- O Fio Vermelho: vermelho", vistos["ideias"]); s.assertEqual(vistos["ideias"].count("- No Colo: amarelo, a mantinha"), 2)          # o do repositório e o que acabou de ser feito nesta pasta
