@@ -65,7 +65,7 @@ de imagem do Codex acabou durante a construção. Agnes e Magnific foram testado
   votos.
 - **Três assuntos de teste,** um depois do outro, na mesma pasta: "saudade de quem foi morar longe", "o cachorro que envelheceu
   junto com o menino" e "o primeiro dia depois da aposentadoria". Um leitor que não conhece a receita leu cada história três vezes.
-  A menor nota de cada uma foi 8,6, 8,6 e 8,4. (O motor tem o próprio crítico, mais severo: a nota dele, 7,9, 8 e 8, aparece no
+  A menor nota de cada uma foi 8,6, 8,6 e 8,4. (O motor tem o próprio crítico, mais severo: a nota dele, perto de 8 nas três, aparece no
   `HISTORIA.md`.)
 - **Bonito não basta: tem de ser sobre o que foi pedido.** Numa versão da receita, as histórias tiravam nota alta e fugiam do
   assunto: pedimos um cachorro que envelhece e veio um pai que passava fome. Outro leitor deu de 4 a 6, em 10, para "é sobre isto?".

@@ -57,9 +57,12 @@ def leitor(C): return {"nota": C["nota"], "contou": C.get("recontou", ""), "pare
 def lugar(x): c = str(x.get("cena") or "todas").strip(); return {"cartao": "cartão final", "cartão": "cartão final", "todas": "filme todo"}.get(c.lower(), c)
 
 
+def cena(x): c = lugar(x); return f"Cena {c}" if re.fullmatch(r"C\d\d", c) else c[0].upper() + c[1:]
+
+
 def parecer(C):
     """A crítica em texto, para a IA que reescreve e para gente ler."""
-    return "\n".join([f"Contou assim o que entendeu: {C.get('recontou', '')}", *[f"- Ficou sem saber: {x}" for x in C.get("perguntas") or []], *[f"- Não mexer: {x}" for x in ([C["melhor"]] if isinstance(C.get("melhor"), str) else C.get("melhor") or [])], *[f"- {lugar(x)[0].upper() + lugar(x)[1:]}: {x['problema']} Sugestão: {x.get('conserto', '')}" for x in C["trava"]]])
+    return "\n".join([f"Contou assim o que entendeu: {C.get('recontou', '')}", *[f"- Ficou sem saber: {x}" for x in C.get("perguntas") or []], *[f"- Não mexer: {x}" for x in ([C["melhor"]] if isinstance(C.get("melhor"), str) else C.get("melhor") or [])], *[f"- {cena(x)}: {x['problema']} Sugestão: {x.get('conserto', '')}" for x in C["trava"]]])
 
 
 def plateia(assunto, opcoes, pasta, nome, votos=3, pares=False):
@@ -179,6 +182,8 @@ Escreva o filme de novo, com esse pedido atendido por inteiro. O que ele não cr
     N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"], segundos), segundos), avisa=avisa)
     velhas = {(c["quadro"], c["movimento"]): c for c in F["cenas"]}          # cena que não mudou fica com os ajustes que a pessoa já tinha pedido (som desligado, começo mais tarde…)
     for c in N["cenas"]: c.update({k: v for k, v in velhas.get((c["quadro"], c["movimento"]), {}).items() if k in ("ajuste", "refs", "seg")})
+    tinha, tem = {c["id"] for c in F["cenas"] if c.get("ajuste")}, {c["id"] for c in N["cenas"] if c.get("ajuste")}
+    if tinha - tem: avisa(f"  a cena mudou, e o ajuste que ela tinha (som, começo ou volume) saiu: {' '.join(sorted(tinha - tem))}. Se ainda quiser, peça de novo com refaz")
     return N
 
 
@@ -205,8 +210,8 @@ def muda(F, alvo, pedido_dono, pasta, imagens=(), so=None, tem=None):
         if so and o["refazer"] != so: return [f"aqui o defeito é do {so}: refazer é {so}, e o texto dele tem de mudar"]
         N = aplica(o); E = contrato.valida(N)
         if len(E) > antes: return E
-        usa = contrato.precisa(N) if o["refazer"] == "montagem" else {}          # mudança de tempo tem de caber no clipe que já existe, senão ele seria feito, e talvez pago, outra vez
-        return [f"{i}: o clipe pronto tem {tem[i]} s e a mudança pede {usa[i]:g} s (de + tela × vel + a fusão da cena seguinte). Encurte tela ou mude menos o de; clipe novo só se o dono pedir" for i in usa if tem and i in tem and usa[i] > tem[i]]
+        usa, usava = (contrato.precisa(N), contrato.precisa(F)) if o["refazer"] == "montagem" else ({}, {})          # mudança de tempo tem de caber no clipe que já existe, senão ele seria feito, e talvez pago, outra vez
+        return [f"{i}: o clipe pronto tem {tem[i]} s e a mudança pede {usa[i]:g} s (de + tela × vel + a fusão da cena seguinte). Encurte tela ou mude menos o de; clipe novo só se o dono pedir" for i in usa if tem and i in tem and usa[i] > max(tem[i] + contrato.SEGURA, usava[i])]          # só a cena que esta mudança alongou
     texto = "\n".join([(AQUI / "muda.md").read_text(encoding="utf-8"), "---", f"\nA história: {F['resumo']}", f"\nO objeto de cor viva: {F['cor']['objeto']}", "\nAs pessoas:", *[f"- {k}: {v}" for k, v in F["pessoas"].items()],
                        "\nAs cenas, na ordem:", *[f"- {c['id']}: {c['ve']}" for c in F["cenas"]], *([f"\nO clipe pronto desta cena tem {tem[alvo]} segundos."] if tem and alvo in tem else []), f"\nO que mudar ({alvo}), como está hoje:\n\n{json.dumps(velho, ensure_ascii=False, indent=1)}", f"\nO pedido do dono: {pedido_dono}"])
     o = ia.json_da_ia(texto, pasta, f"muda-{alvo}", confere, imagens=imagens); N = aplica(o); novo = next(x for x in N["fichas"] + N["cenas"] if x["id"] == alvo)

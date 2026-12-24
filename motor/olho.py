@@ -58,6 +58,8 @@ def mostra(f, ids):
     R = olha(f, "fichas", [i for i in ids if i in fichas]) if any(i in fichas for i in ids) else []
     if not ids or any(i in cenas for i in ids): R += olha(f, tipo if tipo != "fichas" or not ids else "quadros", [i for i in ids if i in cenas] or None)
     for i, r in R: print(f"\n{i}: {r['problema']}\n  python3 motor/filme.py refaz {f.nome} {i} \"{r['conserto']}\"")
+    falta = [i for i in ids if not f.imagem(i)]
+    if f.olhou and falta: print(f"sem desenho ainda, não olhei: {' '.join(falta)}")
     if not f.olhou: print(f"não há desenho nem clipe para olhar{' em ' + ' '.join(ids) if ids else ''} ainda. O próximo passo é python3 motor/filme.py segue {f.nome}")
     elif not R: print("tudo aprovado. O olho da IA ajuda, mas não substitui o seu.")
     return R

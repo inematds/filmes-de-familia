@@ -10,6 +10,7 @@ MUSICAS = json.loads((AQUI / "musicas.json").read_text(encoding="utf-8"))
 SONS = {"vento": {}, "mar": {"amb_g": .09, "alvo": -32}, "chuva": {"amb_g": .1, "alvo": -29}, "tempestade": {"amb_g": .3, "alvo": -20}}      # volumes medidos nos três filmes
 ENTRA = {"corte": {}, "funde": {"funde": .8}, "preto": {"entra_preto": .8}}
 MARCA = re.compile(r"\{([A-Z0-9_]+)(?:\|([^{}]*))?\}")          # {ROSA80} vira a descrição; {ROSA80|the same woman} só manda a ficha junto
+SEGURA = .6                                                      # se o clipe acaba antes, a montagem segura o último quadro por até este tempo
 CARTAO = 6.0                                                     # segundos do cartão final
 
 

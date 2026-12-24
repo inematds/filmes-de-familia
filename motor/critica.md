@@ -46,7 +46,7 @@ Só agora leia os pedidos em inglês. Trava também é:
 }
 ```
 
-- Quem lê `problema`, `conserto` e `perguntas` é o dono do filme. Ele não é técnico, não sabe inglês e nunca viu os pedidos de desenho. Conte o que se VÊ, como quem conversa em casa: "o pai fica tão parado na porta que parece uma aparição", e não "o pedido manda ficar imóvel no plano médio". Nenhuma palavra em inglês, nem entre aspas.
+- Quem lê `problema`, `conserto` e `perguntas` é o dono do filme. Ele não é técnico, não sabe inglês e nunca viu os pedidos de desenho. Conte o que se VÊ, como quem conversa em casa: "o pai fica tão parado na porta que parece uma aparição", e não "o pedido manda ficar imóvel no plano médio". Nenhuma palavra em inglês, nem entre aspas. Se o defeito está só no pedido de desenho, diga o que a pessoa vai ver de errado na tela.
 - `trava`: no máximo 6, as mais graves primeiro. Nenhum conserto pode acrescentar objeto, pessoa, lugar ou regra nova: um filme que fica mais complicado a cada conserto perde quem está vendo. Use "cartao" ou "todas" quando não for de uma cena só. Lista vazia se nada trava.
 - `nota`, de 0 a 10, com uma casa decimal, para a vontade de rever e mandar para alguém: 6 = entendi e esqueço hoje; 7 = bonito, igual a muitos; 8 = uma cena ficou comigo; 9 = fiquei quieto no fim; 10 = vou lembrar daqui a um ano. Uma trava grave não deixa passar de 8.
 

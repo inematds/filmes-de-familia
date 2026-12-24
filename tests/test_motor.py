@@ -172,6 +172,16 @@ class Motor(unittest.TestCase):
         s.assertEqual((s.estado()["etapa"], len(s.chamadas("agnes"))), ("filme", n)); c = next(c for c in EXEMPLO["cenas"] if c["id"] == "C05"); longo = {"refazer": "montagem", "cena": {**{k: v for k, v in c.items() if k not in ("seg", "refs", "ajuste")}, "tela": 6.8, "ajuste": {"de": 3}}}
         s.respostas["muda-C05"] = longo; s.respostas["muda-C05-conserto1"] = s.respostas["muda-C05-conserto2"] = longo; s.assertEqual(s.roda("refaz", "mae", "C05", "começa bem depois"), 3); s.assertIn("o clipe pronto tem", s.tela); s.assertEqual(len(s.chamadas("agnes")), n)
 
+    def test_cena_longa_de_antes_nao_trava_as_outras(s):
+        """A C07 já passava um pouco do clipe dela. Mudar o som da C12 não pode ser recusado por causa disso."""
+        s.ate("filme"); f = s.base / "mae/filme.json"; F = json.loads(f.read_text()); seg = s.estado()["tamanho"]["agnes/C07"]; c = F["cenas"][6]; import contrato; c["tela"] = round(c["tela"] + seg + .3 - contrato.precisa(F)["C07"], 2); f.write_text(json.dumps(F)); n = len(s.chamadas("agnes"))
+        s.assertGreater(contrato.precisa(F)["C07"], seg); s.muda("C12", "montagem", ajuste={"som": False}); s.assertEqual(s.roda("refaz", "mae", "C12", "desliga o som"), 0, s.tela); s.assertEqual((s.perguntas.count("muda-C12"), len(s.chamadas("agnes"))), (1, n))
+
+    def test_assinatura_nova_remonta(s):
+        s.ate("filme"); m = len(s.chamadas("monta"))
+        with mock.patch.dict(os.environ, {"FILMES_ASSINATURA": "um filme da família"}): s.assertEqual(s.roda("segue", "mae"), 0, s.tela)
+        s.assertEqual(len(s.chamadas("monta")), m + 1)
+
     def test_ajuste_sobrevive_a_historia_reescrita(s):
         s.ate("historia"); s.muda("C05", "montagem", ajuste={"som": False}); s.assertEqual(s.roda("refaz", "mae", "C05", "desliga o som"), 0, s.tela); base = {k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}
         s.respostas["historia-dono1"] = {**base, "titulo": "Outro"}; s.assertEqual(s.roda("refaz", "mae", "historia", "outro título"), 0, s.tela); F = json.loads((s.base / "mae/filme.json").read_text()); s.assertEqual((F["titulo"], F["cenas"][4]["ajuste"]), ("Outro", {"som": False}))

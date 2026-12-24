@@ -88,7 +88,7 @@ python3 kit/som.py amostra output/amostra-som
 python3 motor/filme.py novo "a mãe que esperava no portão" --nome mae
 ```
 
-Ele cria oito ideias, deixa de fora as que fogem do assunto, escreve três por inteiro, escolhe uma, critica e reescreve. Nas nossas medidas levou de 8 a 12 minutos. No fim, mostra as frases da tela e para. Leia `output/mae/HISTORIA.md`: tem a história cena por cena, em português, e as outras ideias, caso você prefira uma delas.
+Ele cria oito ideias, não escolhe as que fogem do assunto, escreve três por inteiro, escolhe uma, critica e reescreve. Nas nossas medidas levou de 8 a 12 minutos. No fim, mostra as frases da tela e para. Leia `output/mae/HISTORIA.md`: tem a história cena por cena, em português, e as outras ideias, caso você prefira uma delas.
 
 Cada `segue` é o seu sim para o que você acabou de ver, e faz só a etapa seguinte:
 

@@ -61,7 +61,7 @@ class Magnific(unittest.TestCase):
 class Agnes(unittest.TestCase):
     def envia(self, *respostas):
         """Uma cena, com o serviço respondendo o que for dito. Nada sai daqui: http, sleep e o desenho são dublês."""
-        with tempfile.TemporaryDirectory() as T, mock.patch.object(agnes, "PASTA", Path(T)), mock.patch.object(agnes, "CHAVES", ["UMA", "OUTRA"]) as K, mock.patch.object(agnes, "LIVRE", {}), mock.patch.object(agnes, "quadro", lambda i: "x"), mock.patch.object(agnes, "chave", lambda k: k), \
+        with tempfile.TemporaryDirectory() as T, mock.patch.object(agnes, "PASTA", Path(T)), mock.patch.object(agnes, "CHAVES", ["UMA", "OUTRA"]) as K, mock.patch.object(agnes, "LIVRE", {}), mock.patch.object(agnes, "FORA", []), mock.patch.object(agnes, "quadro", lambda i: "x"), mock.patch.object(agnes, "chave", lambda k: k), \
              mock.patch.object(agnes.time, "sleep"), mock.patch.object(agnes, "http", side_effect=[*respostas, *[respostas[-1]] * 400]) as h, contextlib.redirect_stdout(io.StringIO()): return agnes.envia({"id": "C01", "seg": 5, "movimento": "m"}, 0)[1], h.call_count, list(K)
 
     def test_chave_recusada_para_na_hora_e_servico_fora_desiste(self):

@@ -9,6 +9,7 @@ from PIL import Image
 from comum import SAIDA, baixar, cenas, chave, cru, http
 
 API = "https://apihub.agnes-ai.com/v1/videos"; PASTA = SAIDA / "agnes"
+FORA = []                                        # a primeira cena que desistiu: as outras nem tentam
 LIVRE = {}                                       # chave -> quando pode pedir de novo
 CHAVES = ["AGNES_API_KEY", "AGNES_API_KEY_2", "AGNES_API_KEY_3", "AGNES_API_KEY_4"]
 
@@ -32,9 +33,10 @@ def envia(c, n):
         return sid, "ja enviado"
     seg = str(max(4, min(12, c["seg"])))
     corpo = {"model": "agnes-video-2.5-flash", "prompt": c["movimento"], "mode": "keyframe", "first_frame": quadro(sid), "seconds": seg}
-    ruins = 0
+    ruins = 0; fora = "FALHOU o Agnes está fora do ar: outra cena já desistiu depois de 12 tentativas"
     for t in range(400):
         vivas = list(CHAVES)
+        if FORA: return sid, fora
         if not vivas: return sid, "FALHOU o Agnes não aceitou a chave: confira AGNES_API_KEY no .env"
         agora = time.time(); livres = [k for k in vivas if LIVRE.get(k, 0) <= agora] or [min(vivas, key=lambda x: LIVRE.get(x, 0))]
         k = livres[(n + t) % len(livres)] if vivas[0] not in livres else vivas[0]      # a chave principal primeiro
@@ -49,7 +51,7 @@ def envia(c, n):
             if k in CHAVES: CHAVES.remove(k); print(f"o Agnes não aceitou a chave {k} ({st})", flush=True)
             continue
         ruins = ruins + 1 if st != 429 else 0
-        if ruins >= 12: return sid, f"FALHOU o Agnes não respondeu direito em 12 tentativas ({st}): {str(r)[:160]}"
+        if ruins >= 12: FORA.append(sid); return sid, f"FALHOU o Agnes não respondeu direito em 12 tentativas ({st}): {str(r)[:160]}"
         if st == 400:
             cru(PASTA, f"{sid}-recusa", r); return sid, "RECUSADO " + str(r)[:300]
         m = re.search(r"Try again after (\d\d):(\d\d):(\d\d)", str(r))                 # cota do dia: 1 pedido a cada 5 min (hora UTC)

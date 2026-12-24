@@ -123,9 +123,9 @@ class Filme:
         """Mudar tempo ou ajuste não derruba o clipe pronto, a não ser que falte mais de 0,6 s dele: até aí, a montagem segura o último quadro."""
         usa = contrato.precisa(s.F)
         for c in le(s.P / "roteiro/cenas.json"):
-            i = c["id"]; tem = s.E["tamanho"].get(f"{g}/{i}"); yield i, s.P / g / f"{i}.mp4", soma(c["movimento"], marca(s.P / f"quadros/{i}.png"), *([c["seg"]] if tem and usa[i] > tem + .6 else []))
+            i = c["id"]; tem = s.E["tamanho"].get(f"{g}/{i}"); yield i, s.P / g / f"{i}.mp4", soma(c["movimento"], marca(s.P / f"quadros/{i}.png"), *([c["seg"]] if tem and usa[i] > tem + contrato.SEGURA else []))
 
-    def montagem(s): return soma(contrato.itens(s.F), [c.get("frase") for c in s.F["cenas"]], contrato.cartao(s.F), s.F["musica"], s.F["auge"])          # o que muda o ensaio e o filme sem mudar desenho nem clipe
+    def montagem(s): return soma(contrato.itens(s.F), [c.get("frase") for c in s.F["cenas"]], contrato.cartao(s.F), s.F["musica"], s.F["auge"], os.environ.get("FILMES_ASSINATURA"))          # o que muda o ensaio e o filme sem mudar desenho nem clipe
 
     def vencidos(s, itens, prefixo="", tira=None):
         """Afasta o que foi feito com um pedido que mudou e anota o que é novo. Devolve os ids afastados."""
@@ -355,8 +355,9 @@ class Filme:
         if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'quero esta: ' + L[-1]['titulo'] + chr(34))}\n")
         if e == "historia" and (L := (s.E.get("leitor") or {}).get("sugere")): print(f"O leitor deixou {len(L)} {'sugestões' if len(L) > 1 else 'sugestão'} no HISTORIA.md: {', '.join(L)}. Ele sempre acha alguma coisa, e nos nossos testes aceitar tudo deixou o filme mais explicado e mais fraco. Mude só o que incomodar você.\n")
         if e in ("fichas", "quadros", "clipes"): print(f"Segunda opinião, da IA: {comando('olha', s.nome)}")
-        if e == "ensaio" and "FILMES_ASSINATURA" not in os.environ: print("A última linha do cartão é \"um filme do inema.club\". Para pôr a sua: FILMES_ASSINATURA=um filme da família Silva, no arquivo .env")
+        if e == "ensaio" and "FILMES_ASSINATURA" not in os.environ: print("A última linha do cartão é \"um filme do inema.club\". Para pôr a sua: FILMES_ASSINATURA=um filme da família Silva, no arquivo .env. Para tirar: FILMES_ASSINATURA=\"\"")
         if e != "filme": print(f"Está bom?   {comando('segue', s.nome)}" + (" --gerador agnes   (ou --gerador magnific, que mostra o preço antes)" if e == "ensaio" and not g else ""))
+        if e in ("ensaio", "filme"): print("No lugar de C04 também valem cartao, titulo e musica, que só remontam.")
         print(f"Mudar algo? {comando('refaz', s.nome, 'historia' if e == 'historia' else 'c-…' if e == 'fichas' else 'C04', chr(34) + 'o que mudar' + chr(34))}")
 
 

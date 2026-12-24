@@ -50,7 +50,7 @@ A IA lê este repositório, explica e pergunta antes de instalar ou gastar. Voc�
 python3 motor/filme.py novo "o avô que consertava tudo"
 ```
 
-Em 8 a 12 minutos ele cria oito ideias, deixa de fora as que fogem do assunto, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
+Em 8 a 12 minutos ele cria oito ideias, não escolhe as que fogem do assunto, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
 português, e para. Um exemplo de 24/12/2026: demos "o cachorro que envelheceu junto com o menino" e ele devolveu
 "A Lanterna do Faísca", que começa assim na tela: *O nosso banheiro era no quintal. / Eu tinha medo de ir sozinho. / O Faísca só
 saía dali comigo.* Daí em diante é uma etapa por vez, e nada anda sem você:
@@ -71,6 +71,7 @@ traz de volta os desenhos e clipes de antes, sem gerar nem cobrar de novo. `esta
 - **No Magnific, mostra o preço e para.** Só gera com `--creditos` igual ou maior que o total.
 - **Acabou a cota do Codex?** Ele diz até quando e, depois, continua de onde parou.
 - **Quer ir direto?** `--direto` não para entre as etapas: a IA confere no seu lugar. As três regras acima continuam.
+- **Escreve em português do Brasil.** Para outra língua, traduza as frases em `filme.json` antes do ensaio.
 - **Nunca publica.**
 
 **O que já rodou, em 24/12/2026:** a história, as paradas, o ensaio e a montagem. **O que ainda não rodou:** desenhar e animar
