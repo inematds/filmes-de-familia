@@ -105,10 +105,11 @@ As assinaturas ficam fora da conta.
 
 ## O que vem no kit
 
-Este kit serve para transformar a história de quem cuidou de você num curta de animação, com a IA desenhando e animando e você aprovando cada etapa. Para isso, você recebe:
+Este kit serve para transformar um assunto, ou a história de quem cuidou de você, num curta de animação, com a IA escrevendo, desenhando e animando e você aprovando cada etapa. Para isso, você recebe:
 
 **As peças que fazem o filme**
 
+- **[Motor](motor/filme.py)**: recebe um assunto, escreve a história e leva até o filme, usando as peças abaixo. Para em cada etapa e só anda com o seu sim.
 - **[Roteiros dos três filmes](roteiro)**: traz fichas, cenas e frases para você trocar pelas suas, e um programa que as vira em listas de trabalho. Conta o final.
 - **[Desenhista](kit/imagem.py)**: pede ao Codex o retrato de cada pessoa e lugar e o desenho inicial de cada cena. Pula o que já está pronto.
 - **[Clipes no Agnes](kit/agnes.py)**: envia cada desenho com o pedido de movimento e baixa o clipe. Saiu a US$ 0 por clipe em 22/12/2026.
@@ -119,6 +120,7 @@ Este kit serve para transformar a história de quem cuidou de você num curta de
 
 **O que vem junto**
 
+- **[Skill](skills/filme-de-familia/SKILL.md)**: ensina o Claude Code ou o Codex a usar o motor com você, mostrando cada etapa na conversa.
 - **[Conferência](kit/folha.py)**: reúne momentos de cada clipe numa imagem só, para você olhar. Outras peças juntam os desenhos e medem o filme pronto.
 - **[Legendas em outro idioma](kit/legenda.py)**: cria o arquivo de legenda no tempo de cada frase. As traduções dos três filmes, em inglês e espanhol, já vêm.
 - **[Comparador de geradores](kit/compara.py)**: põe a mesma cena do Agnes e do Magnific lado a lado e mede nitidez e movimento. Precisa dos dois clipes prontos.
