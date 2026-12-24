@@ -27,7 +27,7 @@ def gera(saida, prompt, refs=(), teto=600, texto=False):
         return saida, "ja existe"
     if SEM_COTA:
         return saida, "FALHOU nem pedi: sem cota"
-    cmd =["codex", "exec", "--json", "-s", "read-only", "--skip-git-repo-check"]
+    cmd = ["codex", "exec", "--json", "-s", "read-only", "--skip-git-repo-check"]
     for r in refs:
         cmd += ["-i", str(r)]
     t0 = time.time()

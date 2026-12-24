@@ -3,8 +3,17 @@ import hashlib, json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-SAIDA = Path(os.environ.get("FILMES_SAIDA", RAIZ / "output"))
-ROTEIRO = Path(os.environ.get("FILMES_ROTEIRO", RAIZ / "roteiro"))          # o motor dá a cada filme novo a sua pasta
+
+
+def opcoes(arq):
+    """As linhas FILMES_… do .env valem como opção do kit e do motor. O que veio no comando vence."""
+    for l in arq.read_text(encoding="utf-8").splitlines() if arq.exists() else []:
+        if m := re.match(r"(FILMES_\w+)=(.+)$", l.strip()): os.environ.setdefault(m[1], m[2].strip().strip("\"'"))
+
+
+opcoes(RAIZ / ".env")
+SAIDA = Path(os.environ.get("FILMES_SAIDA", RAIZ / "output")).expanduser()
+ROTEIRO = Path(os.environ.get("FILMES_ROTEIRO", RAIZ / "roteiro")).expanduser()          # o motor dá a cada filme novo a sua pasta
 ENVS = [Path(p).expanduser() for p in os.environ.get("FILMES_ENV", str(RAIZ / ".env")).split(":")]
 UA = {"User-Agent": "Mozilla/5.0"}
 

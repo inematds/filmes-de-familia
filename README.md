@@ -220,6 +220,9 @@ output/             o que o kit gera (fora do Git). Cada filme do motor tem a su
 Outras opções do motor: `FILMES_MUSICA` (onde estão as músicas; o padrão é `output/musica`) e `FILMES_ASSINATURA` (a linha
 embaixo do título, no cartão final; o padrão é `um filme do inema.club`).
 
+Para não repetir uma opção em todo comando, escreva a linha no arquivo `.env`, como `FILMES_ASSINATURA=um filme da família Silva`.
+Vale para toda opção que começa com `FILMES_`. O que você disser no comando vence.
+
 ## O processo, do início ao fim
 
 🧠 você, com a IA · ⚙️ programa · 🤖 IA geradora.

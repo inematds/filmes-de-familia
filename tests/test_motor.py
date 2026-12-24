@@ -123,6 +123,15 @@ class Motor(unittest.TestCase):
         s.ate("filme"); n = len(dubles.pedidos(s.T / "codex")); s.muda("C15", "montagem", frase={"ini": 1.0, "texto": "Ela pesava tão pouco."}); s.assertEqual(s.roda("refaz", "mae", "C15", "troca a frase"), 0)
         s.assertEqual(len(dubles.pedidos(s.T / "codex")), n); s.assertEqual(len(s.chamadas("agnes")), 1); s.assertEqual(s.chamadas("monta")[-1], ["mae", "--motor", "agnes"]); s.assertIn("Ela pesava tão pouco.", (s.base / "mae/HISTORIA.md").read_text())
 
+    def test_refaz_historia_leva_o_parecer_e_nao_reaproveita_desenho(s):
+        """Quem reescreve recebe o que o leitor disse. E o desenho de uma rodada interrompida, sem registro, não vale para a história nova."""
+        s.ate("fichas"); f = s.base / "mae/estado.json"; E = s.estado(); E["feito"] = {}; f.write_text(json.dumps(E)); n = len(dubles.pedidos(s.T / "codex")); vistos = {}; antes = s.ia
+        nova = json.loads(json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})); nova["fichas"][0]["pedido"] += " He wears a green shirt."; s.respostas["historia-dono1"] = nova
+        def ia_(texto, pasta, nome, **k): vistos[nome] = texto; return antes(texto, pasta, nome, **k)
+        with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("refaz", "mae", "historia", "aceito a sugestão da C13"), 0, s.tela)
+        s.assertIn("Contou assim o que entendeu: a mãe e o filho", vistos["historia-dono1"]); s.assertIn("aceito a sugestão da C13", vistos["historia-dono1"])
+        s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertGreater(len(dubles.pedidos(s.T / "codex")), n); s.assertTrue(list((s.base / "mae/antigo").glob(f"*{nova['fichas'][0]['id']}.png")))
+
     def test_mudanca_a_mao_no_filme_json(s):
         s.ate("ensaio"); f = s.base / "mae/filme.json"; F = json.loads(f.read_text()); n = len(dubles.pedidos(s.T / "codex")); F["cenas"][4]["quadro"] += " No dog."; f.write_text(json.dumps(F)); s.assertEqual(s.roda("segue", "mae"), 0)
         s.assertEqual(s.estado()["etapa"], "quadros"); s.assertEqual(len(dubles.pedidos(s.T / "codex")), n + 1); s.roda("segue", "mae"); m = len(s.chamadas("monta"))

@@ -129,8 +129,8 @@ def outras(pasta):
     f = Path(pasta) / "versoes/ideias.json"; return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
-def reescreve(F, pedido_dono, segundos, pasta, avisa=print):
-    """A história inteira de novo, com o que o dono pediu. Uma volta só e a leitura fria."""
+def reescreve(F, pedido_dono, segundos, pasta, achou=None, avisa=print):
+    """A história inteira de novo, com o que o dono pediu. Uma volta só e a leitura fria. achou = o parecer que ele leu: pode aceitar uma sugestão de lá."""
     n = len(list((Path(pasta) / "cru").glob("historia-dono*.pedido.txt"))) + 1
     texto = pedido(F["assunto"], segundos) + f"""
 ---
@@ -142,7 +142,7 @@ Você já escreveu este filme, que está abaixo. O dono do filme leu e pediu:
 Escreva o filme de novo, com esse pedido atendido por inteiro. O que ele não criticou e ainda serve fica como está. Responda com o JSON COMPLETO.
 
 {json.dumps({k: v for k, v in F.items() if k != "nome"}, ensure_ascii=False)}
-""" + "".join(f"\n{x}" for x in (["As ideias que nasceram deste assunto. Se ele escolheu uma delas, conte essa, inteira, no lugar da atual:\n"] + [conta(i) + "\n" for i in outras(pasta)] if outras(pasta) else []))
+""" + (f"\nO que um leitor frio tinha dito, e o dono leu. Só atenda o que o pedido dele citar:\n\n{achou}\n" if achou else "") + "".join(f"\n{x}" for x in (["As ideias que nasceram deste assunto. Se ele escolheu uma delas, conte essa, inteira, no lugar da atual:\n"] + [conta(i) + "\n" for i in outras(pasta)] if outras(pasta) else []))
     N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"], segundos), segundos), avisa=avisa); return N, critica(N, pasta, f"critica-dono{n}")
 
 

@@ -1,10 +1,10 @@
 """O kit: os três filmes continuam iguais e a falta de cota no Codex para tudo no primeiro aviso."""
-import contextlib, io, json, subprocess, sys, tempfile, unittest
+import contextlib, io, json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import dubles
 from dubles import RAIZ
-from comum import cota
+from comum import cota, opcoes
 import magnific
 
 
@@ -14,6 +14,13 @@ class Cota(unittest.TestCase):
                           ("You've hit your 5-hour limit · resets 3am (America/Sao_Paulo)", "03:00"), ("You've hit your limit · resets Dec 27 at 3pm (America/Sao_Paulo)", "27/12 às 15:00"),          # o primeiro é o texto real do Claude, 24/12/2026
                           ("usage limit reached", "usage limit reached"), ("content policy", None)):
             self.assertEqual(cota(txt), quer, txt)
+
+
+class Opcoes(unittest.TestCase):
+    def test_env_guarda_opcao_e_o_comando_vence(self):
+        with tempfile.TemporaryDirectory() as T, mock.patch.dict(os.environ, {"FILMES_IA": "claude"}):
+            f = Path(T) / ".env"; f.write_text('AGNES_API_KEY=segredo\n# FILMES_SAIDA=/fora\nFILMES_ASSINATURA="um filme da família"\nFILMES_IA=codex\nFILMES_MUSICA=\n'); opcoes(f); opcoes(Path(T) / "nao-existe")
+            self.assertEqual((os.environ["FILMES_ASSINATURA"], os.environ["FILMES_IA"]), ("um filme da família", "claude")); self.assertFalse({"AGNES_API_KEY", "FILMES_SAIDA", "FILMES_MUSICA"} & set(os.environ))
 
 
 class Desenho(unittest.TestCase):

@@ -22,7 +22,7 @@ import contrato, escrita, ia, olho
 from comum import SAIDA, marca
 from ia import Parou
 
-BASE = SAIDA.resolve(); MUSICA = Path(os.environ.get("FILMES_MUSICA", BASE / "musica")).resolve()
+BASE = SAIDA.resolve(); MUSICA = Path(os.environ.get("FILMES_MUSICA", BASE / "musica")).expanduser().resolve()
 CLIPE = tuple(os.environ.get("FILMES_MAGNIFIC", "minimax-video-3_0,2k").split(","))          # modelo e tamanho no Magnific
 ETAPAS = ["historia", "fichas", "quadros", "ensaio", "clipes", "filme"]; JUNTOS = 4
 OLHE = {"historia": "Leia as frases em voz alta, uma atrás da outra. Emociona sem explicação? Se não, mude agora: ainda é de graça.",
@@ -111,6 +111,12 @@ class Filme:
             if arq.exists(): (tira or s.afasta)(arq); saiu.append(i)
             s.E["feito"].pop(k, None)
         s.grava(); return saiu
+
+    def registra(s):
+        """Antes de mudar a história: o que uma rodada interrompida deixou pronto fica marcado com o pedido de agora, e não passa por desenho do pedido novo."""
+        s.prepara(); g = s.E["gerador"]
+        for tipo in ("fichas", "quadros"): s.vencidos(s.desenhos(tipo))
+        if g: s.vencidos(s.clipes_de(g), g + "/", lambda arq: s.tira_clipe(g, arq.stem))
 
     # ---------- as etapas ----------
     def historia(s, **_):
@@ -264,9 +270,9 @@ class Filme:
 
     def refaz(s, alvo, pedido, **k):
         if not s.F: raise SystemExit(f"{s.nome} ainda não tem história: {comando('segue', s.nome)}")
-        s.E["gasto_agora"] = 0; tinha = s.E["etapa"]
+        s.E["gasto_agora"] = 0; tinha = s.E["etapa"]; s.registra()
         if alvo == "historia":
-            print("reescrevendo a história", flush=True); velho = json.loads(json.dumps(s.F)); s.F, C = escrita.reescreve(s.F, pedido, s.E["segundos"], s.P); poe(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-filme.json", velho)
+            print("reescrevendo a história", flush=True); velho = json.loads(json.dumps(s.F)); s.F, C = escrita.reescreve(s.F, pedido, s.E["segundos"], s.P, (s.E.get("leitor") or {}).get("parecer")); poe(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-filme.json", velho)
             s.E.update(etapa="historia", fazendo=None, leitor=escrita.leitor(C)); s.mostra_historia(); return s.mostra("historia")
         if alvo not in [x["id"] for x in s.F["cenas"] + s.F["fichas"]]: raise SystemExit(f"não conheço {alvo}: use o código de uma cena (C04), de uma ficha ({s.F['fichas'][0]['id']}) ou historia")
         print(f"mudando o pedido de {alvo}", flush=True); que = s.muda(alvo, pedido); s.E["errado"].append(f"{agora()} · {alvo} refeito ({que}): {pedido}"); s.mostra_historia(); e = s.pendente()

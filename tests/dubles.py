@@ -4,6 +4,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(RAIZ / "motor"), str(RAIZ / "kit")]
+import comum          # lê o .env de quem roda; as opções dele não valem nos testes
+for k in [k for k in os.environ if k.startswith("FILMES_")]: del os.environ[k]
 SEM_COTA = ("You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage "
             "to purchase more credits or try again at Dec 26th, 2026 8:16 PM.")          # texto real do codex exec, 23/12/2026
 

@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor: "aceito a sugestão da C13" não funcionava, porque quem reescreve não recebia o parecer do leitor | o parecer vai junto no `refaz historia`; um teste confere | prompt |
+| 2026-12-24 | motor: desenho feito numa rodada interrompida podia passar por desenho de uma história reescrita depois | antes de mudar a história, o motor marca o que está pronto com o pedido de agora; um teste confere | infra |
 | 2026-12-24 | motor: a cota do Claude acabou de verdade e ele disse "não respondeu", porque não conhecia a frase "5-hour limit" | o texto real entrou na conferência e nos testes; agora diz até que horas | infra |
 | 2026-12-24 | motor: três votos entre três histórias davam quase empate, e a melhor ficava de fora | a plateia compara as histórias aos pares, nas duas ordens | prompt |
 | 2026-12-24 | motor: a história emocionava, mas era de outro assunto. Pedimos um cachorro que envelhece e veio um pai que passava fome | a receita de ideias começa pela ferida do próprio assunto, e quem escolhe sabe o que foi pedido | prompt |
