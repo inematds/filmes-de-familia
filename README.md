@@ -10,7 +10,10 @@
 dá um assunto e ele leva até o filme.** Serve para quem guarda a história de alguém que cuidou da família e nunca editou
 um vídeo. Você dá o assunto, ou conta a lembrança, e aprova cada etapa. A IA escreve as cenas, desenha e anima; os
 programas deste repositório põem as frases, os sons e a música e montam o filme. Aqui estão o pedido de cada cena, a
-montagem, quanto custou e o que deu errado. Você precisa do Codex, por assinatura, e de um gerador de vídeo.
+montagem, quanto custou e o que deu errado. Você precisa do Claude Code e do Codex, por assinatura, e de um gerador de vídeo.
+
+**O motor é novo.** Ele já escreveu histórias, fez o ensaio e montou um filme. Desenhar e animar um filme novo inteiro por ele
+ainda não rodou.
 
 ## 📖 Guia de uso
 
@@ -22,9 +25,10 @@ Guia completo, com os três filmes inteiros, imagens de cada etapa e a comparaç
 
 ## Para começar sem programar
 
-No [aplicativo do ChatGPT](https://developers.openai.com/codex/app) para computador, abra uma pasta vazia e escolha **Codex** na barra
-do lado. Ou, no [aplicativo do Claude](https://code.claude.com/docs/en/desktop-quickstart), abra a aba **Code** e escolha a
-pasta. Preencha a linha do assunto e cole:
+No [aplicativo do Claude](https://claude.com/download) para computador, abra a aba **Code** e escolha uma pasta vazia. Os desenhos
+saem do Codex, da sua conta do ChatGPT: a IA ajuda a ligar um ao outro. Só tem o ChatGPT? No
+[aplicativo dele](https://chatgpt.com/download/), abra a pasta e escolha **Codex** na barra do lado; por esse caminho, escrever a
+história ainda não foi testado. Preencha a linha do assunto e cole:
 
 ```text
 Leia o repositório https://github.com/inematds/filmes-de-familia: o README e o arquivo skills/filme-de-familia/SKILL.md. Explique em linguagem simples o que o motor faz, o que eu preciso ter e quanto custa. Não instale, não crie conta e não gaste nada antes do meu sim.
@@ -46,8 +50,10 @@ A IA lê este repositório, explica e pergunta antes de instalar ou gastar. Voc�
 python3 motor/filme.py novo "o avô que consertava tudo"
 ```
 
-Em 8 a 12 minutos ele cria oito ideias, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
-português, e para. Daí em diante é uma etapa por vez, e nada anda sem você:
+Em 8 a 12 minutos ele cria oito ideias, deixa de fora as que fogem do assunto, escreve três por inteiro, escolhe uma, critica e reescreve. Mostra a história, em
+português, e para. Um exemplo de 24/12/2026: demos "o cachorro que envelheceu junto com o menino" e ele devolveu
+"A Lanterna do Faísca", que começa assim na tela: *O nosso banheiro era no quintal. / Eu tinha medo de ir sozinho. / O Faísca só
+saía dali comigo.* Daí em diante é uma etapa por vez, e nada anda sem você:
 
 | Você digita | Ele faz e mostra |
 |---|---|
@@ -85,8 +91,10 @@ Ninguém fala nos filmes. A imagem, poucas frases na tela e a música contam tud
 ## Quanto custa
 
 O kit é grátis. Para fazer o seu filme, você precisa já ter um plano pago do ChatGPT, que inclui o Codex, a IA que desenha.
-A história e os desenhos gastam a cota da assinatura, sem cobrança por uso. Os clipes saíram a US$ 0 no Agnes; no Magnific,
-gastam créditos. Confira os preços nos sites oficiais antes de autorizar.
+No caminho que testamos, precisa também de um plano pago do Claude, que escreve a história e é obrigatório para o Magnific.
+A história e os desenhos gastam a cota dessas assinaturas, sem cobrança por uso. Os clipes saíram a US$ 0 no Agnes; no Magnific,
+gastam créditos. Os preços de hoje: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) e
+[Magnific](https://www.magnific.com/pricing).
 
 **Quanto custaram os nossos três,** medido em 22 e 23/12/2026:
 
@@ -195,6 +203,7 @@ A primeira linha responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros`, e
 motor/filme.py      do assunto ao filme: novo, segue, refaz, volta, olha, estado
   ideias.md         a receita para achar uma história dentro de um assunto
   historia.md       a receita para escrever as cenas, as frases e os pedidos de desenho
+  fiel.md           confere se a história é mesmo sobre o assunto pedido
   plateia.md, critica.md    quem escolhe e quem critica: nunca quem escreveu
   olho.md           como a IA confere desenho e clipe
   exemplo.json      No Colo, no formato do motor

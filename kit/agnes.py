@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Clipes no Agnes (agnes-video-2.5-flash, US$ 0). uso: agnes.py envia|colhe|tudo [colo | ligo | C04 ...] [--fila]
-Quadro inicial em base64, modo keyframe; a proporção sai da imagem. Reveza as chaves e respeita 6 pedidos/min por chave."""
+Quadro inicial em base64, modo keyframe; a proporção sai da imagem. Reveza as chaves e respeita 6 pedidos/min por chave.
+Chave que o Agnes não aceita sai do rodízio na hora; sem nenhuma, para e sai com 1. Serviço fora do ar: desiste da cena depois de 12 tentativas."""
 import base64, io, json, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -31,14 +32,24 @@ def envia(c, n):
         return sid, "ja enviado"
     seg = str(max(4, min(12, c["seg"])))
     corpo = {"model": "agnes-video-2.5-flash", "prompt": c["movimento"], "mode": "keyframe", "first_frame": quadro(sid), "seconds": seg}
+    ruins = 0
     for t in range(400):
-        agora = time.time(); livres = [k for k in CHAVES if LIVRE.get(k, 0) <= agora] or [min(CHAVES, key=lambda x: LIVRE.get(x, 0))]
-        k = livres[(n + t) % len(livres)] if CHAVES[0] not in livres else CHAVES[0]      # a chave principal primeiro
-        time.sleep(max(0, LIVRE.get(k, 0) - time.time()))
+        vivas = list(CHAVES)
+        if not vivas: return sid, "FALHOU o Agnes não aceitou a chave: confira AGNES_API_KEY no .env"
+        agora = time.time(); livres = [k for k in vivas if LIVRE.get(k, 0) <= agora] or [min(vivas, key=lambda x: LIVRE.get(x, 0))]
+        k = livres[(n + t) % len(livres)] if vivas[0] not in livres else vivas[0]      # a chave principal primeiro
+        if (espera := LIVRE.get(k, 0) - time.time()) > 0:
+            if espera > 45: print(f"{sid} espera a vez no Agnes, {espera / 60:.0f} min", flush=True)
+            time.sleep(espera)
         st, r = http(API, corpo, {"Authorization": "Bearer " + chave(k)}, timeout=120)
         tid = r.get("task_id") or r.get("id") or (r.get("data") or {}).get("task_id")
         if st == 200 and tid:
             cru(PASTA, f"{sid}-envio", {**r, "_chave": k, "_seg": seg}); reg.write_text(json.dumps({"task": tid, "chave": k, "t": time.time(), "tentativas": t + 1})); return sid, f"enviado {seg}s {k} tentativa {t+1}"
+        if st in (401, 403):
+            if k in CHAVES: CHAVES.remove(k); print(f"o Agnes não aceitou a chave {k} ({st})", flush=True)
+            continue
+        ruins = ruins + 1 if st != 429 else 0
+        if ruins >= 12: return sid, f"FALHOU o Agnes não respondeu direito em 12 tentativas ({st}): {str(r)[:160]}"
         if st == 400:
             cru(PASTA, f"{sid}-recusa", r); return sid, "RECUSADO " + str(r)[:300]
         m = re.search(r"Try again after (\d\d):(\d\d):(\d\d)", str(r))                 # cota do dia: 1 pedido a cada 5 min (hora UTC)
@@ -74,6 +85,7 @@ if __name__ == "__main__":
     if a[0] in ("envia", "tudo"):
         with ThreadPoolExecutor(1 if "--fila" in sys.argv else 4) as ex:
             for r in ex.map(lambda x: envia(x[1], x[0]), enumerate(C)): print(*r, flush=True)
+        if not CHAVES: raise SystemExit("o Agnes não aceitou a chave: confira AGNES_API_KEY no .env e rode de novo")
     while a[0] in ("colhe", "tudo"):
         R = [colhe(c["id"]) for c in C]; falta = [r for r in R if not (r[1].startswith(("pronto", "baixado", "sem envio", "FALHOU")))]
         for r in R:

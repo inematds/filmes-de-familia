@@ -46,11 +46,14 @@ def dura(F): return round(sum(i["dur"] for i in itens(F)), 2)
 def comeca(F, cena): I = itens(F); return round(sum(i["dur"] for i in I[:[i["id"] for i in I].index(cena)]), 2)
 
 
+def precisa(F):
+    """Quantos segundos de clipe cada cena usa: o que fica na tela, mais a sobra que a fusão da cena seguinte pega."""
+    I = itens(F); return {c["id"]: round(i.get("de", 0) + i["dur"] * i.get("vel", 1) + prox.get("funde", 0), 2) for c, i, prox in zip(F["cenas"], I, I[1:])}
+
+
 def segundos(F):
-    """Quanto pedir ao gerador: o que fica na tela, mais a sobra que a fusão da cena seguinte usa. No mínimo 5."""
-    I = itens(F); S = {}
-    for c, i, prox in zip(F["cenas"], I, I[1:]): S[c["id"]] = c.get("seg") or max(5, math.ceil(round(i.get("de", 0) + i["dur"] * i.get("vel", 1) + prox.get("funde", 0), 2)))
-    return S
+    """Quanto pedir ao gerador, em segundos inteiros. No mínimo 5."""
+    P = precisa(F); return {c["id"]: c.get("seg") or max(5, math.ceil(P[c["id"]])) for c in F["cenas"]}
 
 
 def cenas(F):
@@ -145,7 +148,7 @@ def _valida(F, alvo, e):
     except SystemExit as x: e(str(x))
     # cartão e música
     k = F["cartao"]
-    if not 1 <= len(k["linhas"]) <= 2 or not tamanho(k["linhas"]): e("cartao.linhas: uma ou duas linhas, cada uma com até 40 letras")
+    if not 1 <= len(k["linhas"]) <= 2 or not tamanho(k["linhas"]): e("cartao.linhas: uma ou duas linhas, cada uma com até 38 letras")
     if k["forma"] not in ("fio", "mar", "linha"): e("cartao.forma é fio, mar ou linha")
     if not telas.cabe(F["titulo"].upper(), 66): e("titulo comprido demais para o cartão")
     if F["musica"].get("arquivo") and not credito(F["musica"]["arquivo"]) and not F["musica"].get("credito"): e(f"musica.arquivo: {F['musica']['arquivo']} não está na lista de músicas")
@@ -187,7 +190,7 @@ def _frase(i, q, tela, e):
 
 
 # ---------- para gente ler ----------
-def leitura(F, nota=None, ideias=()):
+def leitura(F, nota=None, ideias=(), desta=None):
     """HISTORIA.md: as frases na ordem, cada cena em português, quem aparece e as outras ideias do mesmo assunto."""
     C = F["cenas"]; linhas = [x["frase"]["texto"].replace("|", " ") for x in C if x.get("frase")]; m = credito(F["musica"].get("arquivo")); seg = lambda v: f"{v:g}".replace(".", ",")
     T = [f"# {F['titulo']}", "", f"**Assunto:** {F['assunto']}", "", f"**A história:** {F['resumo']}", "",
@@ -198,5 +201,5 @@ def leitura(F, nota=None, ideias=()):
          "## Quem e o que aparece", "", *[f"- {f['ve']}" for f in F["fichas"]], "",
          "## Música", "", (f"{m['titulo']}, de {m['autor']} ({m['licenca']}). " if m else "") + F["musica"].get("clima", "")]
     if nota: T += ["", "## O que o leitor da IA achou", "", nota]
-    if ideias: T += ["", "## As ideias que nasceram deste assunto", "", "Prefere outra? Diga o título e a história é escrita de novo.", "", *[f"- **{i['titulo']}.** {i['historia']}" for i in ideias]]
+    if ideias: T += ["", "## As ideias que nasceram deste assunto", "", "Prefere outra? Diga o título e a história é escrita de novo.", "", *[f"- **{i['titulo']}{' (foi desta que nasceu a história acima)' if i['titulo'] == desta else ''}.** {i['historia']}" for i in ideias]]
     return "\n".join(T) + "\n"

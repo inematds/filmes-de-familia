@@ -1,6 +1,6 @@
 """O motor de ponta a ponta, sem rede e sem gasto: Codex, Agnes, Magnific, montagem e IA de texto são dublês que anotam o que recebem.
 O que se prova aqui são as paradas: sem gerador, sem preço aprovado, sem cota. E que refazer uma cena não mexe nas outras."""
-import contextlib, io, json, os, re, shutil, subprocess, tempfile, unittest
+import contextlib, hashlib, io, json, os, re, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import dubles
@@ -16,19 +16,28 @@ def toca(p): p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b"clipe"
 '''
 KIT = {
  "grade.py": ANOTA + 'toca(Path(a[0]))\n', "folha.py": ANOTA + 'toca(Path(a[0]))\n',
- "agnes.py": ANOTA + 'for i in a[1:]: toca(S / "agnes" / f"{i}.mp4")\n',
+ "agnes.py": ANOTA + '''import hashlib
+A = S / "agnes"; A.mkdir(exist_ok=True); lento = (S / "lento").exists()
+for i in a[1:]:
+    t = A / f"{i}.task"; f = A / f"{i}.mp4"
+    if f.exists(): continue
+    if not t.exists(): t.write_text(hashlib.sha256((S / "quadros" / f"{i}.png").read_bytes()).hexdigest())
+    if not lento: f.write_text("clipe do desenho " + t.read_text())
+''',
  "monta.py": ANOTA + 'toca(S / (f"montagem/{a[0]}-animatico.mp4" if "--animatico" in a else f"entrega/{a[0]}-{a[2]}.mp4"))\n',
- "magnific.py": ANOTA + '''M = S / "magnific"; M.mkdir(exist_ok=True); g = lambda n: M / n
+ "magnific.py": ANOTA + '''import hashlib
+M = S / "magnific"; M.mkdir(exist_ok=True); g = lambda n: M / n
+if a[0] == "custo" and (S / "preco-parcial").exists(): print("minimax-video-3_0 2k 5s com som = 550.0 créditos"); print("sem total: não veio o preço de 6s"); sys.exit(3)
 if a[0] == "custo":
     L = json.loads(Path(a[1]).read_text()); t = 0 if (S / "sem-preco").exists() else sum(110 * x["seg"] for x in L); print("minimax-video-3_0 2k 5s com som =", t or "service unavailable", "créditos"); print("total:", float(t))
-if a[0] == "sobe": d = json.loads(g("ids.json").read_text()) if g("ids.json").exists() else {}; g("ids.json").write_text(json.dumps({**d, **{i: "id-" + i for i in a[1:]}}))
+if a[0] == "sobe": d = json.loads(g("ids.json").read_text()) if g("ids.json").exists() else {}; g("ids.json").write_text(json.dumps({**{i: hashlib.sha256((S / "quadros" / f"{i}.png").read_bytes()).hexdigest() for i in a[1:]}, **d}))          # o que já tem número não sobe de novo
 if a[0] == "lote":
     d = json.loads(g("geracoes.json").read_text()) if g("geracoes.json").exists() else {}
     for x in json.loads(Path(a[1]).read_text()):
         if x["id"] in d: continue
         if (S / "mudo").exists() and x["id"] == "C02": print("10:00:00 C02 SEM ID: "); continue
         ruim = (S / "falha").exists() and x["id"] == "C02"; d[x["id"]] = {**x, "criacao": "1", **({"falhou": "status: failed"} if ruim else {})}
-        if not ruim: toca(M / (x["id"] + ".mp4"))
+        if not ruim and not (S / "lento").exists(): (M / (x["id"] + ".mp4")).write_text("clipe do desenho " + json.loads(g("ids.json").read_text())[x["id"]])
     g("geracoes.json").write_text(json.dumps(d))
 ''',
 }
@@ -46,6 +55,7 @@ class Motor(unittest.TestCase):
         s.perguntas.append(nome)
         if nome in s.respostas: r = s.respostas[nome]; return json.dumps(r.pop(0) if isinstance(r, list) else r)
         if nome == "ideias": return json.dumps({"ideias": [{"sobre": "o assunto", "titulo": f"Ideia {n}", "ferida": "f", "historia": f"história {n}", "gesto": "g", "corpo": "c", "pecas": ["a"], "ultima": "u"} for n in range(8)]})
+        if nome.startswith("fiel"): return json.dumps({"notas": [{"letra": l, "sobre": "um filme sobre o assunto", "nota": 9} for l in re.findall(r"^## Opção (\w)", texto, re.M)]})
         if nome.startswith("plateia"): L = re.findall(r"^## Opção (\w)", texto, re.M); return json.dumps({"ordem": L, "porque": "p", "cuidado": "c"})
         if nome.startswith("historia"): return json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})
         if nome.startswith("critica"): return json.dumps({"recontou": "a mãe e o filho", "perguntas": [], "melhor": "C19", "trava": [], "nota": 9.0})
@@ -65,7 +75,8 @@ class Motor(unittest.TestCase):
 
     def test_uma_etapa_por_vez(s):
         s.ate("historia"); s.assertIn("Minha mãe queria ver o mar", s.tela); s.assertIn("contou assim: a mãe e o filho", s.tela); s.assertIn("Nota: 9. Ela é severa", (s.base / "mae/HISTORIA.md").read_text()); s.assertIn("segue mae", s.tela); s.assertTrue((s.base / "mae/HISTORIA.md").exists()); s.assertFalse((s.base / "mae/quadros").exists())
-        with s.assertRaises(SystemExit): s.roda("novo", "a mãe que carregou o filho", "--nome", "mae")
+        for nome in ("mae", "musica"):
+            with s.assertRaises(SystemExit): s.roda("novo", "a mãe que carregou o filho", "--nome", nome)          # já existe; nome de pasta do kit
         s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(len(dubles.pedidos(s.T / "codex")), 7); s.assertEqual(s.estado()["etapa"], "fichas")
         s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(len(dubles.pedidos(s.T / "codex")), 26); s.assertTrue((s.base / "mae/ver/quadros.jpg").exists())
         s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(s.chamadas("monta"), [["mae", "--animatico"]]); s.assertIn("--gerador agnes", s.tela)
@@ -133,6 +144,55 @@ class Motor(unittest.TestCase):
         with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("refaz", "mae", "historia", "aceito a sugestão da C13"), 0, s.tela)
         s.assertIn("Contou assim o que entendeu: a mãe e o filho", vistos["historia-dono1"]); s.assertIn("aceito a sugestão da C13", vistos["historia-dono1"])
         s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertGreater(len(dubles.pedidos(s.T / "codex")), n); s.assertTrue(list((s.base / "mae/antigo").glob(f"*{nova['fichas'][0]['id']}.png")))
+
+    def clipe_do_desenho_de_agora(s, g, i): return (s.base / f"mae/{g}/{i}.mp4").read_text() == "clipe do desenho " + hashlib.sha256((s.base / f"mae/quadros/{i}.png").read_bytes()).hexdigest()
+
+    def test_preco_pela_metade_nao_vale(s):
+        s.ate("ensaio"); (s.base / "mae/preco-parcial").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"), 3); s.assertIn("sem o preço inteiro nada é gerado", s.tela); s.assertEqual({c[0] for c in s.chamadas("magnific")}, {"custo"})
+
+    def test_desenho_trocado_depois_do_pedido(s):
+        """O clipe tem de sair do desenho novo: o número do desenho enviado e o pedido antigo não podem ser reaproveitados."""
+        s.ate("ensaio"); P = s.base / "mae"; (P / "falha").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"), 3); (P / "falha").unlink()
+        s.muda("C02", "desenho", quadro=EXEMPLO["cenas"][1]["quadro"] + " No rain."); s.assertEqual(s.roda("refaz", "mae", "C02", "tira a chuva"), 0, s.tela); s.assertEqual(s.roda("segue", "mae"), 0, s.tela)
+        s.assertEqual(s.roda("segue", "mae", "--creditos", "99999"), 0, s.tela); s.assertTrue(s.clipe_do_desenho_de_agora("magnific", "C02"))
+
+    def test_desenho_trocado_com_clipe_do_agnes_a_caminho(s):
+        s.ate("ensaio"); P = s.base / "mae"; (P / "lento").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "agnes"), 3); (P / "lento").unlink()
+        s.muda("C04", "desenho", quadro=EXEMPLO["cenas"][3]["quadro"] + " No dog."); s.roda("refaz", "mae", "C04", "tira o cachorro"); s.roda("segue", "mae"); s.assertEqual(s.roda("segue", "mae"), 0, s.tela)
+        for i in ("C04", "C14", "C05"): s.assertTrue(s.clipe_do_desenho_de_agora("agnes", i), i)
+        s.assertTrue(any("C04: o desenho ou o movimento mudou depois do pedido ao Agnes" in x for x in s.estado()["errado"]))
+
+    def test_mudanca_a_mao_com_a_etapa_parada_no_meio(s):
+        """Parou nos clipes; a pessoa muda o quadro no filme.json; o próximo segue redesenha antes de pagar qualquer clipe."""
+        s.ate("ensaio"); f = s.base / "mae/filme.json"; (s.base / "mae/falha").touch(); s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"); (s.base / "mae/falha").unlink(); m = len(s.chamadas("magnific"))
+        F = json.loads(f.read_text()); F["cenas"][1]["quadro"] += " No dog."; f.write_text(json.dumps(F)); s.assertEqual(s.roda("segue", "mae", "--creditos", "99999"), 0, s.tela); s.assertEqual((s.estado()["etapa"], len(s.chamadas("magnific"))), ("quadros", m))
+
+    def test_mudar_o_tempo_nao_derruba_o_clipe(s):
+        s.ate("filme"); n = len(s.chamadas("agnes")); s.muda("C05", "montagem", ajuste={"de": 0.5}); s.assertEqual(s.roda("refaz", "mae", "C05", "começa um pouco depois"), 0, s.tela)
+        s.assertEqual((s.estado()["etapa"], len(s.chamadas("agnes"))), ("filme", n)); c = next(c for c in EXEMPLO["cenas"] if c["id"] == "C05"); longo = {"refazer": "montagem", "cena": {**{k: v for k, v in c.items() if k not in ("seg", "refs", "ajuste")}, "tela": 6.8, "ajuste": {"de": 3}}}
+        s.respostas["muda-C05"] = longo; s.respostas["muda-C05-conserto1"] = s.respostas["muda-C05-conserto2"] = longo; s.assertEqual(s.roda("refaz", "mae", "C05", "começa bem depois"), 3); s.assertIn("o clipe pronto tem", s.tela); s.assertEqual(len(s.chamadas("agnes")), n)
+
+    def test_ajuste_sobrevive_a_historia_reescrita(s):
+        s.ate("historia"); s.muda("C05", "montagem", ajuste={"som": False}); s.assertEqual(s.roda("refaz", "mae", "C05", "desliga o som"), 0, s.tela); base = {k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}
+        s.respostas["historia-dono1"] = {**base, "titulo": "Outro"}; s.assertEqual(s.roda("refaz", "mae", "historia", "outro título"), 0, s.tela); F = json.loads((s.base / "mae/filme.json").read_text()); s.assertEqual((F["titulo"], F["cenas"][4]["ajuste"]), ("Outro", {"som": False}))
+
+    def test_falha_no_refaz_manda_repetir_o_pedido(s):
+        """Sem cota no meio de um refaz: dizer segue seria aprovar o que a pessoa reprovou."""
+        s.ate("quadros"); antes = (s.base / "mae/filme.json").read_text(); cai = lambda so: lambda texto, pasta, nome, **k: (_ for _ in ()).throw(ia.Parou("o claude está sem cota até 03:00")) if nome.startswith(so) else s.ia(texto, pasta, nome)
+        with mock.patch.object(ia, "pergunta", cai("muda")): s.assertEqual(s.roda("refaz", "mae", "C04", "a mão está errada"), 3)
+        s.assertIn('Quando puder: python3 motor/filme.py refaz mae C04 "a mão está errada"', s.tela); s.assertEqual((s.base / "mae/filme.json").read_text(), antes)
+        s.respostas["historia-dono1"] = {**{k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}, "titulo": "Outro"}
+        with mock.patch.object(ia, "pergunta", cai(("critica", "plateia"))): s.assertEqual(s.roda("refaz", "mae", "historia", "outro título"), 0, s.tela)          # a crítica caiu, a história reescrita ficou
+        s.assertEqual(json.loads((s.base / "mae/filme.json").read_text())["titulo"], "Outro")
+
+    def test_cartao_titulo_e_musica_so_remontam(s):
+        s.ate("filme"); d, c = len(dubles.pedidos(s.T / "codex")), len(s.chamadas("agnes"))
+        for alvo, valor, tem in (("cartao", {"linhas": ["Vem cá, mãe."]}, "Vem cá, mãe."), ("titulo", "Outro Nome", "# Outro Nome"), ("musica", {"arquivo": "with-these-hands.mp3", "clima": "calma do começo ao fim"}, "calma do começo ao fim")):
+            m = len(s.chamadas("monta")); s.respostas[f"detalhe-{alvo}"] = {"valor": valor}; s.assertEqual(s.roda("refaz", "mae", alvo, "troca isto"), 0, s.tela); s.assertIn(tem, (s.base / "mae/HISTORIA.md").read_text()); s.assertEqual((s.estado()["etapa"], len(s.chamadas("monta"))), ("filme", m + 1))
+        s.assertEqual((len(dubles.pedidos(s.T / "codex")), len(s.chamadas("agnes"))), (d, c)); s.assertEqual(json.loads((s.base / "mae/filme.json").read_text())["cartao"]["forma"], EXEMPLO["cartao"]["forma"])
+
+    def test_olha_sem_nada_para_olhar(s):
+        s.ate("historia"); s.assertEqual(s.roda("olha", "mae"), 0); s.assertIn("não há desenho nem clipe para olhar", s.tela); s.assertNotIn("tudo aprovado", s.tela); s.roda("segue", "mae"); s.roda("olha", "mae"); s.assertIn("tudo aprovado", s.tela)
 
     def test_volta_desfaz_a_historia(s):
         """A história de antes volta igual, com o parecer dela. A plateia compara as duas sem saber qual é a nova e só informa."""
@@ -202,6 +262,26 @@ class Motor(unittest.TestCase):
             op = re.findall(r"^## Opção (\w)\n\n(.+)$", texto, re.M); vistos.append(tuple(x for _, x in op)); op.sort(key=lambda x: ["a boa", "a média", "a fraca"].index(x[1])); return json.dumps({"ordem": [l for l, _ in op], "porque": "gostei de " + op[0][1]})
         with mock.patch.object(ia, "pergunta", voto): D = escrita.plateia("um assunto", ["a fraca", "a boa", "a média"], s.T, "x", 2, pares=True)
         s.assertEqual((D["ordem"], D["pontos"], D["porque"]), ([1, 2, 0], [0, 4, 2], "gostei de a boa")); s.assertEqual(len(vistos), 6); s.assertEqual(len(set(vistos)), 6)
+
+    def test_historia_que_foge_do_assunto_fica_de_fora(s):
+        """A plateia sempre prefere a que foge. Mesmo assim ela não entra, a não ser que nenhuma seja sobre o assunto."""
+        base = {k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}; s.respostas.update({f"historia-h{n}": {**base, "titulo": x} for n, x in ((1, "Fora"), (2, "Dentro"), (3, "Fora Também"))}); antes = s.ia
+        for nome, nota_dentro, fica in (("mae", 9, "Dentro"), ("outra", 5.5, "Dentro")):
+            def ia_(texto, pasta, n, **k):
+                op = re.findall(r"^## Opção (\w)\n\n(.*?)(?=^## Opção|\Z)", texto, re.M | re.S)
+                if n.startswith("fiel-historias"): return json.dumps({"notas": [{"letra": l, "sobre": "outra coisa" if "Fora" in x else "o assunto", "nota": 5 if "Fora" in x else nota_dentro} for l, x in op]})
+                if n.startswith("plateia-historias"): return json.dumps({"ordem": [l for l, x in sorted(op, key=lambda y: "Fora" not in y[1])], "porque": "p"})
+                return antes(texto, pasta, n, **k)
+            with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("novo", "o avô relojoeiro", "--nome", nome, "--segundos", "93"), 0, s.tela)
+            s.assertEqual(json.loads((s.base / nome / "filme.json").read_text())["titulo"], fica); s.assertIn("fora: Fora fugiu do assunto (é outra coisa)", s.tela); s.assertEqual("nenhuma das três ficou bem no assunto" in s.tela, nota_dentro < 7)
+
+    def test_no_assunto(s):
+        N = lambda *L: [{"nota": x} for x in L]; s.assertEqual(escrita.no_assunto(N(9, 5, 7, 8), 3), [0, 2, 3]); s.assertEqual(escrita.no_assunto(N(9, 6.5, 3, 5), 3), [0, 1, 3]); s.assertEqual(escrita.no_assunto(N(5, 6, 2), 1), [1])
+
+    def test_observacao_do_leitor_sem_ingles(s):
+        ruim = {"recontou": "r", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": "cartao", "problema": 'Tirar o "stands completely still".', "conserto": "c"}], "nota": 7.9}; bom = {**ruim, "trava": [{"cena": "cartao", "problema": "Parece propaganda.", "conserto": "Tirar."}]}
+        with mock.patch.object(ia, "pergunta", side_effect=[json.dumps(ruim), json.dumps(bom)]) as p: C = escrita.critica(EXEMPLO, s.T)
+        s.assertEqual(p.call_count, 2); s.assertIn("- Cartão final: Parece propaganda.", escrita.parecer(C)); s.assertEqual(escrita.leitor(C)["sugere"], ["cartão final"])
 
     def test_reescrita_so_fica_se_ganhar(s):
         trava = {"recontou": "r", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": "C05", "problema": "cena solta", "conserto": "tirar"}], "nota": 7.9}; nova = {**{k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}, "titulo": "Outro"}

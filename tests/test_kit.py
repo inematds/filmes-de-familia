@@ -1,11 +1,11 @@
 """O kit: os três filmes continuam iguais e a falta de cota no Codex para tudo no primeiro aviso."""
-import contextlib, io, json, os, subprocess, sys, tempfile, unittest
+import contextlib, io, json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import dubles
 from dubles import RAIZ
 from comum import cota, opcoes
-import magnific
+import agnes, magnific
 
 
 class Cota(unittest.TestCase):
@@ -50,11 +50,33 @@ class Magnific(unittest.TestCase):
         self.assertEqual(self.lote(["SEM ID: too many parallel generations"] * 3, vezes=1), 4)          # fila cheia não gera nem cobra: espera a vez
 
 
+    def test_custo_sem_um_dos_precos_nao_tem_total(self):
+        plano = [{"id": "C01", "slug": "m", "res": "2k", "seg": 5}, {"id": "C02", "slug": "m", "res": "2k", "seg": 6}]; diz = lambda *L: mock.patch.object(magnific, "pede", side_effect=[[("mcp__magnific__simulate_cost", {}, t)] for t in L]); tela = io.StringIO()
+        with diz("cost: 550", ""), contextlib.redirect_stdout(tela), self.assertRaises(SystemExit) as x: magnific.custo(plano)
+        self.assertEqual(x.exception.code, 3); self.assertNotIn("\ntotal:", tela.getvalue()); self.assertIn("não veio o preço de 6s", tela.getvalue()); tela = io.StringIO()
+        with diz("cost: 550", "cost: 660"), contextlib.redirect_stdout(tela): magnific.custo(plano)
+        self.assertIn("total: 1210.0", tela.getvalue())
+
+
+class Agnes(unittest.TestCase):
+    def envia(self, *respostas):
+        """Uma cena, com o serviço respondendo o que for dito. Nada sai daqui: http, sleep e o desenho são dublês."""
+        with tempfile.TemporaryDirectory() as T, mock.patch.object(agnes, "PASTA", Path(T)), mock.patch.object(agnes, "CHAVES", ["UMA", "OUTRA"]) as K, mock.patch.object(agnes, "LIVRE", {}), mock.patch.object(agnes, "quadro", lambda i: "x"), mock.patch.object(agnes, "chave", lambda k: k), \
+             mock.patch.object(agnes.time, "sleep"), mock.patch.object(agnes, "http", side_effect=[*respostas, *[respostas[-1]] * 400]) as h, contextlib.redirect_stdout(io.StringIO()): return agnes.envia({"id": "C01", "seg": 5, "movimento": "m"}, 0)[1], h.call_count, list(K)
+
+    def test_chave_recusada_para_na_hora_e_servico_fora_desiste(self):
+        r, n, k = self.envia((401, {})); self.assertIn("não aceitou a chave", r); self.assertEqual((n, k), (2, []))
+        r, n, k = self.envia((401, {}), (200, {"task_id": "t"})); self.assertTrue(r.startswith("enviado")); self.assertEqual(k, ["OUTRA"])          # a outra chave continua
+        r, n, _ = self.envia((503, {})); self.assertIn("não respondeu direito", r); self.assertEqual(n, 12)
+        r, n, _ = self.envia(*[(429, {})] * 30, (200, {"task_id": "t"})); self.assertTrue(r.startswith("enviado")); self.assertEqual(n, 31)          # fila cheia é normal: espera a vez
+
+
 class TresFilmes(unittest.TestCase):
     def test_gera_nao_muda_nada(self):
-        antes = {p: p.read_bytes() for p in [*(RAIZ / "roteiro/listas").glob("*.json"), RAIZ / "roteiro/cenas.json"]}
-        subprocess.run([sys.executable, str(RAIZ / "roteiro/gera.py")], check=True, capture_output=True)
-        self.assertEqual(antes, {p: p.read_bytes() for p in [*(RAIZ / "roteiro/listas").glob("*.json"), RAIZ / "roteiro/cenas.json"]})
+        antes = {p.relative_to(RAIZ): p.read_bytes() for p in [*(RAIZ / "roteiro/listas").glob("*.json"), RAIZ / "roteiro/cenas.json"]}
+        with tempfile.TemporaryDirectory() as T:
+            for d in ("roteiro", "kit"): shutil.copytree(RAIZ / d, Path(T) / d)
+            subprocess.run([sys.executable, str(Path(T) / "roteiro/gera.py")], check=True, capture_output=True); self.assertEqual(antes, {a: (Path(T) / a).read_bytes() for a in antes})
         self.assertEqual(len(json.loads((RAIZ / "roteiro/cenas.json").read_text())), 58)
 
 

@@ -39,6 +39,7 @@ def olha(f, tipo, ids=None):
     """[(id, {problema, conserto})] do que foi reprovado. O que já passou, com este mesmo arquivo, não é olhado de novo."""
     s = {i: marca(arq) for i, arq, _ in (f.clipes_de(f.E["gerador"]) if tipo == "clipes" else f.desenhos(tipo)) if arq.exists()}
     quer = [i for i in ids or s if i in s and (ids or f.E["visto"].get(f"{tipo}/{i}") != s[i])]; ruins = []
+    f.olhou += len(quer) or len([i for i in ids or s if i in s])
     if quer: print(f"a IA confere {len(quer)} {tipo}: {' '.join(quer)}", flush=True)
     with ThreadPoolExecutor(JUNTOS) as ex:
         for i, o in ex.map(lambda i: ve(f, tipo, i), quer):
@@ -50,12 +51,13 @@ def olha(f, tipo, ids=None):
 
 def mostra(f, ids):
     """Para o comando `olha`: confere o que foi pedido, ou tudo da última etapa desenhada."""
-    f.prepara(f.E["gerador"] or "agnes"); fichas, cenas = [x["id"] for x in f.F["fichas"]], [x["id"] for x in f.F["cenas"]]
+    f.olhou = 0; f.prepara(f.E["gerador"] or "agnes"); fichas, cenas = [x["id"] for x in f.F["fichas"]], [x["id"] for x in f.F["cenas"]]
     fora = [i for i in ids if i not in fichas + cenas]
     if fora: raise SystemExit(f"não conheço {' '.join(fora)}")
     clipes = f.E["gerador"] and f.E["etapa"] in ("clipes", "filme"); tipo = "clipes" if clipes else "quadros" if f.E["etapa"] in ("quadros", "ensaio") else "fichas"
     R = olha(f, "fichas", [i for i in ids if i in fichas]) if any(i in fichas for i in ids) else []
     if not ids or any(i in cenas for i in ids): R += olha(f, tipo if tipo != "fichas" or not ids else "quadros", [i for i in ids if i in cenas] or None)
     for i, r in R: print(f"\n{i}: {r['problema']}\n  python3 motor/filme.py refaz {f.nome} {i} \"{r['conserto']}\"")
-    if not R: print("tudo aprovado. O olho da IA ajuda, mas não substitui o seu.")
+    if not f.olhou: print(f"não há desenho nem clipe para olhar{' em ' + ' '.join(ids) if ids else ''} ainda. O próximo passo é python3 motor/filme.py segue {f.nome}")
+    elif not R: print("tudo aprovado. O olho da IA ajuda, mas não substitui o seu.")
     return R

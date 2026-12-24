@@ -26,4 +26,4 @@ Responda só com este JSON:
 {"vejo": "o que está na primeira imagem, em uma frase", "aprova": true, "problema": null, "conserto": null}
 ```
 
-Se reprovar: `problema` diz em português o que está errado, em uma frase; `conserto` diz o que mudar no pedido para não acontecer de novo.
+Se reprovar: `problema` diz em português o que está errado, em uma frase; `conserto` diz, também em português, o que tem de aparecer para não acontecer de novo.

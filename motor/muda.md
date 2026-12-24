@@ -6,8 +6,8 @@ Abaixo estão a história, as pessoas, o que mudar e o pedido. Quando já existe
 
 - **Defeito do desenho** (rosto, mão, objeto, lugar, alguma coisa a mais): conserte o texto em inglês de `quadro`, ou de `pedido` numa ficha. Diga com clareza o que tem de aparecer, onde, em qual mão, e o que NÃO pode aparecer. Mude só o trecho que causa o defeito.
 - **Defeito do movimento:** mexa só em `movimento`. Um movimento por cena, dizendo quem faz e para onde olha.
-- **Frase, tempo, som ou entrada:** mexa só em `frase`, `tela`, `som`, `entra` ou `ajuste`, e nada será gerado de novo.
-- **A pessoa mudou** (cabelo, roupa, idade): mexa na ficha e na descrição dela, em `pessoa`.
+- **Frase, tempo, som ou entrada:** mexa só em `frase`, `tela`, `som`, `entra` ou `ajuste`, e nada será gerado de novo. Quando já existe clipe, o tempo novo tem de caber nele: `de` + `tela` × `vel` + a fusão da cena seguinte (0,8 s).
+- **A pessoa mudou** (cabelo, roupa, idade): mexa na ficha e na descrição dela, em `descricao`.
 - Mantenha `ve`, a linha em português, de acordo com o que ficou.
 - As marcas `{CHAVE}`, `{CHAVE|outras palavras}` e `{OBJETO}` continuam valendo. Não crie pessoa nova.
 
@@ -21,8 +21,8 @@ Responda só com um JSON. Para uma cena:
 {"refazer": "desenho", "cena": {"id": "C04", "…": "a cena INTEIRA, já com a mudança"}}
 ```
 
-Para uma ficha (`pessoa` é a descrição nova em inglês, ou null se ela não muda):
+Para uma ficha (`descricao` é a descrição nova da pessoa, em inglês, ou null se ela não muda):
 
 ```json
-{"refazer": "desenho", "ficha": {"id": "c-ana", "…": "a ficha INTEIRA, já com a mudança"}, "pessoa": null}
+{"refazer": "desenho", "ficha": {"id": "c-ana", "…": "a ficha INTEIRA, já com a mudança"}, "descricao": null}
 ```

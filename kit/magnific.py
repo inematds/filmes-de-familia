@@ -121,14 +121,15 @@ def saldo():
 
 
 def custo(plano):
-    """Pergunta o preço de cada modelo e duração do plano. É leitura: não gera e não cobra."""
-    soma = 0
+    """Pergunta o preço de cada modelo e duração do plano. É leitura: não gera e não cobra. Faltou o preço de uma duração: não há total, e sai com 3."""
+    soma, falta = 0, []
     for slug, res, seg, som in sorted({(x["slug"], x["res"], x["seg"], bool(x.get("som"))) for x in plano}):
         arg = {"tool": "video_generate", "arguments": {"slug": slug, "prompt": "test", "duration": seg, "resolution": res, "aspectRatio": "16:9", **({"withSoundEffects": True} if som else {})}}
         t = "".join(r[2] for r in pede("custo", "Load with ToolSearch and call mcp__magnific__simulate_cost exactly once to get the price (it is read-only and free) of this video_generate call, adapting only the wrapper to the tool schema: "
                                        + json.dumps(arg) + " Then answer only: ok") if "simulate" in r[0])
         m = re.search(r'(?:cost|credits|total)\w*"?\s*[:=]\s*"?([\d.]+)', t, re.I); n = sum(1 for x in plano if (x["slug"], x["res"], x["seg"], bool(x.get("som"))) == (slug, res, seg, som))
-        v = float(m[1]) if m else 0; soma += v * n; print(slug, res, f"{seg}s", "com som" if som else "sem som", "=", v or t[:300], "créditos ×", n, flush=True)
+        v = float(m[1]) if m else 0; soma += v * n; falta += [] if v else [f"{seg}s"]; print(slug, res, f"{seg}s", "com som" if som else "sem som", "=", v or t[:300], "créditos ×", n, flush=True)
+    if falta: print(f"sem total: não veio o preço de {', '.join(falta)}"); sys.exit(3)
     print("total:", soma)
 
 
