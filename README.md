@@ -206,6 +206,7 @@ Abra uma conversa nova e peça: "cria um filme sobre o avô que consertava tudo"
 |---|---|
 | História, crítica e conferência, no motor | `FILMES_IA` (`claude` ou `codex`), `FILMES_IA_MODELO` e `FILMES_IA_ESFORCO`. Vazio = o padrão da sua conta |
 | Desenhos | `model`, na configuração do seu Codex |
+| Quem desenha | `FILMES_DESENHO=agnes` no `.env` (usa a sua `AGNES_API_KEY`); sem isso, o Codex |
 | Clipes no Agnes | `kit/agnes.py`, no código |
 | Clipes no Magnific, pelo motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo e tamanho) |
 | Clipes no Magnific, nos três filmes | `MOTOR`, em `roteiro/gera.py` |

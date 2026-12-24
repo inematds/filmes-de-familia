@@ -63,8 +63,21 @@ class ExemploDoEnv(unittest.TestCase):
         """Quem tira o # de uma linha do .env.example recebe só o valor: comentário na mesma linha iria parar no cartão do filme."""
         t = re.sub(r"(?m)^# (FILMES_\w+=)", r"\1", (RAIZ / ".env.example").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as T, mock.patch.dict(os.environ, clear=True):
-            (Path(T) / "env").write_text(t, encoding="utf-8"); opcoes(Path(T) / "env"); self.assertEqual({k: v for k, v in os.environ.items() if k.startswith("FILMES_")}, {"FILMES_ASSINATURA": "um filme da família Silva", "FILMES_IA": "claude", "FILMES_CLAUDE_PADRAO": "1"})
+            (Path(T) / "env").write_text(t, encoding="utf-8"); opcoes(Path(T) / "env"); self.assertEqual({k: v for k, v in os.environ.items() if k.startswith("FILMES_")}, {"FILMES_ASSINATURA": "um filme da família Silva", "FILMES_IA": "claude", "FILMES_CLAUDE_PADRAO": "1", "FILMES_DESENHO": "agnes"})
             os.environ.clear(); (Path(T) / "env").write_text('FILMES_ASSINATURA=""\n', encoding="utf-8"); opcoes(Path(T) / "env"); self.assertEqual(os.environ["FILMES_ASSINATURA"], "")
+
+
+class DesenhoAgnes(unittest.TestCase):
+    def test_no_maximo_duas_referencias_e_ninguem_fica_de_fora(self):
+        import imagem
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as T:
+            def r(*nomes):
+                for n in nomes: Image.new("RGB", (160, 90)).save(Path(T) / f"{n}.png")
+                return [q for _, q in imagem.duas([Path(T) / f"{n}.png" for n in nomes])]
+            a = r("c-pai40", "c-mae37", "c-teca4", "c-oficina"); self.assertEqual(len(a), 2); self.assertIn("3 different characters", a[0]); self.assertEqual(a[1], "the place")
+            b = r("C11", "c-pai40", "c-teca8", "C17"); self.assertEqual(len(b), 2); self.assertIn("earlier shot", b[0]); self.assertIn("2 different characters", b[1])
+            self.assertEqual(r("c-pai40"), ["the character, for face, hair and clothes only"]); self.assertEqual(r(), [])
 
 
 class Agnes(unittest.TestCase):

@@ -159,7 +159,7 @@ class Filme:
         s.prepara(); saiu = s.vencidos(s.desenhos(tipo)); falta = [i for i, arq, _ in s.desenhos(tipo) if not arq.exists()]
         if saiu: print(f"o pedido mudou, refaço: {' '.join(saiu)}", flush=True)
         if falta:
-            print(f"{len(falta)} desenhos no Codex, {JUNTOS} por vez: {' '.join(falta)}", flush=True); rc, txt = s.kit("imagem.py", "lote", *s.listas(tipo), JUNTOS); s.vencidos(s.desenhos(tipo))
+            print(f"{len(falta)} desenhos no {'Agnes' if os.environ.get('FILMES_DESENHO') == 'agnes' else 'Codex'}, {JUNTOS} por vez: {' '.join(falta)}", flush=True); rc, txt = s.kit("imagem.py", "lote", *s.listas(tipo), JUNTOS); s.vencidos(s.desenhos(tipo))
             falta = [i for i, arq, _ in s.desenhos(tipo) if not arq.exists()]
             if rc == 3: raise Parou(txt.strip().splitlines()[-1].removeprefix("parei: "))
             if rc or falta: raise Parou(f"faltou desenhar {' '.join(falta)}. Rode de novo: o que ficou pronto é pulado")

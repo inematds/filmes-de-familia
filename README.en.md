@@ -206,6 +206,7 @@ Open a new conversation and ask: "make a film about the grandfather who fixed ev
 |---|---|
 | Story, critique and checking, in the engine | `FILMES_IA` (`claude` or `codex`), `FILMES_IA_MODELO` and `FILMES_IA_ESFORCO`. Empty = your account's default |
 | Drawings | `model`, in your Codex settings |
+| Who draws | `FILMES_DESENHO=agnes` in `.env` (uses your `AGNES_API_KEY`); without it, Codex |
 | Clips on Agnes | `kit/agnes.py`, in the code |
 | Clips on Magnific, through the engine | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (model and size) |
 | Clips on Magnific, in the three films | `MOTOR`, in `roteiro/gera.py` |

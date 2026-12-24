@@ -2,6 +2,9 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | desenho no Agnes: ele só segue duas referências, e nas cenas com três pessoas alguém ficava sem rosto certo | as pessoas viram uma folha só, e a segunda referência é o lugar ou a cena anterior; um teste confere | infra |
+| 2026-12-24 | desenho no Agnes: "mãos pretas de graxa" virou luva preta | o pedido diz mão nua, com pele e unha entre as manchas | prompt |
+| 2026-12-24 | desenho consertado por fora do motor: o `refaz` seguinte refez as cenas que usam aquele desenho como referência, por cima dos consertos | nada se perdeu, estavam em `antigo/`; depois de consertar por fora, marcar os desenhos com o pedido de agora antes de outro comando | infra |
 | 2026-12-24 | guia em espanhol: o conserto do nome do filme trocou também duas falas da filha, "Después lo llamo." | o nome só vale em título; as falas são conferidas com as legendas do filme | infra |
 | 2026-12-24 | motor: uma cena que já passava do clipe travava o `refaz` de todas as outras | só acusa a cena que a mudança alongou | infra |
 | 2026-12-24 | `.env.example`: comentário na mesma linha da opção iria parar no cartão do filme | comentário na linha de cima, e um teste que tira o # e lê o valor | infra |

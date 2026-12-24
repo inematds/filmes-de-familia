@@ -206,6 +206,7 @@ Abre una conversación nueva y pide: "crea una película sobre el abuelo que arr
 |---|---|
 | Historia, crítica y revisión, en el motor | `FILMES_IA` (`claude` o `codex`), `FILMES_IA_MODELO` y `FILMES_IA_ESFORCO`. Vacío = el predeterminado de tu cuenta |
 | Dibujos | `model`, en la configuración de tu Codex |
+| Quién dibuja | `FILMES_DESENHO=agnes` en el `.env` (usa tu `AGNES_API_KEY`); sin eso, Codex |
 | Clips en Agnes | `kit/agnes.py`, en el código |
 | Clips en Magnific, por el motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo y tamaño) |
 | Clips en Magnific, en las tres películas | `MOTOR`, en `roteiro/gera.py` |
