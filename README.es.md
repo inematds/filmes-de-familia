@@ -53,7 +53,7 @@ python3 motor/filme.py novo "el abuelo que lo arreglaba todo"
 En 8 a 12 minutos crea ocho ideas, descarta las que se salen del tema, escribe tres completas, elige una, la critica y la reescribe. Te muestra la historia, en
 portugués, y se detiene. Un ejemplo del 24/12/2026: le dimos "el perro que envejeció junto con el niño" y nos devolvió
 "A Lanterna do Faísca (La linterna de Faísca)", que empieza así en la pantalla: *O nosso banheiro era no quintal. / Eu tinha medo de ir sozinho. / O Faísca só
-saía dali comigo.* (*Nuestro baño estaba en el patio. / Me daba miedo ir solo. / Faísca solo salía de ahí conmigo.*) De ahí en adelante es una etapa a la vez, y nada avanza sin ti:
+saía dali comigo.* (*Nuestro baño estaba en el patio. / Me daba miedo ir solo. / Faísca solo se iba de ahí conmigo.*) De ahí en adelante es una etapa a la vez, y nada avanza sin ti:
 
 | Tú escribes | Él hace y te muestra |
 |---|---|
@@ -69,7 +69,7 @@ trae de vuelta los dibujos y clips de antes, sin generar ni cobrar de nuevo. `es
 
 - **Sin el nombre del generador, se detiene en el ensayo.** No elige por ti y no cambia de servicio por su cuenta.
 - **En Magnific, te muestra el precio y se detiene.** Solo genera con `--creditos` igual o mayor que el total.
-- **¿Se acabó la cuota de Codex?** Te dice hasta cuándo y, después, sigue desde donde quedó.
+- **¿Se acabó el cupo de Codex?** Te dice hasta cuándo y, después, sigue desde donde quedó.
 - **¿Quieres ir directo?** `--direto` no se detiene entre las etapas: la IA revisa en tu lugar. Las tres reglas de arriba siguen valiendo.
 - **Escribe en portugués de Brasil.** Para otro idioma, traduce las frases en `filme.json` antes del ensayo.
 - **Nunca publica.**
@@ -93,7 +93,7 @@ En las películas nadie habla. Las imágenes, unas pocas frases en pantalla y la
 
 El kit es gratis. Para hacer tu película, necesitas tener ya un plan de pago de ChatGPT, que incluye Codex, la IA que dibuja.
 En el camino que probamos, también necesitas un plan de pago de Claude, que escribe la historia y es obligatorio para Magnific.
-La historia y los dibujos gastan la cuota de esas suscripciones, sin cobro por uso. Los clips salieron a US$ 0 en Agnes; en Magnific,
+La historia y los dibujos gastan el cupo de esas suscripciones, sin cobro por uso. Los clips salieron a US$ 0 en Agnes; en Magnific,
 gastan créditos. Los precios de hoy: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) y
 [Magnific](https://www.magnific.com/pricing).
 
@@ -101,8 +101,8 @@ gastan créditos. Los precios de hoy: [ChatGPT](https://chatgpt.com/pricing/), [
 
 | Qué | Costo |
 |---|---|
-| Historia, escenas y montaje | cuota de la suscripción de Claude o de Codex |
-| Dibujos: 12 fichas de personaje y 40 cuadros en las dos últimas películas, más 7 rehechos | cuota de la suscripción de Codex. La mitad salió en 84 s o menos |
+| Historia, escenas y corte | cupo de la suscripción de Claude o de Codex |
+| Dibujos: 12 fichas de personaje y 40 cuadros en las dos últimas películas, más 7 rehechos | cupo de la suscripción de Codex. La mitad salió en 84 s o menos |
 | Clips en Agnes, 1280×720 | US$ 0 por clip. Después de 16 en el día, acepta un pedido cada 5 minutos |
 | Clips en Magnific, MiniMax H3, 2560×1440 | 110 créditos por segundo. No Colo (En brazos): 11 990 créditos, con una escena rehecha. Depois Eu Ligo (Después lo llamo): 12 320 |
 | Clips en Magnific, HappyWan, 1080p | 280 créditos por segundo. O Fio Vermelho (El hilo rojo) generó 90 s: 25 200 créditos |
@@ -114,7 +114,7 @@ Las suscripciones quedan fuera de la cuenta.
 
 - **No acierta a la primera.** Tuvimos que rehacer dibujos y clips. Reserva tiempo para revisarlo todo.
 - **No copia el rostro de nadie.** El personaje nace de una descripción. No lo probamos con fotos de personas reales.
-- **No garantiza precio ni plazo.** Los generadores tienen fila de espera, cuota y tarifas propias.
+- **No garantiza precio ni plazo.** Los generadores tienen fila de espera, cupo y tarifas propias.
 - **No se ocupa de los derechos.** Lee los términos de cada generador antes de publicar o vender tu película.
 
 ## Qué incluye el kit
@@ -207,7 +207,7 @@ Abre una conversación nueva y pide: "crea una película sobre el abuelo que arr
 | Clips en Agnes | `kit/agnes.py`, en el código |
 | Clips en Magnific, por el motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo y tamaño) |
 | Clips en Magnific, en las tres películas | `MOTOR`, en `roteiro/gera.py` |
-| Quién llama a Magnific | `kit/magnific.py`, en el código. Usa la cuota de tu Claude Code |
+| Quién llama a Magnific | `kit/magnific.py`, en el código. Usal cupo de tu Claude Code |
 
 ### Archivos
 

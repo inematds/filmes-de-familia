@@ -35,7 +35,7 @@ Hay dos caminos. **Con el motor**, le das un tema y él hace todo este esquema, 
 | Codex con suscripción | `codex --version` | `codex-cli 0.179.0` (nuestra versión) |
 | Un generador de video | clave de Agnes o Claude Code con el conector de Magnific | paso 2 |
 
-**Cuánto cuesta** (medido el 22 y el 23/12/2026): las ilustraciones consumen parte de tu cuota de Codex. Con Agnes, cada clip costó US$ 0. Magnific cobró 110 créditos por segundo con MiniMax H3 y 280 con HappyWan. Verifica el costo antes de autorizar.
+**Cuánto cuesta** (medido el 22 y el 23/12/2026): las ilustraciones consumen parte de tu cupo de Codex. Con Agnes, cada clip costó US$ 0. Magnific cobró 110 créditos por segundo con MiniMax H3 y 280 con HappyWan. Verifica el costo antes de autorizar.
 
 Volvimos a hacer los pasos marcados con ✅ en una copia limpia el 23/12/2026, sin gastar nada. En los demás pasos, la respuesta que ves viene de los registros de producción de nuestras películas.
 
@@ -320,7 +320,7 @@ No tienes que programar nada: se hace una película a la vez. Si un lote tarda m
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | `faltam em …/output/agnes: C02 …` (faltan en …/output/agnes: C02 …) | la escena no se generó, o falló | ejecuta `agnes.py tudo C02`, o arma el montaje con `--animatico` |
-| `falta a música …` (falta la música …) | el archivo que menciona el montaje no está en la carpeta | guarda la música en `output/musica/` con ese nombre |
+| `falta a música …` (falta la música …) | el archivo que menciona el corte no está en la carpeta | guarda la música en `output/musica/` con ese nombre |
 | `não conheço ['X01']` (no conozco ['X01']) | un código que no está en `cenas.json` | ejecuta `gera.py` y revisa el código |
 | `referência que ninguém desenha` (referencia que nadie dibuja) | la escena menciona una ficha que no existe | corrige el nombre en `FICHAS` o en la escena |
 | Aparece un dibujo de la película anterior | el kit se salta lo que ya existe | saca los PNG viejos de `output/quadros/` |
@@ -331,8 +331,8 @@ No tienes que programar nada: se hace una película a la vez. Si un lote tarda m
 | La ropa mojada quedó transparente | tela clara en una escena de lluvia | describe un abrigo cerrado y la tela |
 | La imagen contradice la frase | quien la hizo ya conoce la historia | paso 11, y di en el pedido quién hace el gesto y hacia dónde mira |
 | Voz o timbre a destiempo | el sonido vino con el clip | `"som": false` en la escena |
-| Codex avisa que se acabó la cuota | límite de tu plan | espera a que vuelva y ejecuta el mismo comando |
-| `PAREI: … sem cota até …` (ME DETUVE: … sin cuota hasta …) | lo mismo, en el motor | ejecuta `segue <nome>` después de la hora indicada: continúa en la misma etapa |
+| Codex avisa que se acabó el cupo | límite de tu plan | espera a que vuelva y ejecuta el mismo comando |
+| `PAREI: … sem cota até …` (ME DETUVE: … sin cupo hasta …) | lo mismo, en el motor | ejecuta `segue <nome>` después de la hora indicada: continúa en la misma etapa |
 | `PAREI, falta a sua autorização` (ME DETUVE, falta tu autorización) | falta indicar el generador o aprobar el precio | el mismo mensaje trae el comando |
 | `falta a música … em …` (falta la música … en …) | la música elegida no está en la biblioteca | descárgala de la dirección indicada y guárdala en `output/musica/` con ese nombre |
 | `já há uma etapa rodando` (ya hay una etapa en marcha) | otra terminal está trabajando en esta película | espera a que termine |
