@@ -9,6 +9,8 @@ O motor mora no repositório `filmes-de-familia`: `motor/filme.py`. Rode os coma
 
 O filme é mudo: imagem, poucas frases na tela e música. Quem pediu decide; o motor escreve, desenha e monta.
 
+**Diga antes de começar:** até 24/12/2026, o motor já escreveu histórias, fez ensaio e montou um filme com desenhos que existiam. Desenhar e animar um filme novo inteiro ainda não tinha rodado. Confira no `docs/DADOS.md` se isso mudou.
+
 ## O caminho
 
 | Etapa | Comando | O que mostrar à pessoa |
@@ -25,11 +27,11 @@ O filme é mudo: imagem, poucas frases na tela e música. Quem pediu decide; o m
 ## Regras
 
 1. **Um assunto basta.** Não faça questionário antes. Se a pessoa contou uma lembrança (quem, um gesto, um lugar), ponha tudo dentro das aspas do `novo`. Gente real vira personagem inventado.
-2. **Mudança é com `refaz`,** nas palavras da pessoa: `refaz <nome> C04 "a mão está errada"`, `refaz <nome> c-ana "cabelo mais curto"`, `refaz <nome> historia "conte a do guarda-chuva"`. Só o que mudou é feito de novo. Se a pessoa não gostar, `volta <nome>` desfaz a última mudança. As sugestões do leitor da IA são só sugestões: mostre, mas não ofereça aceitar todas, porque nos testes isso piorou o filme. Não edite os arquivos à mão nem escreva você a história.
+2. **Mudança é com `refaz`,** nas palavras da pessoa: `refaz <nome> C04 "a mão está errada"`, `refaz <nome> c-ana "cabelo mais curto"`, `refaz <nome> cartao "a frase"` (também `titulo` e `musica`, que só remontam), `refaz <nome> historia "conte a do guarda-chuva"`. Só o que mudou é feito de novo. Se a pessoa não gostar, `volta <nome>` desfaz a última mudança. As sugestões do leitor da IA são só sugestões: mostre, mas não ofereça aceitar todas, porque nos testes isso piorou o filme. Não edite os arquivos à mão nem escreva você a história.
 3. **O gerador de clipes é a pessoa quem nomeia.** Não escolha, não sugira um padrão, não troque se um falhar. Sem nome, o filme para no ensaio.
 4. **No Magnific, preço antes.** Sem `--creditos`, o motor só mostra o total. Diga o número, espere o sim e só então rode com `--creditos` igual a ele. Vale também para refazer uma cena.
 5. **`--direto` só se a pessoa pedir** para ir até o fim sem parar. A IA confere no lugar dela, e as regras 3 e 4 continuam.
-6. **Saída 3 é cota ou falha:** diga até quando, e rode o mesmo comando depois. Não desenhe com outro programa. **Saída 4 é falta de autorização:** faça a pergunta à pessoa.
+6. **Saída 3 é cota ou falha:** diga até quando, e rode depois o comando que ele mostrar na última linha. Não desenhe com outro programa. **Saída 4 é falta de autorização:** faça a pergunta à pessoa.
 7. **O motor não publica.** No fim, entregue o filme, o crédito da música (obrigatório em quem publicar) e a lista do que deu errado.
 
 ## Demora

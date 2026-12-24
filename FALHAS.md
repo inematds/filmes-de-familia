@@ -2,6 +2,15 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor: a história mais bonita ganhava mesmo falando de outra coisa (nota 6 em "é sobre isto?") | dois leitores conferem o assunto antes de cada escolha; abaixo de 7, fica de fora | prompt |
+| 2026-12-24 | `kit/magnific.py custo`: se o preço de uma duração não vinha, o total saía menor e valia como preço | sem um dos preços não há total, e o motor para | infra |
+| 2026-12-24 | motor: desenho refeito depois do pedido, e o clipe saía do desenho antigo | cada pedido guarda com que desenho e movimento saiu; mudou, o pedido é abandonado | infra |
+| 2026-12-24 | motor: `refaz` sem cota mandava rodar `segue`, que aprovava o que a pessoa tinha reprovado | a mensagem repete o comando que falhou | infra |
+| 2026-12-24 | motor: mudar o tempo de uma cena jogava fora o clipe pronto | o tempo só derruba o clipe se faltar mais de 0,6 s dele | infra |
+| 2026-12-24 | motor: `refaz historia` apagava os ajustes das cenas, como o som desligado | cena que não mudou fica com os ajustes dela | infra |
+| 2026-12-24 | motor: mudança feita à mão era ignorada quando a etapa tinha parado no meio | a conferência roda sempre antes de seguir | infra |
+| 2026-12-24 | `kit/agnes.py`: com a chave errada, ficava horas tentando, calado | chave recusada sai na hora; serviço fora, desiste em 12 tentativas; diz quando espera | infra |
+| 2026-12-24 | motor: `olha` dizia "tudo aprovado" sem ter nada para olhar | diz que não há o que olhar e qual é o próximo passo | infra |
 | 2026-12-24 | motor: aceitar as sugestões do leitor deixou duas histórias piores (4 a 0 para a original), e não havia como voltar | comando `volta`; leitores cegos comparam antes e agora; a tela avisa que ele sempre acha alguma coisa | prompt |
 | 2026-12-24 | motor: "aceito a sugestão da C13" não funcionava, porque quem reescreve não recebia o parecer do leitor | o parecer vai junto no `refaz historia`; um teste confere | prompt |
 | 2026-12-24 | motor: desenho feito numa rodada interrompida podia passar por desenho de uma história reescrita depois | antes de mudar a história, o motor marca o que está pronto com o pedido de agora; um teste confere | infra |

@@ -21,10 +21,10 @@ A história não pode precisar de carta, diário, bilhete, placa, calendário, t
 
 | Parte | Cenas, num filme de 90 s | O que acontece |
 |---|---|---|
-| Gancho | 1 ou 2 | Uma imagem simples com alguma coisa fora do lugar, e a primeira frase: um fato comum que deixa uma pergunta |
-| O gesto, feliz | 3 ou 4 | O gesto se repete, cada vez numa idade ou num tempo diferente. Nunca a mesma cena duas vezes |
-| A mudança | 2 | Um dia comum em que algo acaba sem ninguém avisar |
-| A falta | 2 ou 3 | O gesto continua sem o par: o objeto no lugar errado, a espera, a mão no ar |
+| Gancho | 2 | Uma imagem simples com alguma coisa fora do lugar, e a primeira frase: um fato comum que deixa uma pergunta |
+| O gesto, feliz | 4 ou 5 | O gesto se repete, cada vez numa idade ou num tempo diferente. Nunca a mesma cena duas vezes |
+| A mudança | 2 ou 3 | Um dia comum em que algo acaba sem ninguém avisar |
+| A falta | 3 | O gesto continua sem o par: o objeto no lugar errado, a espera, a mão no ar |
 | A virada | 2 | O gesto volta mudado, com o MESMO enquadramento da primeira vez |
 | O auge | 2 ou 3 | Só imagem, nenhuma frase. É onde a música sobe |
 | O gesto pequeno | 1 ou 2 | Um detalhe mínimo e a frase que faz reler tudo desde o começo. Depois dela, mais nada |
@@ -110,7 +110,7 @@ Só um objeto JSON, sem nada antes nem depois, com estes campos:
 | `cenas` | `id` C01, C02…; `ve`; `lugar`; `espelho` (código de uma cena anterior, ou null); `quadro`; `movimento`; `tela`; `frase` (ou null); `som`; `entra` |
 | `virada` | a cena em que o gesto volta mudado |
 | `auge` | a cena em que a música sobe. Sem frase |
-| `cartao` | `linhas`: uma ou duas, até 38 letras cada; `forma`: `fio`, `mar` ou `linha`, o traço que se desenha embaixo |
+| `cartao` | `linhas`: uma ou duas, até 38 letras cada; `forma`: o traço que se desenha embaixo, e só ele: `fio` (uma linha solta), `mar` (ondas) ou `linha` (arcos, como fio entre postes) |
 | `musica` | `arquivo`: um da lista; `clima`: o que a música faz neste filme, em português |
 
 Nas cenas:

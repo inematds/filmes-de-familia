@@ -63,8 +63,8 @@ saía dali comigo.* Daí em diante é uma etapa por vez, e nada anda sem você:
 | `segue <nome> --gerador agnes` | os clipes, no gerador que **você** disser |
 | `segue <nome>` | o filme montado, o crédito da música e a lista do que deu errado |
 
-Todo comando começa com `python3 motor/filme.py`. Não gostou de alguma coisa? `refaz <nome> C04 "a mão está errada"` ou
-`refaz <nome> historia "quero esta: O portão"` (as outras ideias vêm no fim da história): só o que mudou é feito de novo. Arrependeu-se? `volta <nome>` desfaz a última mudança e
+Todo comando começa com `python3 motor/filme.py`. Não gostou de alguma coisa? `refaz <nome> C04 "a mão está errada"`,
+`refaz <nome> cartao "a frase que eu quero"` ou `refaz <nome> historia "quero esta: O portão"` (as outras ideias vêm no fim da história): só o que mudou é feito de novo. Arrependeu-se? `volta <nome>` desfaz a última mudança e
 traz de volta os desenhos e clipes de antes, sem gerar nem cobrar de novo. `estado` diz onde cada filme parou.
 
 - **Sem o nome do gerador, ele para no ensaio.** Não escolhe por você e não troca de serviço sozinho.
@@ -186,6 +186,17 @@ python3 -m unittest discover -s tests                # os testes do kit e do mot
 
 A primeira linha responde `fio 18 cenas, 90 s a gerar; 3 fichas; 5 letreiros`, e depois o mesmo para `colo` e `ligo`.
 
+### Ligar a skill, para pedir o filme conversando
+
+A skill ensina o Claude Code ou o Codex a usar o motor. Na pasta do repositório:
+
+```bash
+ln -s "$PWD/skills/filme-de-familia" ~/.claude/skills/filme-de-familia     # Claude Code
+ln -s "$PWD/skills/filme-de-familia" ~/.agents/skills/filme-de-familia     # Codex
+```
+
+Abra uma conversa nova e peça: "cria um filme sobre o avô que consertava tudo".
+
 ### Onde se troca o modelo
 
 | Etapa | Onde |
@@ -205,9 +216,11 @@ motor/filme.py      do assunto ao filme: novo, segue, refaz, volta, olha, estado
   historia.md       a receita para escrever as cenas, as frases e os pedidos de desenho
   fiel.md           confere se a história é mesmo sobre o assunto pedido
   plateia.md, critica.md    quem escolhe e quem critica: nunca quem escreveu
+  muda.md, detalhe.md       como mudar uma cena, uma ficha, o cartão, o título ou a música
   olho.md           como a IA confere desenho e clipe
   exemplo.json      No Colo, no formato do motor
   musicas.json      as sete músicas que o motor conhece
+  escrita.py, contrato.py, ia.py, olho.py    o programa que segue as receitas, confere o formato e chama a IA
 skills/filme-de-familia/    para o Claude Code ou o Codex usarem o motor por você
 tests/              os testes: sem rede, sem gasto
 roteiro/            fio.py, colo.py, ligo.py: um filme em cada arquivo

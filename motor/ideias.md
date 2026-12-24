@@ -42,7 +42,7 @@ A história não pode precisar de: carta, diário, bilhete, placa, calendário, 
 
 Pense nas primeiras ideias que qualquer um teria para este assunto e jogue fora. Depois escreva OITO, bem diferentes entre si: outra ferida, outras pessoas, outro lugar do país, outro gesto, outro jeito de terminar. No máximo duas com mãe e no máximo duas com comida, prato ou mesa: é onde todo mundo pensa primeiro, e filme atrás de filme fica igual. Procure também pai, avô, irmãos, marido e mulher, vizinhos, colegas de serviço, amigos de uma vida. Pelo menos três não podem terminar com "agora é o filho quem faz pelo pai". Antes de responder, releia o assunto e troque toda ideia que não passa na pergunta do vizinho.
 
-Nenhuma pode repetir a cor, o objeto nem o gesto dos filmes que já existem, listados no fim.
+Nenhuma pode repetir o objeto nem o gesto dos filmes que já existem, listados no fim. A cor não pode ser a dos três últimos da lista.
 
 Responda só com este JSON:
 

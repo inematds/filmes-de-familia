@@ -1,5 +1,5 @@
 """Pergunta à IA num processo novo, pela assinatura (Claude Code ou Codex), nunca por chave de API.
-O processo nasce numa pasta vazia, sem ferramenta e sem as instruções do seu computador: só vê o que o motor manda.
+O processo nasce numa pasta vazia e sem ferramenta. No Claude Code, também sem as instruções do seu computador; no Codex, as da sua conta (AGENTS.md) continuam valendo.
 FILMES_IA escolhe claude ou codex; FILMES_IA_MODELO e FILMES_IA_ESFORCO passam adiante o que você quiser. Vazio = o padrão da sua conta."""
 import json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path

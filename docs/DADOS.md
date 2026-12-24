@@ -59,17 +59,19 @@ Os três falam de quem cuidou da gente: a avó, a mãe e o pai. Cada filme tem u
 O que rodou: a história, as paradas, o ensaio e a montagem. **Desenhar e animar um filme novo pelo motor ainda não rodou:** a cota
 de imagem do Codex acabou durante a construção. Agnes e Magnific foram testados com dublês, sem rede.
 
-- **A história leva de 8 a 12 minutos,** com o computador ocupado em outros trabalhos. São de 19 a 26 perguntas à IA (medido com Claude
-  Opus 5.6), cada uma num processo novo: uma cria oito ideias, uma plateia de três votos escolhe três, as três são escritas ao mesmo
-  tempo, a plateia compara as três aos pares, um leitor frio critica, e a versão reescrita só fica se ganhar da anterior em quatro
+- **A história leva de 8 a 12 minutos,** com o computador ocupado em outros trabalhos. São de 19 a 29 perguntas à IA (medido com Claude
+  Opus 5.6), cada uma num processo novo: uma cria oito ideias, dois leitores dizem quais são sobre o assunto, uma plateia de três votos escolhe três, as
+  três são escritas ao mesmo tempo, o assunto é conferido de novo, a plateia compara as histórias aos pares, um leitor frio critica, e a versão reescrita só fica se ganhar da anterior em quatro
   votos.
 - **Três assuntos de teste,** um depois do outro, na mesma pasta: "saudade de quem foi morar longe", "o cachorro que envelheceu
   junto com o menino" e "o primeiro dia depois da aposentadoria". Um leitor que não conhece a receita leu cada história três vezes.
-  A menor nota de cada uma foi 8,6, 8,6 e 8,7.
+  A menor nota de cada uma foi 8,6, 8,6 e 8,4. (O motor tem o próprio crítico, mais severo: a nota dele, 7,9, 8 e 8, aparece no
+  `HISTORIA.md`.)
 - **Bonito não basta: tem de ser sobre o que foi pedido.** Numa versão da receita, as histórias tiravam nota alta e fugiam do
   assunto: pedimos um cachorro que envelhece e veio um pai que passava fome. Outro leitor deu de 4 a 6, em 10, para "é sobre isto?".
-  A receita passou a começar pelo assunto, e quem escolhe sabe o que foi pedido. Nas três histórias de agora, as notas
-  foram 9, 9 e 6: a da aposentadoria acontece no dia certo, mas é sobre uma mãe e uma filha.
+  A receita passou a começar pelo assunto, e quem escolhe sabe o que foi pedido. Ainda assim, para "o primeiro dia depois da
+  aposentadoria" ganhou uma história linda sobre uma mãe e uma filha: 6. Agora o motor confere o assunto antes de cada escolha, e ela
+  ficou de fora. As três histórias finais tiraram 9, 9 e 8.
 - **Nota não separa.** O leitor deu de 8,0 a 8,9 a tudo o que leu, com e sem receita. No Colo tirou 8,6.
 - **O duelo separa melhor.** O leitor vê dois filmes, sem saber de quem são, e diz qual ficou com ele, nas duas ordens. Somando
   oito votos, as três do motor ganharam por 6 a 2 das que a mesma IA escreveu sem a receita (a da saudade perdeu os dois dela). Contra
@@ -88,7 +90,7 @@ de imagem do Codex acabou durante a construção. Agnes e Magnific foram testado
   em 39,2 s.
 - **O olho da IA** viu os 19 desenhos de No Colo e mais seis trocados de propósito. Pegou os seis e aprovou 18 dos 19. No que reprovou
   havia um erro que ninguém tinha visto: a mãe devia olhar para o alto da escada, e a escada sobe atrás dela.
-- **Custo:** cota da assinatura de quem escreve: de 135 a 206 mil tokens de entrada e de 111 a 143 mil de saída por história. Medimos com o Claude Code; escrever pelo Codex ainda não rodou de verdade.
+- **Custo:** cota da assinatura de quem escreve: de 135 a 207 mil tokens de entrada e de 111 a 143 mil de saída por história. Medimos com o Claude Code; escrever pelo Codex ainda não rodou de verdade.
 
 ## Créditos obrigatórios
 - 'Within Our Nature' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
