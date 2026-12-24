@@ -1,0 +1,143 @@
+"""O motor de ponta a ponta, sem rede e sem gasto: Codex, Agnes, Magnific, montagem e IA de texto são dublês que anotam o que recebem.
+O que se prova aqui são as paradas: sem gerador, sem preço aprovado, sem cota. E que refazer uma cena não mexe nas outras."""
+import contextlib, copy, io, json, os, shutil, subprocess, tempfile, unittest
+from pathlib import Path
+from unittest import mock
+import dubles
+from dubles import RAIZ
+import filme, ia
+
+EXEMPLO = json.loads((RAIZ / "motor/exemplo.json").read_text(encoding="utf-8"))
+ANOTA = '''import json, os, sys
+from pathlib import Path
+S = Path(os.environ["FILMES_SAIDA"]); a = sys.argv[1:]
+with open(S / "chamadas.txt", "a") as f: f.write(json.dumps([Path(__file__).stem, *a]) + "\\n")
+def toca(p): p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b"clipe")
+'''
+KIT = {
+ "grade.py": ANOTA + 'toca(Path(a[0]))\n', "folha.py": ANOTA + 'toca(Path(a[0]))\n',
+ "agnes.py": ANOTA + 'for i in a[1:]: toca(S / "agnes" / f"{i}.mp4")\n',
+ "monta.py": ANOTA + 'toca(S / (f"montagem/{a[0]}-animatico.mp4" if "--animatico" in a else f"entrega/{a[0]}-{a[2]}.mp4"))\n',
+ "magnific.py": ANOTA + '''M = S / "magnific"; M.mkdir(exist_ok=True); g = lambda n: M / n
+if a[0] == "custo":
+    L = json.loads(Path(a[1]).read_text()); t = 0 if (S / "sem-preco").exists() else sum(110 * x["seg"] for x in L); print("minimax-video-3_0 2k 5s com som =", t or "service unavailable", "créditos"); print("total:", float(t))
+if a[0] == "sobe": d = json.loads(g("ids.json").read_text()) if g("ids.json").exists() else {}; g("ids.json").write_text(json.dumps({**d, **{i: "id-" + i for i in a[1:]}}))
+if a[0] == "lote":
+    d = json.loads(g("geracoes.json").read_text()) if g("geracoes.json").exists() else {}
+    for x in json.loads(Path(a[1]).read_text()):
+        if x["id"] in d: continue
+        ruim = (S / "falha").exists() and x["id"] == "C02"; d[x["id"]] = {**x, "criacao": "1", **({"falhou": "status: failed"} if ruim else {})}
+        if not ruim: toca(M / (x["id"] + ".mp4"))
+    g("geracoes.json").write_text(json.dumps(d))
+''',
+}
+
+
+class Motor(unittest.TestCase):
+    def setUp(s):
+        s.tmp = tempfile.TemporaryDirectory(); s.addCleanup(s.tmp.cleanup); s.T = T = Path(s.tmp.name); s.base = T / "saida"; shutil.copytree(RAIZ / "kit", T / "kit")
+        for n, txt in KIT.items(): (T / "kit" / n).write_text(txt, encoding="utf-8")
+        (T / "kit/confere.sh").write_text("echo confere ok\n"); (T / "musica").mkdir(); (T / "musica/with-these-hands.mp3").write_bytes(b"musica"); s.respostas = {}; s.perguntas = []
+        for p in (mock.patch.object(filme, "BASE", s.base), mock.patch.object(filme, "KIT", T / "kit"), mock.patch.object(filme, "MUSICA", T / "musica"), mock.patch.object(ia, "pergunta", s.ia), mock.patch.dict(os.environ, dubles.codex(T / "codex"))): p.start(); s.addCleanup(p.stop)
+
+    # a IA de mentira: responde pelo nome da pergunta
+    def ia(s, texto, pasta, nome, imagens=(), teto=0):
+        s.perguntas.append(nome)
+        if nome in s.respostas: r = s.respostas[nome]; return json.dumps(r.pop(0) if isinstance(r, list) else r)
+        if nome.startswith("historia"): return json.dumps({k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")})
+        if nome.startswith("critica"): return json.dumps({"recontou": "a mãe e o filho", "perguntas": [], "melhor": "C19", "trava": [], "nota": 9.0})
+        if nome.startswith("olho"): return json.dumps({"vejo": "a cena", "aprova": True})
+        raise AssertionError("pergunta inesperada: " + nome)
+
+    def roda(s, *a):
+        s.tela = io.StringIO()
+        with contextlib.redirect_stdout(s.tela): r = filme.main(list(a))
+        s.tela = s.tela.getvalue(); return r
+
+    def chamadas(s, prog): f = s.base / "mae/chamadas.txt"; return [c[1:] for c in map(json.loads, f.read_text().splitlines()) if c[0] == prog] if f.exists() else []
+    def estado(s): return json.loads((s.base / "mae/estado.json").read_text())
+    def ate(s, etapa):
+        s.assertEqual(s.roda("novo", "a mãe que carregou o filho", "--nome", "mae", "--segundos", "93"), 0, s.tela)
+        for e in filme.ETAPAS[1:filme.ETAPAS.index(etapa) + 1]: s.assertEqual(s.roda("segue", "mae", *(["--gerador", "agnes"] if e in ("clipes", "filme") else [])), 0, s.tela)
+
+    def test_uma_etapa_por_vez(s):
+        s.ate("historia"); s.assertIn("Minha mãe queria ver o mar", s.tela); s.assertIn("segue mae", s.tela); s.assertTrue((s.base / "mae/HISTORIA.md").exists()); s.assertFalse((s.base / "mae/quadros").exists())
+        with s.assertRaises(SystemExit): s.roda("novo", "a mãe que carregou o filho", "--nome", "mae")
+        s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(len(dubles.pedidos(s.T / "codex")), 7); s.assertEqual(s.estado()["etapa"], "fichas")
+        s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(len(dubles.pedidos(s.T / "codex")), 26); s.assertTrue((s.base / "mae/ver/quadros.jpg").exists())
+        s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(s.chamadas("monta"), [["mae", "--animatico"]]); s.assertIn("--gerador agnes", s.tela)
+
+    def test_sem_gerador_nenhum_clipe(s):
+        s.ate("ensaio")
+        for _ in range(2): s.assertEqual(s.roda("segue", "mae"), 4); s.assertIn("quem faz os clipes?", s.tela)
+        s.assertEqual((s.chamadas("agnes"), s.chamadas("magnific")), ([], [])); s.assertEqual(s.estado()["etapa"], "ensaio")
+        s.assertEqual(s.roda("segue", "mae", "--direto"), 4); s.assertEqual((s.chamadas("agnes"), s.chamadas("magnific")), ([], []))
+
+    def test_agnes_ate_o_filme(s):
+        s.ate("filme"); s.assertEqual(s.chamadas("agnes"), [["tudo", *[f"C{n:02d}" for n in range(1, 20)]]]); s.assertEqual(s.chamadas("magnific"), [])
+        t = (s.base / "mae/entrega/LEIA.md").read_text(); s.assertIn("'With These Hands' by Scott Buckley - released under CC-BY 4.0", t); s.assertIn("Nada anotado", t)
+        s.assertEqual(s.roda("segue", "mae"), 0); s.assertIn("já está pronto", s.tela)
+
+    def test_magnific_so_com_o_preco_aprovado(s):
+        s.ate("ensaio"); total = 110 * 102
+        for extra in ([], ["--creditos", str(total - 1)]):
+            s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", *extra), 4); s.assertIn(f"custam {total} créditos", s.tela); s.assertEqual({c[0] for c in s.chamadas("magnific")}, {"custo"})
+        s.assertEqual(s.roda("segue", "mae", "--creditos", str(total)), 0, s.tela); s.assertEqual([c[0] for c in s.chamadas("magnific")][-2:], ["sobe", "lote"]); s.assertEqual(s.estado()["creditos"], total)
+
+    def test_magnific_sem_preco_nao_gera(s):
+        s.ate("ensaio"); (s.base / "mae/sem-preco").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "999999"), 3); s.assertEqual({c[0] for c in s.chamadas("magnific")}, {"custo"})
+
+    def test_magnific_cena_que_falhou_pede_preco_de_novo(s):
+        s.ate("ensaio"); (s.base / "mae/falha").touch(); s.assertEqual(s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"), 3); s.assertIn("sem clipe: C02", s.tela); (s.base / "mae/falha").unlink()
+        s.assertEqual(s.roda("segue", "mae"), 4); s.assertIn("1 clipes no Magnific custam 550 créditos", s.tela); s.assertEqual(s.roda("segue", "mae", "--creditos", "550"), 0, s.tela); s.assertEqual(s.estado()["etapa"], "clipes")
+
+    def test_sem_cota_para_e_continua_na_mesma_etapa(s):
+        s.ate("historia"); (s.T / "codex/limite").write_text("3"); s.assertEqual(s.roda("segue", "mae"), 3); s.assertIn("26/12 às 20:16", s.tela); s.assertEqual((s.estado()["etapa"], s.estado()["fazendo"]), ("historia", "fichas"))
+        s.roda("estado"); s.assertIn("parou no meio de fichas", s.tela); (s.T / "codex/limite").write_text("999")
+        s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual((s.estado()["etapa"], s.estado()["fazendo"]), ("fichas", None)); s.assertFalse(list((s.base / "mae/quadros").glob("C*.png")))      # voltou para as fichas, não pulou para os quadros
+        s.assertTrue(any("sem cota" in x for x in s.estado()["errado"]))
+
+    def muda(s, i, refazer, **k): c = {**{a: b for a, b in next(c for c in EXEMPLO["cenas"] if c["id"] == i).items() if a not in ("seg", "refs", "ajuste")}, **k}; s.respostas[f"muda-{i}"] = {"refazer": refazer, "cena": c}
+
+    def test_refaz_so_a_cena_e_quem_depende_dela(s):
+        s.ate("filme"); Q = s.base / "mae/quadros"; antes = {p.name: p.stat().st_mtime_ns for p in Q.glob("C*.png")}; n = len(dubles.pedidos(s.T / "codex"))
+        s.muda("C04", "desenho", quadro=EXEMPLO["cenas"][3]["quadro"] + " No other child in the picture."); s.assertEqual(s.roda("refaz", "mae", "C04", "apareceu", "outra", "criança"), 0, s.tela)
+        s.assertEqual({k for k, v in antes.items() if (Q / k).stat().st_mtime_ns != v}, {"C04.png", "C14.png"})          # C14 é o espelho de C04
+        s.assertEqual(len(dubles.pedidos(s.T / "codex")), n + 2); s.assertEqual(len(list((s.base / "mae/antigo").glob("*quadros-C*.png"))), 2); s.assertEqual(s.estado()["etapa"], "quadros")
+        s.roda("segue", "mae"); s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertEqual(s.chamadas("agnes")[-1], ["tudo", "C04", "C14"])
+
+    def test_refaz_frase_so_monta_de_novo(s):
+        s.ate("filme"); n = len(dubles.pedidos(s.T / "codex")); s.muda("C15", "montagem", frase={"ini": 1.0, "texto": "Ela pesava tão pouco."}); s.assertEqual(s.roda("refaz", "mae", "C15", "troca a frase"), 0)
+        s.assertEqual(len(dubles.pedidos(s.T / "codex")), n); s.assertEqual(len(s.chamadas("agnes")), 1); s.assertEqual(s.chamadas("monta")[-1], ["mae", "--motor", "agnes"]); s.assertIn("Ela pesava tão pouco.", (s.base / "mae/HISTORIA.md").read_text())
+
+    def test_refaz_movimento_no_magnific_cobra_so_o_clipe(s):
+        s.ate("ensaio"); s.roda("segue", "mae", "--gerador", "magnific", "--creditos", "99999"); s.roda("segue", "mae"); s.muda("C05", "movimento", movimento="She climbs slowly. Static camera.")
+        s.assertEqual(s.roda("refaz", "mae", "C05", "ela sobe rápido demais"), 4); s.assertIn("1 clipes no Magnific custam 550 créditos", s.tela); s.assertEqual(len([c for c in s.chamadas("magnific") if c[0] == "lote"]), 1)
+        s.assertEqual(s.roda("segue", "mae", "--creditos", "550"), 0, s.tela); s.assertEqual([c for c in s.chamadas("magnific") if c[0] == "sobe"][-1], ["sobe", "C05"])
+
+    def test_direto_a_ia_confere_e_refaz(s):
+        ruim, bom = {"vejo": "outra mulher", "aprova": False, "problema": "não é a Dora", "conserto": "say it is the same woman"}, {"vejo": "a Dora", "aprova": True}
+        s.respostas["olho-quadros-C02"] = [ruim, bom]; s.respostas["olho-quadros-C03"] = ruim; s.muda("C02", "desenho"); s.muda("C03", "desenho")
+        s.assertEqual(s.roda("novo", "a mãe que carregou o filho", "--nome", "mae", "--segundos", "93", "--direto", "--gerador", "agnes"), 0, s.tela)
+        s.assertEqual(s.perguntas.count("olho-quadros-C02"), 2); s.assertEqual(s.perguntas.count("olho-quadros-C03"), 3); s.assertEqual(s.perguntas.count("olho-quadros-C05"), 1)      # quem passou não é olhado de novo
+        t = (s.base / "mae/entrega/LEIA.md").read_text(); s.assertIn("C02 reprovado na conferência: não é a Dora", t); s.assertIn("C03 ficou assim depois de 2 nova(s) tentativa(s)", t)
+
+    def test_historia_para_no_meio_e_continua(s):
+        chamou = []
+        def cai(texto, pasta, nome, **k):
+            chamou.append(nome)
+            if nome.startswith("critica"): raise ia.Parou("o claude está sem cota até 03:00")
+            return s.ia(texto, pasta, nome)
+        with mock.patch.object(ia, "pergunta", cai): s.assertEqual(s.roda("novo", "a mãe que carregou o filho", "--nome", "mae", "--segundos", "93"), 3)
+        s.assertIn("sem cota até 03:00", s.tela); s.perguntas.clear(); s.assertEqual(s.roda("segue", "mae"), 0, s.tela); s.assertEqual(s.perguntas, ["critica-v1"]); s.assertEqual(s.estado()["etapa"], "historia")
+
+
+class Musica(unittest.TestCase):
+    def test_a_subida_cai_no_auge(s):
+        import musica
+        with tempfile.TemporaryDirectory() as T:
+            f = f"{T}/m.wav"; subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=300:d=140", "-af", "volume='if(between(t,80,100),0.8,0.05)':eval=frame", f], check=True)
+            r = musica.encaixa(f, 60, 35, 55); s.assertAlmostEqual(r["de"] + 35, 80, delta=1.5); s.assertGreater(r["sobe"], 10); r = musica.encaixa(f, 160, 90); s.assertEqual((r["de"], r["ini"]), (0, 20.0))
+
+
+if __name__ == "__main__": unittest.main()

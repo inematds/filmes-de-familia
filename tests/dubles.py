@@ -15,9 +15,10 @@ with open(reg, "a") as f: f.write(json.dumps({{"refs": [Path(sys.argv[i + 1]).na
 n = len(reg.read_text().splitlines()); fio = f"fio-{{os.getpid()}}"; print(json.dumps({{"type": "thread.started", "thread_id": fio}}))
 if n > int((P / "limite").read_text()):
     print(json.dumps({{"type": "error", "message": {aviso!r}}})); print(json.dumps({{"type": "turn.failed", "error": {{"message": {aviso!r}}}}})); sys.exit(1)
-import cv2, numpy as np
-G = Path(os.environ["CODEX_HOME"]) / "generated_images" / fio; G.mkdir(parents=True)
-cv2.imwrite(str(G / "a.png"), np.full((90, 160, 3), (n * 37) % 200 + 30, np.uint8)); print(json.dumps({{"type": "turn.completed"}}))
+import struct, zlib
+G = Path(os.environ["CODEX_HOME"]) / "generated_images" / fio; G.mkdir(parents=True); bloco = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+linha = b"\\0" + n.to_bytes(3, "big") * 160          # uma cor para cada pedido
+(G / "a.png").write_bytes(b"\\x89PNG\\r\\n\\x1a\\n" + bloco(b"IHDR", struct.pack(">IIBBBBB", 160, 90, 8, 2, 0, 0, 0)) + bloco(b"IDAT", zlib.compress(linha * 90)) + bloco(b"IEND", b"")); print(json.dumps({{"type": "turn.completed"}}))
 '''
 
 
