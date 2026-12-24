@@ -2,7 +2,7 @@
 """Acha o trecho da música em que a subida de volume cai no começo do auge do filme.
 uso: musica.py <musica.mp3> <segundos do filme> <segundo do auge> [segundo da última cena]
 Olha só o volume, de meio em meio segundo: baixo antes, alto no auge, recuo no último gesto. Não gasta nada.
-Em No Colo, o trecho escolhido de ouvido começa em 39,2 s da música; este programa acha 39,0."""
+Em No Colo, o trecho escolhido à mão começa em 39,2 s da música; este programa acha 39,0."""
 import subprocess, sys
 import numpy as np
 

@@ -31,7 +31,7 @@ A história não pode precisar de: carta, diário, bilhete, placa, calendário, 
 
 ## O que você entrega
 
-Pense nas primeiras ideias que qualquer um teria para este assunto e jogue fora. Depois escreva OITO, bem diferentes entre si: outra ferida, outras pessoas, outro lugar do país, outro gesto, outro jeito de terminar. Pelo menos três não podem terminar com "agora é o filho quem faz pelo pai". Em todas, o assunto dado tem de estar no centro: quem ouvir a história diz na hora que ela é sobre ele.
+Pense nas primeiras ideias que qualquer um teria para este assunto e jogue fora. Depois escreva OITO, bem diferentes entre si: outra ferida, outras pessoas, outro lugar do país, outro gesto, outro jeito de terminar. No máximo duas com mãe e no máximo duas com comida, prato ou mesa: é onde todo mundo pensa primeiro, e filme atrás de filme fica igual. Procure também pai, avô, irmãos, marido e mulher, vizinhos, colegas de serviço, amigos de uma vida. Pelo menos três não podem terminar com "agora é o filho quem faz pelo pai". Em todas, o assunto dado tem de estar no centro: quem ouvir a história diz na hora que ela é sobre ele.
 
 Responda só com este JSON:
 

@@ -70,11 +70,11 @@ de imagem do Codex acabou durante a construção. Agnes e Magnific foram testado
 - **O leitor também é uma IA.** Falta mostrar as histórias a gente de verdade.
 - **No Colo no formato do motor** gera os mesmos pedidos, o mesmo corte e o mesmo cartão. Montado pelo motor com os desenhos e clipes
   que já existiam, deu o mesmo arquivo, byte a byte.
-- **A música.** O programa que procura a subida achou 39,0 s em "With These Hands". O trecho escolhido de ouvido, em No Colo, começa
+- **A música.** O programa que procura a subida achou 39,0 s em "With These Hands". O trecho escolhido à mão, em No Colo, começa
   em 39,2 s.
 - **O olho da IA** viu os 19 desenhos de No Colo e mais seis trocados de propósito. Pegou os seis e aprovou 18 dos 19. No que reprovou
   havia um erro que ninguém tinha visto: a mãe devia olhar para o alto da escada, e a escada sobe atrás dela.
-- **Custo:** cota da assinatura do Claude, ou do Codex. Nada por fora.
+- **Custo:** cota da assinatura de quem escreve. Medimos com o Claude Code; escrever pelo Codex ainda não rodou de verdade.
 
 ## Créditos obrigatórios
 - 'Within Our Nature' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
