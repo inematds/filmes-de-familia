@@ -81,6 +81,28 @@ Subscription fees are excluded from these costs.
 - **It doesn’t guarantee a price or turnaround time.** Each generator has its own queue, usage limits, and pricing.
 - **It doesn’t handle usage rights.** Read each generator’s terms before publishing or selling your film.
 
+## What’s in the kit
+
+This kit helps you turn the story of someone who cared for you into an animated short, with the AI drawing and animating and you approving each step. Here’s what you get:
+
+**What you use to make the film**
+
+- **[Scripts for the three films](roteiro)**: includes profiles, scenes, and lines of text you can replace with your own, plus a program that turns them into task lists. Reveals the endings.
+- **[Illustrator](kit/imagem.py)**: asks Codex to draw reference portraits for each person, reference drawings for each place, and the first image of each scene. Skips anything that's already done.
+- **[Clips in Agnes](kit/agnes.py)**: sends each drawing with a prompt describing what should move, then downloads the clip. Each clip cost $0 on December 22, 2026.
+- **[Clips in Magnific](kit/magnific.py)**: checks the price in credits and uses Claude Code to request and download the paid clips when you tell it to generate them.
+- **[On-screen text and end card](kit/telas.py)**: adds the lines of text to the scenes and creates the end card. If a line won't fit on screen, it stops and lets you know.
+- **[Soundtrack](kit/som.py)**: mixes the music you chose with the sounds in each scene, balances the levels, and creates sounds like rain, ocean waves, and wind.
+- **[Film editor](kit/monta.py)**: puts the clips, on-screen text, and soundtrack together into the finished film. It also makes a preview with still drawings before you generate the clips.
+
+**What else is included**
+
+- **[Review tools](kit/folha.py)**: puts several frames from each clip into one image so you can review them. Other tools compile the drawings and measure the finished film.
+- **[Subtitles in another language](kit/legenda.py)**: creates a subtitle file timed to each line of on-screen text. English and Spanish translations of all three films are included.
+- **[Clip generator comparison](kit/compara.py)**: puts the Agnes and Magnific versions of the same scene side by side and measures sharpness and motion. Requires both finished clips.
+- **[Playbook](PLAYBOOK.en.md)**: walks you through making a film from an empty folder, with a three-scene example and a troubleshooting table.
+- **[Costs, timing, and errors (in Portuguese)](docs/DADOS.md)**: shows how much it cost, how long it took, and what went wrong, using data from December 22 and 23, 2026. Reveals the films' endings.
+
 ---
 
 ## Technical setup

@@ -103,6 +103,28 @@ As assinaturas ficam fora da conta.
 - **Não garante preço nem prazo.** Os geradores têm fila, cota e tabela própria.
 - **Não cuida dos direitos.** Leia os termos de cada gerador antes de publicar ou vender o seu filme.
 
+## O que vem no kit
+
+Este kit serve para transformar a história de quem cuidou de você num curta de animação, com a IA desenhando e animando e você aprovando cada etapa. Para isso, você recebe:
+
+**As peças que fazem o filme**
+
+- **[Roteiros dos três filmes](roteiro)**: traz fichas, cenas e frases para você trocar pelas suas, e um programa que as vira em listas de trabalho. Conta o final.
+- **[Desenhista](kit/imagem.py)**: pede ao Codex o retrato de cada pessoa e lugar e o desenho inicial de cada cena. Pula o que já está pronto.
+- **[Clipes no Agnes](kit/agnes.py)**: envia cada desenho com o pedido de movimento e baixa o clipe. Saiu a US$ 0 por clipe em 22/12/2026.
+- **[Clipes no Magnific](kit/magnific.py)**: consulta o preço em créditos e, quando você manda gerar, pede e baixa os clipes pagos, usando o Claude Code.
+- **[Frases e cartão final](kit/telas.py)**: escreve as frases sobre as cenas e cria o cartão do fim. Se uma frase não cabe na tela, para e avisa.
+- **[Trilha de som](kit/som.py)**: junta a música que você escolheu ao som das cenas, acerta os volumes e cria sons como chuva, mar e vento.
+- **[Montador](kit/monta.py)**: junta clipes, frases e trilha no filme pronto. Também faz um ensaio com os desenhos parados, antes dos clipes.
+
+**O que vem junto**
+
+- **[Conferência](kit/folha.py)**: reúne momentos de cada clipe numa imagem só, para você olhar. Outras peças juntam os desenhos e medem o filme pronto.
+- **[Legendas em outro idioma](kit/legenda.py)**: cria o arquivo de legenda no tempo de cada frase. As traduções dos três filmes, em inglês e espanhol, já vêm.
+- **[Comparador de geradores](kit/compara.py)**: põe a mesma cena do Agnes e do Magnific lado a lado e mede nitidez e movimento. Precisa dos dois clipes prontos.
+- **[Playbook](PLAYBOOK.md)**: ensina o caminho da pasta vazia ao filme, com um exemplo de três cenas e uma tabela do que fazer quando dá errado.
+- **[Custos e erros medidos](docs/DADOS.md)**: mostra quanto custou, quanto demorou e o que deu errado, com dados de 22 e 23/12/2026. Conta o final dos filmes.
+
 ---
 
 ## Instalação técnica
