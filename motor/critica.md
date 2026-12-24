@@ -18,7 +18,7 @@ Trava é o que faz a pessoa se perder, desacreditar ou lembrar que está vendo u
 6. **Cena solta.** Dá para tirar e nada muda.
 7. **Exagero.** Número que ninguém acredita, sacrifício de santo, coincidência, sol que abre na hora certa.
 8. **Conta de cabeça.** Dois números de anos, idades ou datas que obrigam a parar para calcular.
-9. **Frase falsa.** Descreve o que já se vê, explica o sentimento, dá lição, ou ninguém falaria assim em casa.
+9. **Frase falsa.** Explica o sentimento ou a história, dá lição, só repete a imagem sem acrescentar nada, ou ninguém falaria assim em casa. (Frase seca que faz reparar numa coisa que todo mundo já viu e ninguém comenta não é falsa: "Ela comia por último.")
 10. **Cartão de propaganda.** Se um banco, uma operadora ou um plano de saúde pudesse assinar, trava. Conselho, ordem e pergunta de campanha também. O bom cartão é uma frase que alguém da história diria em casa.
 11. **Final adivinhado** antes da metade, ou uma imagem que o entrega.
 12. **Auge que não se sustenta** sem frase, ou gesto da virada que não se reconhece como o gesto do começo.
@@ -40,7 +40,7 @@ Só agora leia os pedidos em inglês. Trava também é:
 {
  "recontou": "três frases",
  "perguntas": ["o que ficou sem resposta"],
- "melhor": "a cena ou a frase que não pode ser mexida, e por quê",
+ "melhor": ["as três coisas mais fortes do filme: a cena ou a frase, palavra por palavra, que não pode ser mexida"],
  "trava": [{"cena": "C05", "problema": "o que acontece com quem vê", "conserto": "a menor mudança que resolve; de preferência, o que tirar"}],
  "nota": 8.2
 }

@@ -106,7 +106,7 @@ class Filme:
         print("escrevendo a história: até três voltas, uns 4 minutos cada", flush=True)
         s.F, C = escrita.historia(s.E["assunto"], s.E["segundos"], s.P, avisa); s.E["leitor"] = {"nota": C["nota"], "parecer": escrita.parecer(C)}; s.mostra_historia()
 
-    def mostra_historia(s): s.F["nome"] = s.nome; s.grava(); (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, f"Nota {s.E['leitor']['nota']:g}".replace(".", ",") + f".\n\n{s.E['leitor']['parecer']}" if s.E.get("leitor") else None, escrita.outras(s.P, s.F)), encoding="utf-8")
+    def mostra_historia(s): s.F["nome"] = s.nome; s.grava(); (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, f"Nota {s.E['leitor']['nota']:g}".replace(".", ",") + f".\n\n{s.E['leitor']['parecer']}" if s.E.get("leitor") else None, escrita.outras(s.P)), encoding="utf-8")
 
     def desenha(s, tipo):
         s.prepara(); saiu = s.vencidos(s.desenhos(tipo)); falta = [i for i, arq, _ in s.desenhos(tipo) if not arq.exists()]
@@ -260,6 +260,7 @@ class Filme:
         g = s.E["gerador"]; onde = {"historia": "HISTORIA.md", "fichas": "ver/fichas.jpg", "quadros": "ver/quadros.jpg", "ensaio": f"montagem/{s.nome}-animatico.mp4", "clipes": f"{g}/ (os clipes) e ver/clipes.jpg", "filme": f"entrega/{s.nome}-{g}.mp4 e entrega/LEIA.md"}[e]
         if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nNota do leitor da IA: {s.E['leitor']['nota']:g}".replace(".", ",") if s.E.get("leitor") else ""))
         print(f"\nPronto: {e}. Olhe {s.P}/{onde}\n{OLHE[e]}\n")
+        if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'conte a ' + L[-1]['titulo'] + chr(34))}\n")
         if e != "filme": print(f"Está bom?   {comando('segue', s.nome)}" + (" --gerador agnes   (ou --gerador magnific, que mostra o preço antes)" if e == "ensaio" and not g else ""))
         print(f"Mudar algo? {comando('refaz', s.nome, 'historia' if e == 'historia' else 'c-…' if e == 'fichas' else 'C04', chr(34) + 'o que mudar' + chr(34))}")
 

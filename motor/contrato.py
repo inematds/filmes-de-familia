@@ -162,8 +162,8 @@ def _frase(i, q, tela, e):
 
 
 # ---------- para gente ler ----------
-def leitura(F, nota=None, outras=()):
-    """HISTORIA.md: as frases na ordem, cada cena em português e quem aparece."""
+def leitura(F, nota=None, ideias=()):
+    """HISTORIA.md: as frases na ordem, cada cena em português, quem aparece e as outras ideias do mesmo assunto."""
     C = F["cenas"]; linhas = [x["frase"]["texto"].replace("|", " ") for x in C if x.get("frase")]; m = credito(F["musica"].get("arquivo")); seg = lambda v: f"{v:g}".replace(".", ",")
     T = [f"# {F['titulo']}", "", f"**Assunto:** {F['assunto']}", "", f"**A história:** {F['resumo']}", "",
          f"**A cor:** {F['cor']['nome']}, {F['cor']['objeto_pt']}. **Duração:** {dura(F):.0f} segundos, {len(C)} cenas. Ninguém fala.", "",
@@ -173,5 +173,5 @@ def leitura(F, nota=None, outras=()):
          "## Quem e o que aparece", "", *[f"- {f['ve']}" for f in F["fichas"]], "",
          "## Música", "", (f"{m['titulo']}, de {m['autor']} ({m['licenca']}). " if m else "") + F["musica"].get("clima", "")]
     if nota: T += ["", "## O que o leitor da IA achou", "", nota]
-    if outras: T += ["", "## As outras histórias que ficaram de fora", "", "Prefere uma delas? Peça para trocar.", "", *[f"- **{a}.** {b}" for a, b in outras]]
+    if ideias: T += ["", "## As ideias que nasceram deste assunto", "", "Prefere outra? Diga o título e a história é escrita de novo.", "", *[f"- **{i['titulo']}.** {i['historia']}" for i in ideias]]
     return "\n".join(T) + "\n"

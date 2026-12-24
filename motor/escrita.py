@@ -50,12 +50,12 @@ def critica(F, pasta, nome="critica"):
 
 def parecer(C):
     """A crítica em texto, para a IA que reescreve e para gente ler."""
-    return "\n".join([f"Contou assim o que entendeu: {C.get('recontou', '')}", *[f"- Ficou sem saber: {x}" for x in C.get("perguntas") or []], f"- Não mexer: {C.get('melhor', '')}", *[f"- {x.get('cena', '')}: {x['problema']} Sugestão: {x.get('conserto', '')}" for x in C["trava"]]])
+    return "\n".join([f"Contou assim o que entendeu: {C.get('recontou', '')}", *[f"- Ficou sem saber: {x}" for x in C.get("perguntas") or []], *[f"- Não mexer: {x}" for x in ([C["melhor"]] if isinstance(C.get("melhor"), str) else C.get("melhor") or [])], *[f"- {x.get('cena', '')}: {x['problema']} Sugestão: {x.get('conserto', '')}" for x in C["trava"]]])
 
 
 def plateia(opcoes, pasta, nome, votos=3):
     """Quem escolhe não é quem escreveu: cada voto é um processo novo, que vê as opções em outra ordem.
-    Devolve {"ordem": índices, do melhor ao pior, "porque", "cuidado"}. No empate, vale a que veio por último na lista."""
+    Devolve {"ordem": índices, do melhor ao pior, "porque", "cuidado"}. No empate, vale a que veio primeiro na lista."""
     n = len(opcoes); L = "ABCDEFGHIJ"[:n]
     def voto(k):
         fila = [(i + k) % n for i in range(n)]; fila = fila[::-1] if k % 2 else fila
@@ -63,7 +63,7 @@ def plateia(opcoes, pasta, nome, votos=3):
                           lambda o: [] if sorted(str(x).strip().upper()[:1] for x in o.get("ordem") or []) == list(L) else [f"ordem tem de trazer todas as letras, uma vez cada: {' '.join(L)}"], avisa=lambda *_: None)
         return [fila[L.index(str(x).strip().upper()[0])] for x in o["ordem"]], o
     with ThreadPoolExecutor(4) as ex: R = list(ex.map(voto, range(votos)))
-    pontos = [sum(n - r.index(i) for r, _ in R) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], -i)); dela = next((o for r, o in R if r[0] == ordem[0]), R[0][1])
+    pontos = [sum(n - r.index(i) for r, _ in R) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], i)); dela = next((o for r, o in R if r[0] == ordem[0]), R[0][1])
     return {"ordem": ordem, "pontos": pontos, "porque": dela.get("porque"), "cuidado": dela.get("cuidado")}
 
 
@@ -100,15 +100,15 @@ Você já escreveu este filme, que está abaixo. Um leitor frio, que só viu as 
 
 {parecer}
 
-Escreva a versão seguinte do filme inteiro. Ela tem de ser mais simples que esta, nunca mais complicada: conserto que acrescenta objeto, pessoa, lugar, regra ou frase é quase sempre errado. Tire, junte, mostre com mais clareza. As sugestões são só sugestões. Se ele contou uma história diferente da sua, o erro está nas cenas. O que funciona fica como está. Responda com o JSON COMPLETO.
+Escreva a versão seguinte do filme inteiro. Ela tem de ser mais simples que esta, nunca mais complicada: conserto que acrescenta objeto, pessoa, lugar, regra ou frase é quase sempre errado. Tire, junte, mostre com mais clareza. As sugestões são só sugestões. Se ele contou uma história diferente da sua, o erro está nas cenas. O que ele marcou como "não mexer" fica igual, palavra por palavra. Responda com o JSON COMPLETO.
 
 {filme}
 """
 
 
-def outras(pasta, F):
-    """As histórias que ficaram de fora, para o dono poder trocar: [(título, resumo)]."""
-    L = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((Path(pasta) / "versoes").glob("h[0-9].json"))]; return [(x["titulo"], x["resumo"]) for x in L if x["resumo"] != F.get("resumo") and x["titulo"] != F.get("titulo")]
+def outras(pasta):
+    """As ideias deste assunto, para o dono poder trocar. Lista vazia se a história não nasceu de ideias."""
+    f = Path(pasta) / "versoes/ideias.json"; return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
 def reescreve(F, pedido_dono, segundos, pasta, avisa=print):
@@ -124,7 +124,7 @@ Você já escreveu este filme, que está abaixo. O dono do filme leu e pediu:
 Escreva o filme de novo, com esse pedido atendido por inteiro. O que ele não criticou e ainda serve fica como está. Responda com o JSON COMPLETO.
 
 {json.dumps({k: v for k, v in F.items() if k != "nome"}, ensure_ascii=False)}
-""" + "".join(f"\nOutra história que ficou de fora, caso ele a tenha escolhido (aí conte esta, inteira): {a}. {b}\n" for a, b in outras(pasta, F))
+""" + "".join(f"\n{x}" for x in (["As ideias que nasceram deste assunto. Se ele escolheu uma delas, conte essa, inteira, no lugar da atual:\n"] + [conta(i) + "\n" for i in outras(pasta)] if outras(pasta) else []))
     N = ia.json_da_ia(texto, pasta, f"historia-dono{n}", lambda F2: contrato.valida(arruma(F2, F["assunto"]), segundos), avisa=avisa); return N, critica(N, pasta, f"critica-dono{n}")
 
 
