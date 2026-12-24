@@ -48,22 +48,27 @@ def critica(F, pasta, nome="critica"):
     return ia.json_da_ia((AQUI / "critica.md").read_text(encoding="utf-8") + "\n" + tela(F), pasta, nome, confere, avisa=lambda *_: None)
 
 
+def leitor(C): return {"nota": C["nota"], "contou": C.get("recontou", ""), "parecer": parecer(C)}
+
+
 def parecer(C):
     """A crítica em texto, para a IA que reescreve e para gente ler."""
     return "\n".join([f"Contou assim o que entendeu: {C.get('recontou', '')}", *[f"- Ficou sem saber: {x}" for x in C.get("perguntas") or []], *[f"- Não mexer: {x}" for x in ([C["melhor"]] if isinstance(C.get("melhor"), str) else C.get("melhor") or [])], *[f"- {x.get('cena', '')}: {x['problema']} Sugestão: {x.get('conserto', '')}" for x in C["trava"]]])
 
 
-def plateia(assunto, opcoes, pasta, nome, votos=3):
+def plateia(assunto, opcoes, pasta, nome, votos=3, pares=False):
     """Quem escolhe não é quem escreveu: cada voto é um processo novo, que sabe o assunto pedido e vê as opções em outra ordem.
-    Devolve {"ordem": índices, do melhor ao pior, "porque", "cuidado"}. No empate, vale a que veio primeiro na lista."""
-    n = len(opcoes); L = "ABCDEFGHIJ"[:n]
+    Com `pares`, compara de duas em duas, `votos` vezes cada par: decide melhor entre histórias inteiras. Devolve {"ordem": índices,
+    do melhor ao pior, "pontos", "porque", "cuidado"}. No empate, vale a que veio primeiro na lista."""
+    n = len(opcoes)
+    if pares: filas = [[a, b] if k % 2 == 0 else [b, a] for a in range(n) for b in range(a + 1, n) for k in range(votos)]          # cada par, nas duas ordens
+    else: filas = [[(i + k * max(1, n // votos)) % n for i in range(n)] for k in range(votos)]          # cada voto começa por outra: ninguém ganha por vir primeiro
     def voto(k):
-        fila = [(i + k * max(1, n // votos)) % n for i in range(n)]              # cada voto começa por outra: ninguém ganha por vir primeiro
-        o = ia.json_da_ia((AQUI / "plateia.md").read_text(encoding="utf-8") + f"\n{assunto}\n\n# As opções\n\n" + "\n\n".join(f"## Opção {L[p]}\n\n{opcoes[i]}" for p, i in enumerate(fila)), pasta, f"plateia-{nome}-{k + 1}",
+        fila = filas[k]; L = "ABCDEFGHIJ"[:len(fila)]; o = ia.json_da_ia((AQUI / "plateia.md").read_text(encoding="utf-8") + f"\n{assunto}\n\n# As opções\n\n" + "\n\n".join(f"## Opção {L[p]}\n\n{opcoes[i]}" for p, i in enumerate(fila)), pasta, f"plateia-{nome}-{k + 1}",
                           lambda o: [] if sorted(str(x).strip().upper()[:1] for x in o.get("ordem") or []) == list(L) else [f"ordem tem de trazer todas as letras, uma vez cada: {' '.join(L)}"], avisa=lambda *_: None)
         return [fila[L.index(str(x).strip().upper()[0])] for x in o["ordem"]], o
-    with ThreadPoolExecutor(4) as ex: R = list(ex.map(voto, range(votos)))
-    pontos = [sum(n - r.index(i) for r, _ in R) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], i)); dela = next((o for r, o in R if r[0] == ordem[0]), {})          # a razão de quem votou na vencedora
+    with ThreadPoolExecutor(6) as ex: R = list(ex.map(voto, range(len(filas))))
+    pontos = [sum(len(r) - 1 - r.index(i) for r, _ in R if i in r) for i in range(n)]; ordem = sorted(range(n), key=lambda i: (-pontos[i], i)); dela = next((o for r, o in R if r[0] == ordem[0]), {})          # a razão de quem votou na vencedora
     return {"ordem": ordem, "pontos": pontos, "porque": dela.get("porque"), "cuidado": dela.get("cuidado")}
 
 
@@ -94,12 +99,12 @@ def historia(assunto, segundos, pasta, avisa=print):
     I = guardado("ideias", ideias); O = guardado("ideias-ordem", lambda: plateia(assunto, [conta(i) for i in I], pasta, "ideias"))["ordem"][:TENTA]
     avisa(f"  {len(I)} ideias; a plateia ficou com {', '.join(I[i]['titulo'] for i in O)}. Escrevendo as {len(O)}")
     with ThreadPoolExecutor(TENTA) as ex: H = list(ex.map(lambda n: guardado(f"h{n}", lambda: ia.json_da_ia(pedido(assunto, segundos, I[O[n - 1]]), pasta, f"historia-h{n}", certo, avisa=avisa)), range(1, len(O) + 1)))
-    D = guardado("h-ordem", lambda: plateia(assunto, [tela(F, False) for F in H], pasta, "historias")); F = H[D["ordem"][0]]; C = guardado("critica-1", lambda: critica(F, pasta, "critica-1"))
+    D = guardado("h-ordem", lambda: plateia(assunto, [tela(F, False) for F in H], pasta, "historias", 2, pares=True)); F = H[D["ordem"][0]]; C = guardado("critica-1", lambda: critica(F, pasta, "critica-1"))
     avisa(f"  a plateia escolheu {F['titulo']}" + (f": {D['porque']}" if D["porque"] else ""))
     for v in range(2, VOLTAS + 1):
         if C["nota"] >= PASSA and not C["trava"]: break
         N = guardado(f"v{v}", lambda: ia.json_da_ia(pedido(assunto, segundos) + REESCREVA.format(nota=C["nota"], parecer=parecer(C), filme=json.dumps(F, ensure_ascii=False)), pasta, f"historia-v{v}", certo, avisa=avisa))
-        venceu = guardado(f"v{v}-ordem", lambda: plateia(assunto, [tela(F, False), tela(N, False)], pasta, f"v{v}", 4))["ordem"][0] == 1
+        venceu = guardado(f"v{v}-ordem", lambda: plateia(assunto, [tela(F, False), tela(N, False)], pasta, f"v{v}", 4, pares=True))["ordem"][0] == 1
         avisa(f"  volta {v}: {len(C['trava'])} coisa(s) a consertar, e a plateia preferiu a versão {'nova' if venceu else 'antiga'}")
         if not venceu: break
         F, C = N, guardado(f"critica-{v}", lambda: critica(N, pasta, f"critica-{v}"))

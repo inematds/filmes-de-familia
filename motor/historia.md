@@ -32,7 +32,8 @@ A história não pode precisar de carta, diário, bilhete, placa, calendário, t
 
 - **Quem conta aparece logo.** Até a segunda cena, quem vê já sabe quem está contando e quem é a pessoa da tela.
 - Cada cena traz uma informação nova. Se dá para tirar a cena e nada muda, tire.
-- Faça o tempo passar repetindo o enquadramento com outra idade ou outra estação. A idade de cada um tem de estar na imagem.
+- **O tempo anda em linha reta.** Conte na ordem em que aconteceu. Se o filme abre no presente, volta ao passado uma vez só. É onde mais gente se perde: em cada cena, quem vê sabe na hora se é o mesmo dia, outro dia ou outra época.
+- Faça o tempo passar repetindo o enquadramento com outra idade ou outra estação. No mesmo dia, a luz anda: manhã, tarde, noite. A idade de cada um tem de estar na imagem.
 - Um número de anos no filme inteiro, no máximo. Dois obrigam a fazer conta, e quem faz conta não se emociona.
 - O espectador pode saber mais que o personagem. Nunca menos que o necessário.
 

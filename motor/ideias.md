@@ -11,6 +11,7 @@ Alguém pediu um filme sobre este assunto e vai dizer "é isso" ou "não foi iss
 - **A ferida é a do assunto.** Pergunte o que dói NELE, e não o que dói na vida em geral. Na casa vendida, dói deixar a casa. Uma briga de irmãos que acontece por acaso naquela casa já é outro filme.
 - **A pergunta do vizinho.** "É um filme sobre o quê?" Quem viu responde com o assunto, quase com as mesmas palavras. Se responderia "sobre um pai que passava fome" ou "sobre uma filha com vergonha", o filme é sobre outra coisa.
 - **Do começo ao fim.** O assunto está na primeira cena, na virada e na última frase. Se é um dia ("o primeiro dia de…"), a história acontece nesse dia, e o passado só aparece para explicá-lo. Se é um bicho, uma casa ou um objeto, ele está em quase todas as cenas e a história não existe sem ele: não é enfeite nem testemunha.
+- **Fiel, mas não mansa.** Ser sobre o assunto não é ser só carinho. Procure, dentro dele, a dívida: a espera que ninguém viu, o trabalho que ninguém agradeceu, a pressa que machucou, o tempo que era curto e a gente não sabia. História que termina só em ternura e alívio passa depressa.
 
 ## O que a história tem
 

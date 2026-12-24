@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest import mock
 import dubles
 from dubles import RAIZ
-import filme, ia
+import escrita, filme, ia
 
 EXEMPLO = json.loads((RAIZ / "motor/exemplo.json").read_text(encoding="utf-8"))
 ANOTA = '''import json, os, sys
@@ -64,7 +64,7 @@ class Motor(unittest.TestCase):
         for e in filme.ETAPAS[1:filme.ETAPAS.index(etapa) + 1]: s.assertEqual(s.roda("segue", "mae", *(["--gerador", "agnes"] if e in ("clipes", "filme") else [])), 0, s.tela)
 
     def test_uma_etapa_por_vez(s):
-        s.ate("historia"); s.assertIn("Minha mãe queria ver o mar", s.tela); s.assertIn("segue mae", s.tela); s.assertTrue((s.base / "mae/HISTORIA.md").exists()); s.assertFalse((s.base / "mae/quadros").exists())
+        s.ate("historia"); s.assertIn("Minha mãe queria ver o mar", s.tela); s.assertIn("contou assim: a mãe e o filho", s.tela); s.assertIn("Nota: 9. Ela é severa", (s.base / "mae/HISTORIA.md").read_text()); s.assertIn("segue mae", s.tela); s.assertTrue((s.base / "mae/HISTORIA.md").exists()); s.assertFalse((s.base / "mae/quadros").exists())
         with s.assertRaises(SystemExit): s.roda("novo", "a mãe que carregou o filho", "--nome", "mae")
         s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(len(dubles.pedidos(s.T / "codex")), 7); s.assertEqual(s.estado()["etapa"], "fichas")
         s.assertEqual(s.roda("segue", "mae"), 0); s.assertEqual(len(dubles.pedidos(s.T / "codex")), 26); s.assertTrue((s.base / "mae/ver/quadros.jpg").exists())
@@ -157,6 +157,14 @@ class Motor(unittest.TestCase):
         with mock.patch.object(ia, "pergunta", ia_): s.assertEqual(s.roda("novo", "o pai pescador", "--segundos", "93"), 0, s.tela)
         s.assertIn("- O Fio Vermelho: vermelho", vistos["ideias"]); s.assertEqual(vistos["ideias"].count("- No Colo: amarelo, a mantinha"), 2)          # o do repositório e o que acabou de ser feito nesta pasta
         votos = [t for n, t in vistos.items() if n.startswith("plateia-")]; s.assertGreaterEqual(len(votos), 6); s.assertTrue(all("# O assunto que você pediu\n\no pai pescador\n" in t for t in votos))          # quem escolhe sabe o que foi pedido
+
+    def test_plateia_aos_pares(s):
+        """Cada par é visto nas duas ordens; quem gosta da segunda história a escolhe, venha ela primeiro ou depois."""
+        vistos = []
+        def voto(texto, pasta, nome, **k):
+            op = re.findall(r"^## Opção (\w)\n\n(.+)$", texto, re.M); vistos.append(tuple(x for _, x in op)); op.sort(key=lambda x: ["a boa", "a média", "a fraca"].index(x[1])); return json.dumps({"ordem": [l for l, _ in op], "porque": "gostei de " + op[0][1]})
+        with mock.patch.object(ia, "pergunta", voto): D = escrita.plateia("um assunto", ["a fraca", "a boa", "a média"], s.T, "x", 2, pares=True)
+        s.assertEqual((D["ordem"], D["pontos"], D["porque"]), ([1, 2, 0], [0, 4, 2], "gostei de a boa")); s.assertEqual(len(vistos), 6); s.assertEqual(len(set(vistos)), 6)
 
     def test_reescrita_so_fica_se_ganhar(s):
         trava = {"recontou": "r", "perguntas": [], "melhor": ["C19"], "trava": [{"cena": "C05", "problema": "cena solta", "conserto": "tirar"}], "nota": 7.9}; nova = {**{k: v for k, v in EXEMPLO.items() if k not in ("nome", "assunto")}, "titulo": "Outro"}

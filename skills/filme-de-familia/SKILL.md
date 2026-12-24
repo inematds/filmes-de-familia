@@ -13,7 +13,7 @@ O filme é mudo: imagem, poucas frases na tela e música. Quem pediu decide; o m
 
 | Etapa | Comando | O que mostrar à pessoa |
 |---|---|---|
-| História | `python3 motor/filme.py novo "<assunto>"` | O `HISTORIA.md` inteiro, em texto, na conversa: resumo, frases na ordem, cena por cena, nota do leitor. Depois, os títulos das outras ideias |
+| História | `python3 motor/filme.py novo "<assunto>"` | O `HISTORIA.md` inteiro, em texto, na conversa: resumo, frases na ordem, cena por cena e o que o leitor da IA entendeu. Depois, os títulos das outras ideias |
 | Fichas | `python3 motor/filme.py segue <nome>` | A imagem `ver/fichas.jpg` |
 | Desenhos | `python3 motor/filme.py segue <nome>` | A imagem `ver/quadros.jpg` |
 | Ensaio | `python3 motor/filme.py segue <nome>` | O vídeo com os desenhos parados, já com frases e música |

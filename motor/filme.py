@@ -116,9 +116,12 @@ class Filme:
     def historia(s, **_):
         def avisa(t): print(t, flush=True)
         print("escrevendo a história: oito ideias, três escritas, uma escolhida, criticada e reescrita. Leva uns 10 minutos", flush=True)
-        s.F, C = escrita.historia(s.E["assunto"], s.E["segundos"], s.P, avisa); s.E["leitor"] = {"nota": C["nota"], "parecer": escrita.parecer(C)}; s.mostra_historia()
+        s.F, C = escrita.historia(s.E["assunto"], s.E["segundos"], s.P, avisa); s.E["leitor"] = escrita.leitor(C); s.mostra_historia()
 
-    def mostra_historia(s): s.F["nome"] = s.nome; s.grava(); (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, f"Nota {s.E['leitor']['nota']:g}".replace(".", ",") + f".\n\n{s.E['leitor']['parecer']}" if s.E.get("leitor") else None, escrita.outras(s.P)), encoding="utf-8")
+    def mostra_historia(s):
+        l = s.E.get("leitor"); nota = f"{l['nota']:g}".replace(".", ",") if l else ""; s.F["nome"] = s.nome; s.grava()
+        achou = f"{l['parecer']}\n\nNota: {nota}. Ela é severa de propósito: com um problema sério, não passa de 8." if l else None
+        (s.P / "HISTORIA.md").write_text(contrato.leitura(s.F, achou, escrita.outras(s.P)), encoding="utf-8")
 
     def desenha(s, tipo):
         s.prepara(); saiu = s.vencidos(s.desenhos(tipo)); falta = [i for i, arq, _ in s.desenhos(tipo) if not arq.exists()]
@@ -264,7 +267,7 @@ class Filme:
         s.E["gasto_agora"] = 0; tinha = s.E["etapa"]
         if alvo == "historia":
             print("reescrevendo a história", flush=True); velho = json.loads(json.dumps(s.F)); s.F, C = escrita.reescreve(s.F, pedido, s.E["segundos"], s.P); poe(s.P / "antigo" / f"{time.strftime('%m%d-%H%M%S')}-filme.json", velho)
-            s.E.update(etapa="historia", fazendo=None, leitor={"nota": C["nota"], "parecer": escrita.parecer(C)}); s.mostra_historia(); return s.mostra("historia")
+            s.E.update(etapa="historia", fazendo=None, leitor=escrita.leitor(C)); s.mostra_historia(); return s.mostra("historia")
         if alvo not in [x["id"] for x in s.F["cenas"] + s.F["fichas"]]: raise SystemExit(f"não conheço {alvo}: use o código de uma cena (C04), de uma ficha ({s.F['fichas'][0]['id']}) ou historia")
         print(f"mudando o pedido de {alvo}", flush=True); que = s.muda(alvo, pedido); s.E["errado"].append(f"{agora()} · {alvo} refeito ({que}): {pedido}"); s.mostra_historia(); e = s.pendente()
         if e: s.faz(e, **k); return s.mostra(e)
@@ -273,7 +276,7 @@ class Filme:
     # ---------- dizer onde está ----------
     def mostra(s, e):
         g = s.E["gerador"]; onde = {"historia": "HISTORIA.md", "fichas": "ver/fichas.jpg", "quadros": "ver/quadros.jpg", "ensaio": f"montagem/{s.nome}-animatico.mp4", "clipes": f"{g}/ (os clipes) e ver/clipes.jpg", "filme": f"entrega/{s.nome}-{g}.mp4 e entrega/LEIA.md"}[e]
-        if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nNota do leitor da IA: {s.E['leitor']['nota']:g}".replace(".", ",") if s.E.get("leitor") else ""))
+        if e == "historia": print("\n" + "\n".join([s.F["titulo"].upper(), "", s.F["resumo"], ""] + [f"  {c['id']}  {c['frase']['texto'].replace('|', ' ')}" for c in s.F["cenas"] if c.get("frase")] + [f"  fim  {' '.join(s.F['cartao']['linhas'])}"]) + (f"\n\nQuem leu sem saber de nada contou assim: {conta}" if (conta := (s.E.get("leitor") or {}).get("contou")) else ""))
         print(f"\nPronto: {e}. Olhe {s.P}/{onde}\n{OLHE[e]}\n")
         if e == "historia" and len(L := escrita.outras(s.P)) > 1: print(f"Prefere outra ideia? São {len(L)}, contadas no fim do HISTORIA.md: {', '.join(i['titulo'] for i in L)}.\nPara trocar: {comando('refaz', s.nome, 'historia', chr(34) + 'quero esta: ' + L[-1]['titulo'] + chr(34))}\n")
         if e in ("fichas", "quadros", "clipes"): print(f"Segunda opinião, da IA: {comando('olha', s.nome)}")
