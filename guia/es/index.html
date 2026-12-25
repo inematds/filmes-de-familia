@@ -418,7 +418,7 @@
 .grupo{margin:58px 0 0;padding-top:26px;border-top:1px solid var(--line);font-size:1.5rem;font-weight:800;text-wrap:balance}
 #filmes .sub+.grupo{margin-top:34px;padding-top:0;border-top:0}.grupo+.sub{margin-top:10px}
 .cine-f h4{margin:0;font:800 1.35rem/1.25 Sora,sans-serif}
-@media (min-width:1101px){.cine.quatro{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.quatro .cine-f h4{font-size:1.18rem}.quatro .toca{min-height:40px;padding:.4em .9em .4em .7em;font-size:.84rem;left:8px;bottom:8px}.quatro .toca svg{width:18px;height:18px}}
+@media (min-width:1101px){.cine.quatro{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.quatro .cine-f h4{font-size:1.18rem}.quatro .toca{min-height:40px;padding:.4em .9em .4em .7em;font-size:.84rem;left:8px;bottom:8px}.quatro .toca svg{width:18px;height:18px}.quatro .versoes{gap:6px;flex-wrap:nowrap}.quatro .versoes button{padding:.4em .7em;font-size:.86rem}}
 @media (min-width:901px) and (max-width:1100px){.cine.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fmts{margin-top:30px}
 .fmt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 34px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
@@ -477,7 +477,7 @@
 <section id="filmes"><div class="wrap">
 <p class="kicker">Mira ahora</p>
 <h2>Trece historias, en dieciocho versiones</h2>
-<p class="sub">Todas con sonido y sin diálogos. Donde haya dos versiones, cambia a mitad de la película: sigue desde el mismo segundo. Codex, la IA que viene en ChatGPT, dibuja. Magnific y Agnes son servicios de IA que les dan movimiento a los dibujos. Los muñecos están hechos en código por Claude, otra IA, sin generador de video. Lo que cambia está explicado en <a href="#formatos">Los formatos</a>.</p>
+<p class="sub">Todas con sonido y sin diálogos. Donde haya dos versiones, cambia a mitad de la película: sigue desde el mismo segundo. Codex, la IA que viene en ChatGPT, dibuja. Magnific y Agnes son servicios de IA que les dan movimiento a los dibujos; en tres películas, Agnes también dibujó. Los muñecos los hace en código Claude, otra IA, sin generador de video. Lo que cambia está explicado en <a href="#formatos">Los formatos</a>.</p>
 <h3 class="grupo">Las tres primeras: la abuela, la madre y el padre</h3>
 <div class="cine">
 <article class="cine-f fio">
@@ -485,14 +485,14 @@
 <figcaption>Dibujos de Codex, clips de Magnific.</figcaption></figure>
 <p class="num">la abuela</p>
 <h4>O Fio Vermelho (El hilo rojo)</h4>
-<p class="gancho">La abuela olvidó el nombre de su nieta. La nieta no se rinde con ella.</p>
+<p class="gancho">La abuela olvidó el nombre de su nieta. La nieta no se da por vencida con ella.</p>
 </article>
 <article class="cine-f colo">
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-colo.jpg" src="../assets/filme-colo-magnific.mp4" width="854" height="480" aria-label="No Colo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 93 s</button></div>
 <figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="magnific" aria-pressed="true">Magnific</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes, a US$ 0</button></span></figcaption></figure>
 <p class="num">la madre</p>
 <h4>No Colo (En brazos)</h4>
-<p class="gancho">Ella solo quería ver el mar una vez más. Había una escalera en el camino.</p>
+<p class="gancho">Solo quería ver el mar una vez más. Había una escalera en el camino.</p>
 </article>
 <article class="cine-f ligo">
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-ligo.jpg" src="../assets/filme-ligo-magnific.mp4" width="854" height="480" aria-label="Depois Eu Ligo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 96 s</button></div>
@@ -637,7 +637,7 @@
 <ul class="lista sim">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Crea ocho ideas</strong><span>y no elige ninguna que se salga del tema.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Escribe tres completas</strong><span>y lectores de IA, que no escribieron ninguna, eligen una.</span></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Te la muestra y espera</strong><span>junto con las ocho ideas. Cambiar una frase o cambiar de historia, aquí, solo gastal cupo de la suscripción.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Te la muestra y espera</strong><span>junto con las ocho ideas. Cambiar una frase o cambiar de historia, aquí, solo gasta el cupo de la suscripción.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -873,7 +873,7 @@
 <div><p class="num">Formato 1</p>
 <h3>Codex dibuja, Magnific anima</h3>
 <p>Codex hace un dibujo fijo para cada escena. Magnific, un servicio que se paga con créditos, convierte cada dibujo en un clip de pocos segundos.</p>
-<p class="quando"><b>Elígelo cuando</b> la imagen importa más que el gasto. Son los clips más nítidos: hasta 2560 × 1440 puntos, el doble que Agnes en ancho y en alto.</p>
+<p class="quando"><b>Elígelo cuando</b> la imagen importa más que el gasto. Son los clips más nítidos: hasta 2560 × 1440 píxeles, el doble que Agnes en ancho y en alto.</p>
 <p class="mut"><b>Películas:</b> O Fio Vermelho (El hilo rojo), No Colo (En brazos) y Depois Eu Ligo (Después lo llamo).<br><b>Gasto:</b> de 11.990 a 25.200 créditos de Magnific por película.</p></div>
 </article>
 <article class="fmt">
@@ -881,7 +881,7 @@
 <div><p class="num">Formato 2</p>
 <h3>Codex dibuja, Agnes anima</h3>
 <p>Son los mismos dibujos del formato 1, con el movimiento hecho por Agnes.</p>
-<p class="quando"><b>Elígelo cuando</b> quieres gastar poco y aceptas esperar. Agnes tiene un límite por día, y los clips tienen 1280 × 720 puntos.</p>
+<p class="quando"><b>Elígelo cuando</b> quieres gastar poco y aceptas esperar. Agnes tiene un límite por día, y los clips tienen 1280 × 720 píxeles.</p>
 <p class="mut"><b>Películas:</b> No Colo y Depois Eu Ligo, en la segunda versión.<br><b>Gasto:</b> US$ 0 por clip en Agnes.</p></div>
 </article>
 <article class="fmt">
@@ -889,7 +889,7 @@
 <div><p class="num">Formato 3</p>
 <h3>Agnes dibuja, Magnific anima</h3>
 <p>El cupo de dibujos de Codex, el límite de uso de la suscripción, se había acabado. Agnes dibujó en su lugar, y Magnific dio el movimiento.</p>
-<p class="quando"><b>Elígelo cuando</b> Codex se quedó sin cupo, o no tienes el ChatGPT de pago, y quieres el clip de Magnific.</p>
+<p class="quando"><b>Elígelo cuando</b> Codex se quedó sin cupo y quieres el clip de Magnific.</p>
 <p class="mut"><b>Películas:</b> O Coração do Alemão (El corazón del Alemán), de 90 segundos.<br><b>Gasto:</b> 11.330 créditos de Magnific.</p></div>
 </article>
 <article class="fmt">
@@ -897,8 +897,8 @@
 <div><p class="num">Formato 4</p>
 <h3>Agnes lo hace todo</h3>
 <p>El dibujo y el movimiento salen del mismo servicio. En el primer intento, el farol apareció en todos los retratos y nadie envejecía. Rehicimos los retratos, uno por cada edad.</p>
-<p class="quando"><b>Elígelo cuando</b> el dinero es poco y sobra tiempo para rehacer.</p>
-<p class="mut"><b>Películas:</b> Falta Uma (Falta una) y O Primeiro Pão (El primer pan), en la segunda versión.<br><b>Gasto:</b> US$ 0 por dibujo y por clip, con un límite por día. La música de estas dos se hizo en Suno y costó 12 créditos de Kie, el servicio que da acceso a él. Con música ya hecha y libre, ese gasto no existe.</p></div>
+<p class="quando"><b>Elígelo cuando</b> hay poco dinero y sobra tiempo para rehacer.</p>
+<p class="mut"><b>Películas:</b> Falta Uma (Falta una) y O Primeiro Pão (El primer pan), en la segunda versión.<br><b>Gasto:</b> US$ 0 por dibujo y por clip, con un límite por día. La música se hizo en Suno y costó 12 créditos por historia en Kie, el servicio que da acceso a él. Con música ya hecha y libre, ese gasto no existe.</p></div>
 </article>
 <article class="fmt">
 <img src="../assets/formato-5.jpg" width="760" height="428" loading="lazy" alt="Muñeco de fieltro del mecánico, de overol azul, limpiándose las manos con un trapo naranja">
@@ -906,10 +906,10 @@
 <h3>Muñecos en código, hechos por Claude</h3>
 <p>Ningún generador de imagen ni de video. Claude escribe en código cada muñeco de fieltro, cada escenario y cada gesto. Blender, un programa gratuito de animación 3D, dibuja la película en la computadora.</p>
 <p class="quando"><b>Elígelo cuando</b> quieres el mismo personaje de principio a fin y poder arreglar un gesto sin cambiar lo demás. A cambio, los muñecos son sencillos, y el código de este formato todavía no está en el kit.</p>
-<p class="mut"><b>Películas:</b> la versión larga de O Coração do Alemão, las cuatro de la escalera, las tres del futuro y la primera versión de Falta Uma y de O Primeiro Pão.<br><b>Gasto:</b> cupo de la suscripción de Claude. Una película de 20 escenas tardó unos 25 minutos en dibujarse y montarse, en una computadora con tarjeta de video. En Falta Uma y O Primeiro Pão, además los 12 créditos de la música.</p></div>
+<p class="mut"><b>Películas:</b> la versión larga de O Coração do Alemão, las cuatro de la escalera, las tres del futuro y la primera versión de Falta Uma y de O Primeiro Pão.<br><b>Gasto:</b> cupo de la suscripción de Claude. Una película de 20 escenas tardó unos 25 minutos en dibujarse y montarse, en una computadora con tarjeta de video. En Falta Uma y O Primeiro Pão, se suman los 12 créditos de la música.</p></div>
 </article>
 </div>
-<p class="mut credito">Los formatos 1 a 4 usan las piezas de este kit. El precio del crédito de Magnific cambia según tu plan: revísalo en la <a href="https://www.magnific.com/pricing" target="_blank" rel="noopener">página de precios</a>.</p>
+<p class="mut credito">Los formatos 1 a 4 usan las piezas de este kit. El precio del crédito cambia según tu plan: revísalo en la <a href="https://www.magnific.com/pricing" target="_blank" rel="noopener">página de precios de Magnific</a>.</p>
 <h3 class="grupo">La misma escena, en dos formatos</h3>
 <div class="pares">
 <figure class="par"><div class="par-v"><video controls loop muted playsinline poster="../assets/cmp-F1.jpg" preload="none" src="../assets/cmp-F1.mp4"></video><video class="so-cel" controls loop muted playsinline poster="../assets/cmp-F1.jpg" preload="none" src="../assets/cmp-F1.mp4"></video><button hidden type="button"><span class="p">Pausar</span><span class="t">Reproducir</span></button></div>
@@ -935,7 +935,7 @@
 <p class="mut credito">Medido del 22 al 25/12/2026, en nuestras películas.</p>
 <h3 class="grupo">Y tres tipos de historia</h3>
 <div class="tres-c">
-<div class="bloco"><h4>Recuerdo de familia</h4><p class="mut">Quien cuenta es el hijo o el nieto, con pocas frases, y un objeto lleva el sentimiento: la lana, el farol, la tela naranja. Son seis historias.</p></div>
+<div class="bloco"><h4>Recuerdo de familia</h4><p class="mut">Quien cuenta es el hijo o el nieto, con pocas frases, y un objeto lleva el sentimiento: la lana, el farol, el trapo naranja. Son seis historias.</p></div>
 <div class="bloco"><h4>Clase en forma de historia</h4><p class="mut">Una persona con un problema de trabajo aprende una cosa por película. Son cuatro, en la escalera de la IA.</p></div>
 <div class="bloco"><h4>Futuro imaginado</h4><p class="mut">La misma familia de siempre, con un cambio que la IA puede traer. Son tres, de 2028 a 2046.</p></div>
 </div>
@@ -1073,7 +1073,7 @@
 <tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
 <tr><td>Historia, crítica y revisión, en el motor</td><td>🧠 Claude Code o Codex</td><td class="mut">cupo de la suscripción</td><td><code>FILMES_IA</code>, <code>FILMES_IA_MODELO</code> y <code>FILMES_IA_ESFORCO</code>; vacío, el predeterminado de tu cuenta</td></tr>
 <tr><td>Historia, escenas y corte, a mano</td><td>🧠 Claude Code o Codex</td><td class="mut">cupo de la suscripción</td><td>el modelo de la sesión que abriste</td></tr>
-<tr><td>Fichas y dibujos de las escenas</td><td>🧠 Codex o 🔌 API de Agnes</td><td class="mut">cuota de la suscripción, en Codex; US$ 0, con límite por día, en Agnes</td><td><code>model</code>, en la configuración de Codex; <code>FILMES_DESENHO=agnes</code> cambia a Agnes, con el modelo fijo en <code>kit/imagem.py</code></td></tr>
+<tr><td>Fichas y dibujos de las escenas</td><td>🧠 Codex o 🔌 API de Agnes</td><td class="mut">cupo de la suscripción, en Codex; US$ 0, con límite por día, en Agnes</td><td><code>model</code>, en la configuración de Codex; <code>FILMES_DESENHO=agnes</code> cambia a Agnes, con el modelo fijo en <code>kit/imagem.py</code></td></tr>
 <tr><td>Clips a US$ 0</td><td>🔌 API de Agnes</td><td class="mut">US$ 0, con límite por día</td><td>fijo en el código, en <code>kit/agnes.py</code></td></tr>
 <tr><td>Clips de pago</td><td>🔌 Magnific, llamado por 🧠 Claude Code</td><td class="mut">110 o 280 créditos por segundo, según el modelo, y un poco del cupo de Claude</td><td><code>FILMES_MAGNIFIC</code>, en el motor; <code>MOTOR</code>, en <code>roteiro/gera.py</code>, en las tres películas; quién hace la llamada está fijo en <code>kit/magnific.py</code></td></tr>
 <tr><td>Música</td><td>👤 Un compositor, o 🔌 Suno, una IA de música</td><td class="mut">ya lista y libre: US$ 0, con crédito obligatorio al autor; hecha en Suno: 12 créditos de Kie por pedido, en dos de las películas</td><td class="mut">el kit solo usa la música ya lista</td></tr>
@@ -1146,7 +1146,7 @@
 <ol class="tres">
 <li><p>En la computadora, crea una carpeta nueva. Instala la <a href="https://claude.com/download" target="_blank" rel="noopener">aplicación de Claude</a>, entra con tu cuenta, abre la pestaña <strong>Code</strong> y elige esa carpeta. El cuadro de mensaje es el lugar de la instrucción. Los dibujos salen de Codex, con tu cuenta de ChatGPT: la IA ayuda a conectar uno con el otro. Las dos cuentas son de pago, y en Windows y en Mac todavía no lo probamos.</p><p>¿Solo tienes ChatGPT? En <a href="https://chatgpt.com/download/" target="_blank" rel="noopener">su aplicación</a>, abre la carpeta y elige <strong>Codex</strong> en la barra lateral. Por ese camino, escribir la historia todavía no se ha probado.</p></li>
 <li><p>Pega la instrucción y escribe el tema en la línea marcada. Puede ser corto, como “el abuelo que arreglaba todo”, o el recuerdo entero, tal como lo contarías.</p></li>
-<li><p>Lee la historia y aprueba etapa por etapa. Ningún clip se hace antes de que digas en qué generador, ni se paga antes de que veas el precio. El motor es nuevo, y el camino completo, del tema a la película, va a funcionar de una sola vez por primera vez: mira todo con calma.</p></li>
+<li><p>Lee la historia y aprueba etapa por etapa. Ningún clip se hace antes de que digas en qué generador, ni se paga antes de que veas el precio. El motor es nuevo y todavía no ha hecho el camino completo, del tema a la película, de una sola vez: revisa todo con calma.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">

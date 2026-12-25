@@ -230,7 +230,7 @@ Abre una conversación nueva y pide: "crea una película sobre el abuelo que arr
 | Clips en Agnes | `kit/agnes.py`, en el código |
 | Clips en Magnific, por el motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo y tamaño) |
 | Clips en Magnific, en las tres películas | `MOTOR`, en `roteiro/gera.py` |
-| Quién llama a Magnific | `kit/magnific.py`, en el código. Usal cupo de tu Claude Code |
+| Quién llama a Magnific | `kit/magnific.py`, en el código. Usa el cupo de tu Claude Code |
 
 ### Archivos
 
