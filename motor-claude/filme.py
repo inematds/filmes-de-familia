@@ -19,7 +19,7 @@ sys.path[:0] = [str(RAIZ / "kit"), str(RAIZ / "motor")]
 import ia
 from ia import Parou
 
-LARGURA, AMOSTRAS, QPS = 1920, 40, 12
+LARGURA, AMOSTRAS, QPS = 1920, 32, 24
 SONS = {"vento": .05, "chuva": .10, "tempestade": .26, "mar": .09, "fogo": .10, "noite": .035, "motor": .16}
 FILA = Path.home() / "projetos/wifi/scripts/gpu-fila"; ENVIA = Path.home() / "projetos/wifi/scripts/envia-v3-arquivo.sh"
 le = lambda f: Path(f).read_text(encoding="utf-8")
@@ -102,6 +102,10 @@ class Filme:
         if not st.exists():
             diz("elenco e lugares: um arquivo só, para tudo sair igual em todas as cenas")
             st.write_text(s.codigo(f"{s.manual()}\n\n# O filme\n\n{filme}\n\n# Agora\n\nEscreva o `set.py` DESTE filme: uma função para cada pessoa e idade, uma para montar cada lugar que se repete, os objetos que o estúdio não tem e as constantes de câmera das cenas-espelho. Não escreva monta(). Responda só com o arquivo.", "set", False), encoding="utf-8")
+        elif F.get("completa_set"):                                                              # filme que cresceu: soma ao set.py o que as cenas novas pedem
+            velho = le(st); diz("elenco e lugares: somando o que as cenas novas pedem"); novo = s.codigo(f"{s.manual()}\n\n# O filme\n\n{filme}\n\n# O set.py de hoje, que já serve às cenas prontas\n```python\n{velho}\n```\n\n# Agora\n\nEscreva SÓ o que falta para as cenas novas: pessoas em outra idade, lugares e objetos que se repetem ou são grandes. Não mude nem repita o que já existe: as cenas prontas dependem dele. Função que ganha idade nova vira função com outro nome. O que você escrever vai para o fim do arquivo. Responda só com o trecho novo.", "set-soma", False)
+            if erro := proibido(velho + "\n\n" + novo, False): raise Parou(f"set.py: {erro}")
+            st.write_text(velho.rstrip() + "\n\n\n# ---------- somado para o filme completo ----------\n" + novo, encoding="utf-8"); F.pop("completa_set"); s.arq.write_text(json.dumps(F, ensure_ascii=False, indent=1), encoding="utf-8")
         falta = [c for c in F["cenas"] if not (s.cenas / f"{c['id']}.py").exists()]
         if falta: diz(f"animação: {len(falta)} cenas em código, 3 por vez")
 
@@ -154,6 +158,7 @@ class Filme:
 
     # ---------- 5. música ----------
     def musica(s):
+        if k := s.F.get("musica_pronta"): return s.saida / k["arquivo"]                             # música que já veio pronta (kie.py): só toca
         F = s.F; musica = compositor(); f = s.dir / "musica.json"; total = sum(c["dur"] for c in F["cenas"]) + 6.5
         if not f.exists():
             t, L = 0, []
@@ -199,14 +204,14 @@ class Filme:
             diz(f"  {' '.join(c['id'] for c, _ in G)} em {time.time() - t0:.0f} s")
 
     def monta(s, w):
-        F = s.F; R = s.saida / "roteiro"; R.mkdir(parents=True, exist_ok=True); ENTRA = {"funde": {"funde": .8}, "preto": {"entra_preto": .8}}; k = F["cartao"]; total = sum(c["dur"] for c in F["cenas"]) + 6.5
+        F = s.F; mp = F.get("musica_pronta", {}); R = s.saida / "roteiro"; R.mkdir(parents=True, exist_ok=True); ENTRA = {"funde": {"funde": .8}, "preto": {"entra_preto": .8}}; k = F["cartao"]; total = sum(c["dur"] for c in F["cenas"]) + 6.5
         import telas as T
         tam = k.get("tam") or next(t for t in range(104, 55, -4) if all(T.letra(t, 700).getlength(x) <= T.L * .86 for x in k["linhas"]))
         itens = [{"id": c["id"], "dur": c["dur"], "som": False, **ENTRA.get(c.get("entra"), {}), **({"amb": c["som"], "amb_g": c.get("som_g", SONS[c["som"]])} if c.get("som") else {}), **({"sons": c["sons"]} if c.get("sons") else {})} for c in F["cenas"]]; itens[-1]["sai_preto"] = .6
-        C = {"filme": s.nome, "musica": w.name, "motor": "claude", "musicas": [{"de": 0, "ini": 0, "dur": total, "entra": .3, "sai": 2.0, "ganho": 1.0}], "itens": itens + [{"id": "UC", "dur": 6.5}]}
+        (s.saida / "musica").mkdir(exist_ok=True); w.parent == s.saida / "musica" or shutil.copy(w, s.saida / "musica"); C = {"filme": s.nome, "musica": w.name, "motor": "claude", "musicas": mp.get("trechos") or [{"de": 0, "ini": 0, "dur": total, "entra": .3, "sai": 2.5, "ganho": 1.0}], "itens": itens + [{"id": "UC", "dur": 6.5}]}
         g = lambda n, o: (R / n).write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8"); g(f"corte-{s.nome}.json", C)
         g("cenas.json", [{"id": c["id"], "filme": s.nome, **({"frase": {"ini": c.get("ini", .5), "texto": c["frase"], **{q: c[q] for q in ("y", "fundo") if q in c}}} if c.get("frase") else {})} for c in F["cenas"]])
-        g("cartao.json", {"UC": {"cor": k["cor"], "linhas": k["linhas"], "tam": tam, "titulo": F["titulo"].upper(), "musica": "composta em código pelo Claude", "forma": k.get("forma", "fio")}})
+        g("cartao.json", {"UC": {"cor": k["cor"], "linhas": k["linhas"], "tam": tam, "titulo": F["titulo"].upper(), "musica": mp.get("credito", "composta em código pelo Claude"), "forma": k.get("forma", "fio")}})
         saida = s.saida / "entrega" / f"{s.nome}.mp4"; amb = {**os.environ, "FILMES_ROTEIRO": str(R), "FILMES_SAIDA": str(s.saida), "FILMES_IDIOMA": "pt"}
         subprocess.run([sys.executable, str(AQUI / "monta.py"), s.nome, str(saida)], check=True, env=amb); return saida
 

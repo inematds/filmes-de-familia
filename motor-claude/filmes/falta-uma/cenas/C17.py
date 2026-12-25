@@ -25,5 +25,5 @@ def monta():
 
     def quadro(t):
         y = -1.7 + .8 * min(t, 2.0); f.em(-.35, y, alto(0, y) + .03, 176).passo(t * .9, 1 - rampa(t, 1.7, 2.1)); f.mao("d", ("t", -.31, 0, -.06)).mao("e", None); M.location = f.ponto_mao("d"); M.rotation_euler = (0, 0, math.pi / 2)
-        f.olha((hx, hy, z + 2), k=rampa(t, 1.0, 2.2)); L.lig(1, t); L.mch.node_tree.nodes['Emission'].inputs[1].default_value = 70; camera((.95, -4.6, 1.95), (.75, 6, .50), 40)
+        f.olha((hx, hy, z + 2), k=rampa(t, 1.0, 2.2)); L.lig(1, t); L.mch.node_tree.nodes['Emission'].inputs[1].default_value = 70; camera((.95, -4.6 + .10 * t, 1.95), (.75, 6, .50), 40)
     return quadro

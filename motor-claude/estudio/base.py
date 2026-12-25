@@ -4,7 +4,7 @@ import math, random
 import bpy, bmesh
 from mathutils import Matrix, Vector, noise
 
-QPS = 12                         # quadros por segundo da animação: stop-motion "de dois em dois"
+QPS = 24                         # quadros por segundo da animação
 V = Vector
 
 

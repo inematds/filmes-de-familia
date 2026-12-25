@@ -45,7 +45,7 @@ def agnes(saida, prompt, refs, edita=False):
     if L:
         corpo["extra_body"]["image"] = []
         for im, _ in L: b = io.BytesIO(); im.save(b, "JPEG", quality=93); corpo["extra_body"]["image"].append("data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode())
-        guia = "".join(f"Reference image {n} is {q}. " for n, (_, q) in enumerate(L, 1)) + "Draw ONE single new full-frame picture, a film still, each character only once, never a sheet or a collage. The characters do not keep the pose of the references. Where the text below differs from a reference (dirty hands, stains, other clothes), follow the text: greasy hands are BARE hands, skin and fingernails visible between irregular black grease smears, never gloves.\n\n"
+        guia = "".join(f"Reference image {n} is {q}. " for n, (_, q) in enumerate(L, 1)) + "Draw ONE single new full-frame picture, a film still, each character only once, never a sheet or a collage. The characters do not keep the pose of the references. Where the text below differs from a reference (other age, other clothes), follow the text." + (" Greasy hands are BARE hands, skin and fingernails visible between irregular black grease smears, never gloves." if "greas" in prompt.lower() else " Hands are clean.") + "\n\n"
     if edita: guia = "Edit the reference picture. Keep the same framing, characters, faces, clothes, place, light and style, and change ONLY this: "
     corpo["prompt"] = guia + prompt + "\n\nNo text, letters, numbers, logos, flags or watermark anywhere in the picture."
     import agnes as video; vivas = list(video.CHAVES); st, r = 0, {}

@@ -1,0 +1,180 @@
+{
+ "titulo": "O Primeiro Pão",
+ "assunto": "a avó que fazia pão de madrugada para vender e criar os netos",
+ "resumo": "De madrugada a avó assa o pão que vende para criar os dois netos. À noite reparte com eles o último e diz que já comeu. Uma noite, pela fresta da porta, a neta a vê juntando os farelos, e não diz nada. Anos depois a neta tem a sua padaria, e o primeiro pão do dia ela não vende: leva para a avó. A avó parte o pão e oferece metade, e agora é a neta quem diz que já comeu.",
+ "pecas": [
+  "o pão",
+  "a avó dizia que já tinha comido"
+ ],
+ "virada": "C10",
+ "auge": "C12",
+ "cartao": {
+  "linhas": [
+   "E você, já comeu?"
+  ],
+  "cor": [
+   1.0,
+   0.62,
+   0.18
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "AVO60": "mulher de 60 anos, baixa e forte, pele morena, cabelo grisalho preso, lenço azul-escuro na cabeça, vestido cinza de manga comprida, avental cru com farinha",
+  "NETA8": "menina de 8 anos, pele morena, dois coques pretos no alto da cabeça, pinta na bochecha esquerda, vestido verde-acinzentado e casaco de lã marrom fechado",
+  "NETO5": "menino de 5 anos, pele morena, cabelo preto cacheado, orelhas de abano, blusa de lã bege e calça marrom",
+  "VIZINHO": "homem de 50 anos, bigode grisalho, chapéu de palha, camisa cinza fechada; aparece só em C02, de costas, em primeiro plano",
+  "AVO82": "a mesma avó aos 82 anos, menor e curvada, cabelo todo branco, rosto com rugas fundas, o mesmo lenço azul-escuro, xale cinza nos ombros",
+  "NETA30": "a mesma neta aos 30 anos, alta, os mesmos dois coques pretos, a mesma pinta na bochecha esquerda, vestido verde-acinzentado e avental cru com farinha",
+  "NETO27": "o mesmo neto aos 27 anos, o mesmo cabelo preto cacheado e as orelhas de abano, barba curta, blusa de lã bege",
+  "NETA16": "a mesma neta aos 16 anos: a mesma pinta e os dois coques, mais alta, avental claro",
+  "AVO70": "a avó uns oito anos mais velha que na infância dos netos: cabelo mais branco, mesmo lenço azul"
+ },
+ "lugares": {
+  "cozinha": "Cozinha simples de parede de barro. À esquerda, fogão a lenha com forno. No centro, mesa de madeira com o lampião de vidro âmbar; os pratos de barro só aparecem nas cenas que os citam. O lado esquerdo da mesa, junto ao fogão, é o de quem serve; do lado direito há um banco comprido. Ao fundo, no centro, janela pequena que mostra a hora do dia.",
+  "portao": "Portão baixo de madeira na frente da casa do vizinho, em rua de terra. O portão fica à direita, a rua se abre à esquerda. Ao fundo, coxilha escura e a casinha da avó, pequena, com a janela acesa.",
+  "quarto": "quartinho das crianças: uma cama de madeira com coberta de retalhos de cores quietas, parede de barro, a porta entreaberta para a cozinha, por onde entra luz quente",
+  "fresta": "a cozinha vista do escuro do quarto, pela porta entreaberta: o batente e a folha da porta emolduram a mesa e o lampião",
+  "padaria": "padaria pequena e simples: forno de tijolo aceso à esquerda, prateleiras de madeira cheias de pães ao fundo, um balcão de madeira na frente, uma janela com o céu de antes do amanhecer. Nada escrito"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Noite fechada na janela. À luz do forno e do lampião, a avó tira do forno um tabuleiro com pães dourados. No banco, o neto dorme encostado na irmã, e a menina, acordada, olha para a avó.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "Minha avó fazia pão|de madrugada.",
+   "ini": 0.7,
+   "som": "fogo",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "No quartinho escuro, os dois netos dormem na mesma cama. A menina abre os olhos, levanta a cabeça e se vira para a porta entreaberta, de onde vem a luz da cozinha.",
+   "lugar": "quarto",
+   "espelho": null,
+   "dur": 4.4,
+   "frase": "O cheiro acordava a gente.",
+   "ini": 0.8,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "O dia começa a clarear. No portão, a avó, com um balaio de pães no braço, entrega um pão ao vizinho. Ao lado dela, a neta segura o lampião aceso com uma mão e o irmão com a outra.",
+   "lugar": "portao",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "Vendendo pão,|ela criou nós dois.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "funde"
+  },
+  {
+   "id": "C04",
+   "ve": "Chuva na estrada de terra. A avó anda abraçada ao balaio de pães, coberto com o xale dela. Ela vai sem xale, molhada. A neta anda ao lado com o lampião aceso.",
+   "lugar": "estrada de terra",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "Na chuva, o xale era do pão.",
+   "ini": 0.6,
+   "som": "chuva",
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "Noite do mesmo dia. O balaio está vazio no chão. De pé junto à mesa, a avó põe metade do último pão no prato de cada neto. As crianças comem, e o prato dela fica vazio diante do lampião.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "Ela dizia que já tinha comido.",
+   "ini": 0.8,
+   "som": "fogo",
+   "entra": "funde"
+  },
+  {
+   "id": "C06",
+   "ve": "Noite alta. Do escuro, pela porta entreaberta, vê-se a avó sozinha à mesa, à luz do lampião, com o tabuleiro vazio na frente. Ela junta os farelos com a mão, devagar, e leva à boca.",
+   "lugar": "fresta",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": "Uma noite eu vi ela juntando|os farelos.",
+   "ini": 0.7,
+   "som": "noite",
+   "entra": "funde"
+  },
+  {
+   "id": "C07",
+   "ve": "O rosto da menina na fresta da porta, com um fio de luz no rosto. Ela olha, baixa os olhos e recua para o escuro.",
+   "lugar": "fresta",
+   "espelho": null,
+   "dur": 4.4,
+   "frase": "Eu não disse nada.",
+   "ini": 1.2,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C08",
+   "ve": "Oito anos depois, o mesmo quadro da primeira cena. Agora é a neta, aos 16, quem tira do forno o tabuleiro de pães. A avó, mais velha, está sentada no banco, olha para ela e sorri.",
+   "lugar": "cozinha",
+   "espelho": "C01",
+   "dur": 5.0,
+   "frase": "Aprendi a fazer igual.",
+   "ini": 0.7,
+   "som": "fogo",
+   "entra": "funde"
+  },
+  {
+   "id": "C09",
+   "ve": "Ainda é noite na janela. Numa padaria pequena, com prateleiras cheias de pães, a neta adulta acende o lampião em cima do balcão, e o lugar inteiro se ilumina.",
+   "lugar": "padaria",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "Hoje o forno é meu.",
+   "ini": 1.4,
+   "som": "fogo",
+   "entra": "funde"
+  },
+  {
+   "id": "C10",
+   "ve": "No balcão da padaria, a neta adulta pega o primeiro pão da fornada, dourado, e o põe sozinho no balaio velho da avó. Dois fregueses esperam do outro lado, e ela faz que não com a cabeça, sorrindo.",
+   "lugar": "padaria",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "O primeiro pão do dia|eu não vendo.",
+   "ini": 0.6,
+   "entra": "corte"
+  },
+  {
+   "id": "C11",
+   "ve": "Amanhece na estrada de terra. A neta adulta, de costas, anda com o balaio no braço para a casa da avó, que tem a janela acesa.",
+   "lugar": "estrada de terra",
+   "espelho": null,
+   "dur": 4.6,
+   "som": "vento",
+   "entra": "funde"
+  },
+  {
+   "id": "C12",
+   "ve": "A mesma mesa, muitos anos depois, com o forno aceso. A neta adulta, de pé no lugar que era da avó, põe um pão inteiro no prato da avó, agora de cabelo branco, que o segura com as duas mãos. O irmão, já adulto, está sentado quieto no mesmo lugar em que comia quando criança.",
+   "lugar": "cozinha",
+   "espelho": "C05",
+   "dur": 6.2,
+   "som": "fogo",
+   "entra": "funde"
+  },
+  {
+   "id": "C13",
+   "ve": "A mesma mesa, logo depois. A avó velhinha tem o pão partido nas mãos e estende uma metade para a neta adulta, que está de pé ao lado. A neta sorri e faz que não com a cabeça, devagar. O irmão, sentado, olha para as duas.",
+   "lugar": "cozinha",
+   "espelho": "C12",
+   "dur": 6.2,
+   "frase": "Eu disse que já tinha comido.",
+   "ini": 2.4,
+   "som": "fogo",
+   "entra": "corte"
+  }
+ ]
+}

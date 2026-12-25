@@ -14,5 +14,5 @@ def monta():
         k = rampa(t, 1.2, 3.0); p.senta(.48); p.tronco.rotation_euler = (math.radians(mistura(10, 20, k)), 0, 0)
         p.mao("d", (-.12, -.42, .72 - .10 * k), cotovelo=(.7, .3, -.5)).mao("e", (.22, -.36, .66), cotovelo=(.7, .3, -.5)); T.location = p.ponto_mao("d") + V((0, -.02, .02)); T.rotation_euler = (math.radians(-28), math.radians(18), .4)
         p.olha(V((-1.2, -.6, .5)).lerp(V((-.1, -.75, .35)), k), k=mistura(.9, .42, k)).pisca_em(t, 1.2, 3.5, triste=1); O.cabeca_(12 - 14 * rampa(t, 2.2, 3.2), -18); O.orelha(14 * max(0, math.sin(5 * t)) * (t > 3)); fl.anda(t)
-        camera((-.35, -3.75, 1.18), (.08, 0, .84), 42, abertura=4, foco=(0, 0, 1))
+        camera((-.35, -3.75 + .07 * t, 1.18), (.08, 0, .84), 42, abertura=4, foco=(0, 0, 1))
     return quadro

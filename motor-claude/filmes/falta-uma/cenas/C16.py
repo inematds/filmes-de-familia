@@ -11,5 +11,5 @@ def monta():
     painel((-3.0, -1.8, 1.7), (-.4, .6, .9), 120, 1.4, (1, .55, .28)); painel((.62, 1.7, 1.6), (-.4, .6, 1.2), 34, .9, (.55, .68, 1)); painel((2.6, -3, 2.4), (0, .5, 1), 45, 2, (.6, .7, 1)); luar(.6)
 
     def quadro(t):
-        p.senta(.48); p.tronco.rotation_euler = (math.radians(7), 0, 0); p.mao("d", ("t", -.12, -.32, .02)).mao("e", ("t", .14, -.32, .02)); p.olha((2.7, 7.6, 1.45), k=.35 + .65 * rampa(t, .4, 1.6)).pisca_em(t, 2.4, 4.2, triste=1); L.lig(1, t); camera((-1.05, -2.35, 1.42), (.22, 1.4, 1.22), 38)
+        p.senta(.48); p.tronco.rotation_euler = (math.radians(7), 0, 0); p.mao("d", ("t", -.12, -.32, .02)).mao("e", ("t", .14, -.32, .02)); p.olha((2.7, 7.6, 1.45), k=.35 + .65 * rampa(t, .4, 1.6)).pisca_em(t, 2.4, 4.2, triste=1); L.lig(1, t); camera((-1.05 + .05 * t, -2.35 + .10 * t, 1.42), (.22, 1.4, 1.22), 38)
     return quadro
