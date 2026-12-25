@@ -1,0 +1,182 @@
+{
+ "titulo": "O Pontinho Vermelho",
+ "assunto": "o que a IA muda daqui a 15 anos: gente em Marte",
+ "resumo": "O pai ensina a filha a achar Marte no céu. As máquinas vão na frente e fazem a primeira casa; em 2041 ela vai. De lá, a Terra é que é um pontinho. O pai levanta o lampião para o céu, e ela ensina as máquinas a achar o pai.",
+ "pecas": [
+  "o pontinho no céu",
+  "o dedo que aponta",
+  "o lampião do pai"
+ ],
+ "virada": "C09",
+ "auge": "C10",
+ "cartao": {
+  "linhas": [
+   "Boa noite, pai."
+  ],
+  "cor": [
+   1.0,
+   0.36,
+   0.16
+  ],
+  "forma": "linha"
+ },
+ "elenco": {
+  "PAI": "homem do campo, poncho marrom, chapéu, bigode; fica grisalho",
+  "FILHA": "menina de 8 de casaco amarelo; depois moça de 25, macacão branco de astronauta com gola amarela",
+  "ROBOS": "robôs brancos redondos de olhos âmbar"
+ },
+ "lugares": {
+  "coxilha": "alto do campo, cerca, noite estrelada",
+  "marte": "chão vermelho, pedras, casas em forma de bolha acesas"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Noite estrelada no campo. O pai, com o lampião no chão, aponta para um pontinho vermelho no céu. A menina olha.",
+   "lugar": "coxilha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.8,
+   "frase": "Meu pai me ensinou|a achar Marte no céu.",
+   "ini": 0.8,
+   "som": "noite",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "De perto, os dois olham para cima. O pontinho vermelho brilha entre eles.",
+   "lugar": "coxilha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 4.8,
+   "frase": "É o pontinho|que não pisca.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Um foguete sobe atrás das coxilhas, com um rastro de fogo. O pai e a menina, de costas, olham.",
+   "lugar": "coxilha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Primeiro foram as máquinas.",
+   "ini": 0.6,
+   "som": "foguete",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "Marte, chão vermelho. Robôs brancos em volta de uma casa redonda, que se acende.",
+   "lugar": "marte",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.2,
+   "frase": "Elas acenderam|a primeira casa de lá.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "O mesmo alto do campo. A filha, moça, de macacão de astronauta e capacete na mão. O pai, grisalho, de lampião.",
+   "lugar": "coxilha",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Em 2041|chamaram gente.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "funde"
+  },
+  {
+   "id": "C06",
+   "ve": "De perto, os dois. O pai faz que sim com a cabeça e vira o rosto para o outro lado.",
+   "lugar": "coxilha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.2,
+   "frase": "Ele disse: vai.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C07",
+   "ve": "Dentro da nave, de costas, ela olha pela janela redonda. A Terra azul vai ficando pequena.",
+   "lugar": "nave",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Sete meses|só para chegar.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "fundo": 4.0,
+   "y": 1020
+  },
+  {
+   "id": "C08",
+   "ve": "Marte. Ela, de capacete, anda entre as casas acesas. O sol se põe azul no céu cor de poeira.",
+   "lugar": "marte",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "Lá o pôr do sol é azul.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "O mesmo enquadramento do começo, em Marte, de noite. Ela sozinha, o lugar do pai vazio. No céu, um pontinho azul.",
+   "lugar": "marte",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "E o pontinho|é a Terra.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte",
+   "y": 340
+  },
+  {
+   "id": "C10",
+   "ve": "Na Terra, o pai velho, sozinho no alto do campo, levanta o lampião para o céu, o mais alto que consegue.",
+   "lugar": "coxilha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.2,
+   "frase": null,
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C11",
+   "ve": "Em Marte, ela aponta para o pontinho azul. Dois robôs, um de cada lado, levantam a cabeça e olham.",
+   "lugar": "marte",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.4,
+   "frase": "Eu ensinei as máquinas|a achar o meu pai.",
+   "ini": 1.4,
+   "som": "vento",
+   "entra": "corte",
+   "y": 340
+  }
+ ],
+ "feito_a_mao": true
+}

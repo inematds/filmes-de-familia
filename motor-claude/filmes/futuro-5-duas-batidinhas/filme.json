@@ -1,0 +1,233 @@
+{
+ "titulo": "Duas Batidinhas",
+ "assunto": "o que a IA muda daqui a 5 anos: um robô dentro de casa",
+ "resumo": "Em 2031 a avó cobre a neta toda noite e dá duas batidinhas no ombro, e ensina o gesto ao robô da casa. A avó começa a esquecer tudo, até a neta. Uma noite é o robô quem cobre a avó, com as duas batidinhas, e depois a mão dela, sozinha, bate duas vezes no ombro da neta.",
+ "pecas": [
+  "as duas batidinhas",
+  "o robô que aprendeu",
+  "a avó que esquece"
+ ],
+ "virada": "C07",
+ "auge": "C08",
+ "cartao": {
+  "linhas": [
+   "Dorme, que eu estou aqui."
+  ],
+  "cor": [
+   0.98,
+   0.45,
+   0.3
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "AVO": "mulher de 72, coque branco, vestido roxo, xale",
+  "NETA": "menina de 8, dois coques pretos, pijama amarelo",
+  "ROBO": "robô da altura da menina, corpo branco redondo, dois olhos de luz âmbar"
+ },
+ "lugares": {
+  "quarto": "cama, coberta vermelha, abajur, porta à esquerda",
+  "cozinha": "fogão, mesa, janela",
+  "quintal": "portão, campo, fim de tarde"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Noite, abajur aceso. A avó cobre a neta com a coberta vermelha e dá duas batidinhas no ombro dela.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.8,
+   "frase": "Minha avó me cobria|e dava duas batidinhas.",
+   "ini": 0.8,
+   "som": "noite",
+   "entra": "preto",
+   "sons": [
+    {
+     "som": "tapinha",
+     "ini": 3.05,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    },
+    {
+     "som": "tapinha",
+     "ini": 3.8,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "ve": "Da porta, um robô branco e redondo, de olhos de luz, inclina a cabeça e olha.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 4.6,
+   "frase": "2031. O robô|ficava olhando.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "A avó segura a mão do robô e ensina: as duas mãos juntas batem de leve na coberta, onde a neta ri.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "Ela ensinou para ele.|Eu achei graça.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "tapinha",
+     "ini": 2.1,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    },
+    {
+     "som": "tapinha",
+     "ini": 2.9,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    },
+    {
+     "som": "tapinha",
+     "ini": 4.1,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    },
+    {
+     "som": "tapinha",
+     "ini": 4.8,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "ve": "Cozinha. A avó parada no meio, uma xícara na mão, sem saber o que ia fazer. Atrás, o robô desliga o fogo.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Depois ela começou|a esquecer.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "funde",
+   "fundo": 4.0
+  },
+  {
+   "id": "C05",
+   "ve": "Fim de tarde, no portão. A avó sozinha, perdida. O robô chega com a mão estendida.",
+   "lugar": "quintal",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "O fogo. O portão.|O caminho de casa.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte"
+  },
+  {
+   "id": "C06",
+   "ve": "À mesa, a neta, maior, sorri para a avó. A avó olha para ela com educação, como se olha para uma visita.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "Um dia ela me perguntou|de quem eu era filha.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "funde",
+   "fundo": 4.0
+  },
+  {
+   "id": "C07",
+   "ve": "O mesmo quarto e a mesma coberta vermelha. Agora é a avó quem está deitada, e o robô puxa a coberta. A neta olha da porta.",
+   "lugar": "quarto",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "Naquela noite|quem olhou da porta fui eu.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "funde"
+  },
+  {
+   "id": "C08",
+   "ve": "De perto: a mão do robô dá duas batidinhas no ombro da avó. A avó abre os olhos.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.0,
+   "frase": null,
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "tapinha",
+     "ini": 1.95,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    },
+    {
+     "som": "tapinha",
+     "ini": 2.8,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "ve": "A neta se deita ao lado da avó. Devagar, a mão da avó sobe, pousa no ombro da neta e bate duas vezes.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.4,
+   "frase": "A mão dela|ainda sabia.",
+   "ini": 3.6,
+   "som": "noite",
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "tapinha",
+     "ini": 3.95,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    },
+    {
+     "som": "tapinha",
+     "ini": 4.9,
+     "dur": 0.4,
+     "g": 0.5,
+     "sai": 0.1
+    }
+   ]
+  }
+ ],
+ "feito_a_mao": true
+}

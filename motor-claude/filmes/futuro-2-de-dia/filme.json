@@ -1,0 +1,155 @@
+{
+ "titulo": "De Dia",
+ "assunto": "o que a IA muda daqui a 2 anos: o trabalho",
+ "resumo": "Em 2028 o pai sai para a fábrica antes de o filho acordar e volta depois de ele dormir. As máquinas ficam com o trabalho dele e a família perde o chão. Na manhã seguinte o menino acorda e, pela primeira vez, o pai está ali, com sol no rosto.",
+ "pecas": [
+  "o pai que só aparece à noite",
+  "as máquinas que ficam com o trabalho"
+ ],
+ "virada": "C07",
+ "auge": "C08",
+ "cartao": {
+  "linhas": [
+   "“Hoje eu fico.”"
+  ],
+  "cor": [
+   1.0,
+   0.72,
+   0.16
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "PAI": "homem de 38, macacão azul, boné amarelo-escuro, bigode preto",
+  "FILHO": "menino de 7, pijama claro",
+  "MAE": "mulher de 35, vestido verde"
+ },
+ "lugares": {
+  "quarto": "cama do menino à direita, janela ao fundo, porta à esquerda",
+  "fabrica": "galpão escuro, esteira e braços mecânicos com luz azul",
+  "cozinha": "mesa, janela, lâmpada pendurada"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Noite. O menino dorme. O pai, de macacão e boné, ajeita a coberta dele e se vira para sair.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.6,
+   "frase": "2028. Meu pai saía|antes de eu acordar.",
+   "ini": 0.8,
+   "som": "noite",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "O mesmo quarto, outra noite, lua na janela. O pai chega com a marmita, cansado, e olha o menino que já dorme.",
+   "lugar": "quarto",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 4.8,
+   "frase": "E voltava|depois de eu dormir.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Na fábrica, o pai põe uma caixa na esteira entre braços mecânicos de luz azul que fazem o mesmo.",
+   "lugar": "fabrica",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "O dia dele era aqui.",
+   "ini": 0.6,
+   "som": "maquinas",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "Os braços mecânicos trabalham sozinhos, em fila. O pai está parado, de boné na mão.",
+   "lugar": "fabrica",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.2,
+   "frase": "Um dia as máquinas|não precisaram mais dele.",
+   "ini": 0.6,
+   "som": "maquinas",
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "As luzes do galpão se apagam. No escuro, os braços continuam, só com as luzinhas azuis. O pai vai embora, pequeno, para a porta clara.",
+   "lugar": "fabrica",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "Elas nem precisavam|de luz acesa.",
+   "ini": 0.6,
+   "som": "maquinas",
+   "entra": "corte"
+  },
+  {
+   "id": "C06",
+   "ve": "Cozinha, noite. O pai sentado, o boné em cima da mesa, pratos cheios. A mãe põe a mão no ombro dele.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Naquela noite|ninguém jantou.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "funde",
+   "fundo": 4.0
+  },
+  {
+   "id": "C07",
+   "ve": "O mesmo quarto, agora de manhã, com sol. O menino abre os olhos. O pai está sentado ao lado da cama, sem boné.",
+   "lugar": "quarto",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 5.6,
+   "frase": "De manhã eu acordei|e ele ainda estava lá.",
+   "ini": 0.8,
+   "som": null,
+   "entra": "funde",
+   "fundo": 4.0
+  },
+  {
+   "id": "C08",
+   "ve": "De perto: o menino se levanta e abraça o pai. O sol pega no rosto dos dois.",
+   "lugar": "quarto",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.0,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "Rua do campo, manhã clara. O pai e o menino andam de mãos dadas, no sol. O pai olha para cima, de olhos apertados.",
+   "lugar": "campo",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.0,
+   "frase": "Eu nunca tinha visto|meu pai de dia.",
+   "ini": 1.2,
+   "som": "vento",
+   "entra": "corte",
+   "fundo": 4.0
+  }
+ ],
+ "feito_a_mao": true
+}

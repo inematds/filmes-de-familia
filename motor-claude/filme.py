@@ -20,7 +20,7 @@ import ia
 from ia import Parou
 
 LARGURA, AMOSTRAS, QPS = 1920, 32, 24
-SONS = {"vento": .05, "chuva": .10, "tempestade": .26, "mar": .09, "fogo": .10, "noite": .035, "motor": .16}
+SONS = {"vento": .05, "chuva": .10, "tempestade": .26, "mar": .09, "fogo": .10, "noite": .035, "motor": .16, "maquinas": .12, "foguete": .30}
 FILA = Path.home() / "projetos/wifi/scripts/gpu-fila"; ENVIA = Path.home() / "projetos/wifi/scripts/envia-v3-arquivo.sh"
 le = lambda f: Path(f).read_text(encoding="utf-8")
 marca = lambda *t: hashlib.sha256("\0".join(t).encode()).hexdigest()[:16]

@@ -1,0 +1,156 @@
+{
+ "compasso": 3.66,
+ "clima": "Violão quieto de madrugada; na fábrica o baixo marca e as cordas apertam; quase nada na cozinha; o abraço abre em dó maior.",
+ "partes": [
+  {
+   "acorde": "Am",
+   "melodia": "E4:2 A4:1 G4:1",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.1,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:3 -:1",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:2 E4:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Am",
+   "melodia": "A4:1 C5:1 B4:1 A4:1",
+   "violao": 0.8,
+   "pulso": "milonga",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Dm",
+   "melodia": "D5:2 C5:2",
+   "violao": 0.85,
+   "pulso": "milonga",
+   "cordas": 0.4,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:1 C5:1 F5:2",
+   "violao": 0.9,
+   "pulso": "milonga",
+   "cordas": 0.55,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "E",
+   "melodia": "E5:2 B4:2",
+   "violao": 0.8,
+   "pulso": "milonga",
+   "cordas": 0.6,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Am",
+   "melodia": "A4:4",
+   "violao": 0.3,
+   "pulso": "nota",
+   "cordas": 0.18,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "-:4",
+   "violao": 0.2,
+   "pulso": "nota",
+   "cordas": 0.12,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Gsus",
+   "melodia": "-:2 G4:1 A4:1",
+   "violao": 0.35,
+   "pulso": "calmo",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "E5:2 G5:2",
+   "violao": 0.85,
+   "pulso": "calmo",
+   "cordas": 0.85,
+   "gaita": 0.35,
+   "canta": "ambos",
+   "forca": 0.82
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:1 C5:1 F5:2",
+   "violao": 0.85,
+   "pulso": "calmo",
+   "cordas": 0.8,
+   "gaita": 0.4,
+   "canta": "ambos",
+   "forca": 0.8
+  },
+  {
+   "acorde": "G",
+   "melodia": "D5:2 B4:1 D5:1",
+   "violao": 0.8,
+   "pulso": "calmo",
+   "cordas": 0.65,
+   "gaita": 0.3,
+   "canta": "ambos",
+   "forca": 0.75
+  },
+  {
+   "acorde": "C",
+   "melodia": "E5:3 -:1",
+   "violao": 0.7,
+   "pulso": "calmo",
+   "cordas": 0.4,
+   "gaita": 0.2,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:4",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.25,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  }
+ ]
+}

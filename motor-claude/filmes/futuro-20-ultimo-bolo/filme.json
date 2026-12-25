@@ -1,0 +1,218 @@
+{
+ "titulo": "O Último Bolo",
+ "assunto": "o que a IA muda daqui a 20 anos: viver muito mais",
+ "resumo": "Em todo aniversário o avô diz que aquele é o último. As máquinas avisam antes da dor e fazem um coração novo para ele. Em 2046 ele errou vinte vezes, conhece a bisneta, e naquele ano diz outra coisa: até o ano que vem.",
+ "pecas": [
+  "o bolo de aniversário",
+  "a frase do avô",
+  "o coração novo"
+ ],
+ "virada": "C09",
+ "auge": "C10",
+ "cartao": {
+  "linhas": [
+   "Até o ano que vem."
+  ],
+  "cor": [
+   1.0,
+   0.62,
+   0.18
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "AVO": "homem de 80, cabelo e barba brancos, colete vinho, boina",
+  "NETO": "menino de 6; depois 11, 17 e 26 anos, sempre com alguma roupa verde",
+  "BISNETA": "menina de 3, vestido amarelo"
+ },
+ "lugares": {
+  "mesa": "mesa de festa, bolo com velas, janela atrás que muda com os anos",
+  "oficina": "sala escura, braços mecânicos finos e uma luz",
+  "cidade": "terraço com torres e carros voando"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Sala à noite, bolo com velas acesas. O avô e o neto pequeno, lado a lado, iluminados pelas velas.",
+   "lugar": "mesa",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.2,
+   "frase": "Todo aniversário|meu avô dizia:",
+   "ini": 0.8,
+   "som": null,
+   "entra": "preto",
+   "fundo": 4.0
+  },
+  {
+   "id": "C02",
+   "ve": "De perto, o avô se inclina e sopra. As velas se apagam e fica escuro.",
+   "lugar": "mesa",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 4.4,
+   "frase": "Este é o último.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "sopro",
+     "ini": 1.6,
+     "dur": 0.9,
+     "g": 0.25,
+     "sai": 0.1
+    }
+   ],
+   "fundo": 4.0
+  },
+  {
+   "id": "C03",
+   "ve": "A mesma mesa, outro ano. O neto maior, o avô curvado, menos luz. O neto olha para ele preocupado.",
+   "lugar": "mesa",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 4.8,
+   "frase": "Teve um ano|que eu acreditei.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "funde",
+   "fundo": 4.0
+  },
+  {
+   "id": "C04",
+   "ve": "Noite. O avô dorme na poltrona. Uma luzinha no pulso dele passa de verde para vermelha, e um robô branco chega perto.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.2,
+   "frase": "A máquina avisou|antes da dor.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "No escuro, dois braços mecânicos finos terminam um coração de lã vermelha, que se acende e bate.",
+   "lugar": "oficina",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.6,
+   "frase": "Outra fez um coração|igual ao dele.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "coracao",
+     "ini": 3.1,
+     "dur": 2.4,
+     "g": 0.7,
+     "sai": 0.1
+    }
+   ],
+   "y": 1000,
+   "fundo": 3.0
+  },
+  {
+   "id": "C06",
+   "ve": "Caminho no campo, manhã. O avô anda na frente, ligeiro. O neto, rapaz, vem atrás, cansado.",
+   "lugar": "campo",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Ele voltou andando|mais depressa que eu.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "funde"
+  },
+  {
+   "id": "C07",
+   "ve": "A mesma mesa, outro ano. O neto rapaz ri; o avô de dedo levantado repete a frase.",
+   "lugar": "mesa",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 4.6,
+   "frase": "E todo ano:|este é o último.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "fundo": 4.0
+  },
+  {
+   "id": "C08",
+   "ve": "Terraço alto. O avô, de costas, olha a cidade do futuro: torres acesas e carros voando.",
+   "lugar": "cidade",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "Ele reclamava|do barulho dos carros.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte",
+   "y": 990,
+   "fundo": 4.0
+  },
+  {
+   "id": "C09",
+   "ve": "A mesma mesa. O bolo coberto de velas, um clarão. O avô, muito velho, o neto homem feito e a bisneta. Na janela, a cidade.",
+   "lugar": "mesa",
+   "espelho": "C01",
+   "camera": "",
+   "luz": "",
+   "dur": 5.6,
+   "frase": "2046.|Ele errou vinte vezes.",
+   "ini": 0.8,
+   "som": null,
+   "entra": "funde",
+   "fundo": 4.0
+  },
+  {
+   "id": "C10",
+   "ve": "De perto, o avô respira fundo para soprar, para, e olha para a bisneta. Não diz nada.",
+   "lugar": "mesa",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.2,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "fundo": 4.0
+  },
+  {
+   "id": "C11",
+   "ve": "A bisneta sopra as velas com ele. Fica só a luz da cidade na janela, e o avô se inclina para falar com ela.",
+   "lugar": "mesa",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.8,
+   "frase": "Naquele ano|ele disse outra coisa.",
+   "ini": 2.0,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "sopro",
+     "ini": 0.95,
+     "dur": 0.9,
+     "g": 0.25,
+     "sai": 0.1
+    }
+   ],
+   "fundo": 4.0,
+   "y": 1010
+  }
+ ],
+ "feito_a_mao": true
+}

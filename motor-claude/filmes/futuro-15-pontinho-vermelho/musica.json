@@ -1,0 +1,186 @@
+{
+ "compasso": 3.6,
+ "clima": "Começa como moda de viola na coxilha; o foguete traz as cordas; em Marte sobra pouco som; o lampião erguido é o ponto mais alto.",
+ "partes": [
+  {
+   "acorde": "D",
+   "melodia": "F#4:1.5 A4:.5 D5:2",
+   "violao": 0.75,
+   "pulso": "milonga",
+   "cordas": 0.1,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "B4:2 A4:2",
+   "violao": 0.75,
+   "pulso": "milonga",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "D",
+   "melodia": "A4:1.5 F#4:.5 A4:2",
+   "violao": 0.7,
+   "pulso": "calmo",
+   "cordas": 0.2,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Bm",
+   "melodia": "D5:2 B4:2",
+   "violao": 0.8,
+   "pulso": "milonga",
+   "cordas": 0.5,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "B4:1 D5:1 G5:2",
+   "violao": 0.85,
+   "pulso": "milonga",
+   "cordas": 0.65,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A",
+   "melodia": "E5:3 -:1",
+   "violao": 0.75,
+   "pulso": "calmo",
+   "cordas": 0.5,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Bm",
+   "melodia": "D5:2 C#5:1 B4:1",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "B4:3 A4:1",
+   "violao": 0.55,
+   "pulso": "calmo",
+   "cordas": 0.3,
+   "gaita": 0.2,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "G4:2 E4:2",
+   "violao": 0.45,
+   "pulso": "calmo",
+   "cordas": 0.4,
+   "gaita": 0.2,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A",
+   "melodia": "E4:4",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Bm",
+   "melodia": "F#4:3 -:1",
+   "violao": 0.3,
+   "pulso": "nota",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "-:2 B4:2",
+   "violao": 0.3,
+   "pulso": "nota",
+   "cordas": 0.25,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Asus",
+   "melodia": "-:4",
+   "violao": 0.2,
+   "pulso": "nota",
+   "cordas": 0.12,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "D",
+   "melodia": "F#5:2 A4:1 D5:1",
+   "violao": 0.9,
+   "pulso": "calmo",
+   "cordas": 0.9,
+   "gaita": 0.4,
+   "canta": "ambos",
+   "forca": 0.85
+  },
+  {
+   "acorde": "G",
+   "melodia": "G5:2 D5:2",
+   "violao": 0.85,
+   "pulso": "calmo",
+   "cordas": 0.85,
+   "gaita": 0.4,
+   "canta": "ambos",
+   "forca": 0.82
+  },
+  {
+   "acorde": "D",
+   "melodia": "F#4:1.5 A4:.5 D5:2",
+   "violao": 0.75,
+   "pulso": "calmo",
+   "cordas": 0.5,
+   "gaita": 0.2,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A",
+   "melodia": "E5:2 C#5:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.4,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "D",
+   "melodia": "D5:4",
+   "violao": 0.45,
+   "pulso": "nota",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  }
+ ]
+}

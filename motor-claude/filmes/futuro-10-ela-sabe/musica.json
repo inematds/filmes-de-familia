@@ -1,0 +1,176 @@
+{
+ "compasso": 3.5,
+ "clima": "Um pulso certinho demais, sempre igual, até a luz apagar; silêncio; o sol nasce com cordas e gaita.",
+ "partes": [
+  {
+   "acorde": "Em",
+   "melodia": "E4:.5 G4:.5 B4:.5 G4:.5 E4:.5 G4:.5 B4:.5 G4:.5",
+   "violao": 0.35,
+   "pulso": "nota",
+   "cordas": 0.2,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "E4:.5 G4:.5 B4:.5 G4:.5 E4:.5 G4:.5 B4:.5 G4:.5",
+   "violao": 0.35,
+   "pulso": "nota",
+   "cordas": 0.25,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "E4:.5 G4:.5 C5:.5 G4:.5 E4:.5 G4:.5 C5:.5 G4:.5",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "E4:.5 G4:.5 C5:.5 G4:.5 E4:.5 G4:.5 C5:.5 G4:.5",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.4,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Am",
+   "melodia": "E4:.5 A4:.5 C5:.5 A4:.5 E4:.5 A4:.5 C5:.5 A4:.5",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.45,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "B",
+   "melodia": "F#4:.5 B4:.5 D#5:.5 B4:.5 F#4:.5 B4:.5 D#5:.5 B4:.5",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.45,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "E4:1 G4:1 B4:2",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Am",
+   "melodia": "A4:2 C5:2",
+   "violao": 0.35,
+   "pulso": "nota",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "B4:4",
+   "violao": 0.25,
+   "pulso": "nota",
+   "cordas": 0.18,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "-:4",
+   "violao": 0,
+   "pulso": "",
+   "cordas": 0,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "-:2 E4:2",
+   "violao": 0.2,
+   "pulso": "nota",
+   "cordas": 0.08,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Dsus",
+   "melodia": "-:1 G4:1 A4:2",
+   "violao": 0.35,
+   "pulso": "calmo",
+   "cordas": 0.25,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "B4:2 D5:2",
+   "violao": 0.85,
+   "pulso": "calmo",
+   "cordas": 0.85,
+   "gaita": 0.35,
+   "canta": "ambos",
+   "forca": 0.82
+  },
+  {
+   "acorde": "D",
+   "melodia": "F#5:2 E5:1 D5:1",
+   "violao": 0.8,
+   "pulso": "calmo",
+   "cordas": 0.75,
+   "gaita": 0.35,
+   "canta": "ambos",
+   "forca": 0.78
+  },
+  {
+   "acorde": "Em",
+   "melodia": "E4:.5 G4:.5 B4:.5 G4:.5 E4:2",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:2 E4:2",
+   "violao": 0.45,
+   "pulso": "calmo",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "G4:4",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.25,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "compasso": 3.52,
+ "clima": "Valsinha alegre de festa em fá; escurece no ano ruim; o coração bate sozinho; daí em diante cada volta é mais cheia.",
+ "partes": [
+  {
+   "acorde": "F",
+   "melodia": "C5:1 A4:1 F4:1 A4:1",
+   "violao": 0.8,
+   "pulso": "calmo",
+   "cordas": 0.1,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A#",
+   "melodia": "D5:1 C5:1 A#4:2",
+   "violao": 0.7,
+   "pulso": "calmo",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:3 -:1",
+   "violao": 0.5,
+   "pulso": "nota",
+   "cordas": 0.1,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Dm",
+   "melodia": "F4:2 A4:2",
+   "violao": 0.55,
+   "pulso": "calmo",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Dm",
+   "melodia": "D4:3 -:1",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.4,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A",
+   "melodia": "C#5:2 A4:2",
+   "violao": 0.35,
+   "pulso": "nota",
+   "cordas": 0.45,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Dm",
+   "melodia": "-:4",
+   "violao": 0.12,
+   "pulso": "nota",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "C5:1 A4:1 F4:1 A4:1",
+   "violao": 0.9,
+   "pulso": "milonga",
+   "cordas": 0.4,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 C5:1 E5:2",
+   "violao": 0.9,
+   "pulso": "milonga",
+   "cordas": 0.45,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A#",
+   "melodia": "D5:1 F5:1 D5:2",
+   "violao": 0.85,
+   "pulso": "milonga",
+   "cordas": 0.5,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "C5:2 A4:2",
+   "violao": 0.8,
+   "pulso": "milonga",
+   "cordas": 0.5,
+   "gaita": 0.2,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "A#",
+   "melodia": "D5:2 F5:2",
+   "violao": 0.75,
+   "pulso": "calmo",
+   "cordas": 0.6,
+   "gaita": 0.25,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Csus",
+   "melodia": "-:4",
+   "violao": 0.25,
+   "pulso": "nota",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "F5:2 C5:1 A4:1",
+   "violao": 0.8,
+   "pulso": "calmo",
+   "cordas": 0.8,
+   "gaita": 0.3,
+   "canta": "ambos",
+   "forca": 0.8
+  },
+  {
+   "acorde": "A#",
+   "melodia": "D5:2 F5:2",
+   "violao": 0.75,
+   "pulso": "calmo",
+   "cordas": 0.75,
+   "gaita": 0.3,
+   "canta": "ambos",
+   "forca": 0.78
+  },
+  {
+   "acorde": "Dm",
+   "melodia": "A4:2 F4:2",
+   "violao": 0.5,
+   "pulso": "calmo",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 A4:1 C5:2",
+   "violao": 0.65,
+   "pulso": "calmo",
+   "cordas": 0.4,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:1 C5:1 F5:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  }
+ ]
+}

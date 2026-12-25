@@ -1,0 +1,169 @@
+{
+ "titulo": "Ela Sabe",
+ "assunto": "o que a IA muda daqui a 10 anos: quem escolhe por nós",
+ "resumo": "Em 2036 todo mundo pergunta tudo para uma luz que nunca erra, e ninguém escolhe mais nada. Uma noite a filha pergunta à mãe o que ela quer. A mãe olha para a luz, e a luz se apaga em vez de responder. A mãe quer ver o sol. A luz, sozinha na janela, sabia.",
+ "pecas": [
+  "a luz que responde tudo",
+  "a pergunta da filha"
+ ],
+ "virada": "C07",
+ "auge": "C08",
+ "cartao": {
+  "linhas": [
+   "Vem, filha.",
+   "Hoje eu não perguntei."
+  ],
+  "cor": [
+   0.35,
+   0.75,
+   1.0
+  ],
+  "forma": "linha"
+ },
+ "elenco": {
+  "MAE": "mulher de 36, cabelo preto em coque, vestido cinza",
+  "FILHA": "menina de 7, dois coques, casaco amarelo",
+  "LUZ": "bola de luz azulada do tamanho de uma laranja, que flutua"
+ },
+ "lugares": {
+  "sala": "mesa e janela para a cidade",
+  "cidade": "torres altas com janelas acesas, passarela",
+  "campo": "coxilha com sol nascendo"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "De manhã, a mãe e a filha à mesa. Uma bola de luz azul flutua entre as duas e brilha quando a mãe olha.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "2036. Eu perguntava|tudo para a luz.",
+   "ini": 0.8,
+   "som": null,
+   "entra": "preto",
+   "fundo": 4.0
+  },
+  {
+   "id": "C02",
+   "ve": "Cidade do futuro ao anoitecer, torres e carros no céu. Quatro pessoas andam em fila, cada uma atrás da sua luz.",
+   "lugar": "cidade",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.4,
+   "frase": "O que comer. Onde morar.|Com quem casar.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Um caminho que se divide em dois. A luz vai para um lado e a mãe vai atrás, sem olhar o outro.",
+   "lugar": "campo",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 4.6,
+   "frase": "A luz nunca errava.",
+   "ini": 0.6,
+   "som": "vento",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "Noite na sala. Mãe, pai e filha sentados lado a lado, cada um com a sua luz no rosto. Ninguém se olha.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "Em casa|ninguém discutia mais.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "funde"
+  },
+  {
+   "id": "C05",
+   "ve": "A filha empurra a luz dela para o lado, vira o rosto e olha para a mãe.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.8,
+   "frase": "Minha filha perguntou:|mãe, o que você quer?",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C06",
+   "ve": "De perto: a mãe abre os olhos, pensa, e vira o rosto para a luz.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 4.6,
+   "frase": "Eu olhei para a luz.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C07",
+   "ve": "A bola de luz, de perto. Ela enfraquece devagar e se apaga.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.0,
+   "frase": "E ela não respondeu.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C08",
+   "ve": "Sala quase escura, só a claridade da janela. A mãe olha para as próprias mãos. A mão da filha entra e segura a dela. A mãe levanta o rosto.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.2,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "Nascer do sol no alto da coxilha. A mãe e a filha de mãos dadas, de costas, com o sol grande na frente.",
+   "lugar": "campo",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 5.6,
+   "frase": "Eu quis ver o sol.",
+   "ini": 1.0,
+   "som": "vento",
+   "entra": "funde"
+  },
+  {
+   "id": "C10",
+   "ve": "Dentro de casa, a bola de luz apagada na janela. Lá fora, longe, as duas. A luz se acende de novo, bem fraca.",
+   "lugar": "sala",
+   "espelho": null,
+   "camera": "",
+   "luz": "",
+   "dur": 6.0,
+   "frase": "Acho que a luz|apagou de propósito.",
+   "ini": 2.2,
+   "som": null,
+   "entra": "corte",
+   "y": 250,
+   "fundo": 3.0
+  }
+ ],
+ "feito_a_mao": true
+}

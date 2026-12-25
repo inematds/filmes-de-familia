@@ -1,0 +1,156 @@
+{
+ "compasso": 3.66,
+ "clima": "Cantiga de ninar em sol; duas notas repetidas fazem o papel das batidinhas; ela se perde no meio e volta inteira no fim.",
+ "partes": [
+  {
+   "acorde": "G",
+   "melodia": "B4:1 B4:1 D5:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.1,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "G4:1 G4:1 B4:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.12,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "E5:1 E5:1 D5:2",
+   "violao": 0.65,
+   "pulso": "calmo",
+   "cordas": 0.2,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "D",
+   "melodia": "A4:1 A4:1 B4:2",
+   "violao": 0.65,
+   "pulso": "calmo",
+   "cordas": 0.2,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "B4:2 G4:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Am",
+   "melodia": "C5:2 A4:2",
+   "violao": 0.6,
+   "pulso": "calmo",
+   "cordas": 0.38,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "C",
+   "melodia": "E4:3 -:1",
+   "violao": 0.55,
+   "pulso": "calmo",
+   "cordas": 0.38,
+   "gaita": 0.15,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "D",
+   "melodia": "F#4:2 A4:2",
+   "violao": 0.5,
+   "pulso": "calmo",
+   "cordas": 0.3,
+   "gaita": 0.15,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Em",
+   "melodia": "-:4",
+   "violao": 0.3,
+   "pulso": "nota",
+   "cordas": 0.2,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "Dsus",
+   "melodia": "-:2 A4:1 A4:1",
+   "violao": 0.35,
+   "pulso": "calmo",
+   "cordas": 0.15,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "B4:1 B4:1 D5:2",
+   "violao": 0.8,
+   "pulso": "calmo",
+   "cordas": 0.7,
+   "gaita": 0.3,
+   "canta": "ambos",
+   "forca": 0.8
+  },
+  {
+   "acorde": "C",
+   "melodia": "E5:1 E5:1 G5:2",
+   "violao": 0.8,
+   "pulso": "calmo",
+   "cordas": 0.75,
+   "gaita": 0.35,
+   "canta": "ambos",
+   "forca": 0.8
+  },
+  {
+   "acorde": "D",
+   "melodia": "-:2 A4:1 A4:1",
+   "violao": 0.5,
+   "pulso": "calmo",
+   "cordas": 0.35,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "B4:1 B4:1 D5:2",
+   "violao": 0.55,
+   "pulso": "calmo",
+   "cordas": 0.3,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  },
+  {
+   "acorde": "G",
+   "melodia": "G4:4",
+   "violao": 0.4,
+   "pulso": "nota",
+   "cordas": 0.25,
+   "gaita": 0,
+   "canta": "violao",
+   "forca": 0.66
+  }
+ ]
+}
