@@ -35,7 +35,7 @@
   "portao": "Portão baixo de madeira na frente da casa do vizinho, em rua de terra. O portão fica à direita, a rua se abre à esquerda. Ao fundo, coxilha escura e a casinha da avó, pequena, com a janela acesa.",
   "quarto": "quartinho das crianças: uma cama de madeira com coberta de retalhos de cores quietas, parede de barro, a porta entreaberta para a cozinha, por onde entra luz quente",
   "fresta": "a cozinha vista do escuro do quarto, pela porta entreaberta: o batente e a folha da porta emolduram a mesa e o lampião",
-  "padaria": "padaria pequena e simples: forno de tijolo aceso à esquerda, prateleiras de madeira cheias de pães ao fundo, um balcão de madeira na frente, uma janela com o céu de antes do amanhecer. Nada escrito"
+  "padaria": "padaria pequena e simples: forno de tijolo aceso à esquerda, prateleiras de madeira ainda vazias ao fundo, um balcão de madeira na frente, uma janela com o céu de antes do amanhecer. Nada escrito"
  },
  "cenas": [
   {
@@ -128,7 +128,7 @@
   },
   {
    "id": "C09",
-   "ve": "Ainda é noite na janela. Numa padaria pequena, com prateleiras cheias de pães, a neta adulta acende o lampião em cima do balcão, e o lugar inteiro se ilumina.",
+   "ve": "Ainda é noite na janela. Numa padaria pequena, de prateleiras ainda vazias, a neta adulta acende o lampião em cima do balcão, e o lugar inteiro se ilumina.",
    "lugar": "padaria",
    "espelho": null,
    "dur": 5.0,
@@ -158,7 +158,7 @@
   },
   {
    "id": "C12",
-   "ve": "A mesma mesa, muitos anos depois, com o forno aceso. A neta adulta, de pé no lugar que era da avó, põe um pão inteiro no prato da avó, agora de cabelo branco, que o segura com as duas mãos. O irmão, já adulto, está sentado quieto no mesmo lugar em que comia quando criança.",
+   "ve": "É de manhã. A mesma mesa, muitos anos depois, com o forno aceso. A neta adulta, de pé no lugar que era da avó, põe um pão inteiro no prato da avó, agora de cabelo branco, que o segura com as duas mãos. O irmão, já adulto, está sentado quieto no mesmo lugar em que comia quando criança.",
    "lugar": "cozinha",
    "espelho": "C05",
    "dur": 6.2,
@@ -176,5 +176,19 @@
    "som": "fogo",
    "entra": "corte"
   }
- ]
+ ],
+ "musica_pronta": {
+  "arquivo": "kie/v2.mp3",
+  "credito": "trilha original, feita no Suno",
+  "trechos": [
+   {
+    "de": 0,
+    "ini": 0,
+    "dur": 72.9,
+    "entra": 0.05,
+    "sai": 3.0,
+    "ganho": 1.0
+   }
+  ]
+ }
 }

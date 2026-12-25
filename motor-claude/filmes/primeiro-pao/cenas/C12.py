@@ -4,7 +4,7 @@ DUR = 6.2
 
 def monta():
     """A C03 anos depois: a neta serve o pão inteiro e a avó o segura com as duas mãos. Mesmo quadro, com aproximação sem volta."""
-    ceu("noite", estrelas=1, forca=1.5, luz=.5); K = Cozinha(forno=1, pratos=("menina",))
+    ceu("manha", forca=.8, luz=.4); K = Cozinha(forno=1, lamp=20, enche=75, contra=24, pratos=("menina",))      # mesma manhã da C13
     painel((.15, -1.5, 1.95), (0, .36, 1.05), 9, .6, (1, .74, .48))                # reforço quente no rosto da avó e no pão
     a, n, i = avo(2), neta(2), neto(2); P = pao()
     x, y, z = PRATOS["menina"]; ALTO, POUSO = V((-.33, .24, 1.19)), V((x, y, z + .012))      # o pão passa por cima do lampião e desce à direita dele

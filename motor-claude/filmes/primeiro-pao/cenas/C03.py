@@ -13,7 +13,8 @@ def monta():
     B0, BM, B1 = V((.20, -.50, 1.10 + h)), V((.46, -.66, 1.11 + h)), V((.47, -.79, 1.14 + h))
     PEGA_AVO, PEGA_VIZ = V((-.05, .06, -.02)), V((.09, -.06, -.01))             # cada um segura por baixo, na sua ponta
     AVO_FIM, VIZ_INI = V((.24, -.42, 1.02 + h)), V((.60, -.95, 1.00 + h))
-    MAOS = V((-.75, -.17, .60 + H(-.75, -.17)))                                  # onde as mãos dos irmãos se encontram
+    LUGAR_NETO = (-1.18, -.05, 24)                                               # mais à esquerda que MARCA_NETO: abre um vão entre os irmãos
+    MAOS = V((-.86, -.17, .61 + H(-.86, -.17)))                                  # as mãos dadas, no meio do vão, longe da saia e da calça
 
     def poe(p, marca, graus=None):
         x, y, g = marca; p.em(x, y, H(x, y), g if graus is None else graus); return p
@@ -40,13 +41,13 @@ def monta():
         vi.cabeca.rotation_euler.x += math.radians(9 * aceno)                    # agradece com a cabeça
         vi.rosto()
 
-        # neta: lampião na mão esquerda, o irmão na direita
+        # neta: lampião na mão esquerda, o irmão na direita, com o braço quase esticado até ele
         poe(na, MARCA_NETA).corpo_(lado=.6 * math.sin(t * 1.3)); lampiao_na_mao(na, P.L, "e", ("t", .06, -.50, .42)); P.L.lig(1, t)
-        na.mao("d", MAOS + V((.005, 0, .02)), cotovelo=(.5, .2, -.8))
+        na.mao("d", MAOS + V((.028, 0, .008)), cotovelo=(.1, .6, -.5))
         na.olha(B + V((0, 0, .06)), k=.6).pisca_em(t, 1.1, 3.6, sorri=.3)
 
         # neto: com sono, de mão dada
-        poe(no, MARCA_NETO).corpo_(lado=1.2 * math.sin(t * 1.1 + 1)); no.mao("e", MAOS + V((-.005, 0, -.015)), cotovelo=(.5, .2, -.8)).mao("d", None)
+        poe(no, LUGAR_NETO).corpo_(lado=1.2 * math.sin(t * 1.1 + 1)); no.mao("e", MAOS + V((-.026, -.012, -.005)), cotovelo=(.1, .6, -.5)).mao("d", None)
         no.olha(B + V((0, 0, .06)), tomba=4, k=.55).pisca_em(t, .6, 2.1, 4.1, triste=.3)
 
         geada.anda(t)

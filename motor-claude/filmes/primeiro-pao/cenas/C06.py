@@ -15,22 +15,26 @@ def monta():
     pega = V((.078, .215, .826))
 
     def quadro(t):
-        junta = rampa(t, .5, 2.6); desce = rampa(t, 2.6, 2.95); sobe = rampa(t, 3.1, 4.5); solta = rampa(t, 4.9, 5.5)
+        junta = rampa(t, .5, 2.6); desce = rampa(t, 2.6, 2.95); sobe = rampa(t, 3.1, 4.4); abre = rampa(t, 3.7, 4.3); come = rampa(t, 4.5, 4.9)
         senta_no_banco(p, LUGAR_FRESTA).corpo_(frente=13 - 4 * sobe + .4 * math.sin(t * 1.6))
 
         # a cabeça vem antes das mãos: a mão direita precisa saber onde está a boca
-        p.olha(monte.lerp(V((-.05, -.60, 1.0)), sobe), k=.55).pisca_em(t, 1.7, 3.3, 4.75, triste=.8); ossos()
-        boca = p.cabeca.matrix_world @ V((0, -p.R * 1.03, p.R * .36))
+        p.olha(monte.lerp(V((-.05, -.60, 1.0)), sobe), k=.55).pisca_em(t, 1.7, 3.3, 4.75, triste=.8)
+        g = 1 + 2.2 * abre; p.boca.scale = (g, g, 1); ossos()                    # a boca se abre para receber os farelos
+        boca = p.cabeca.matrix_world @ V((0, -p.R * 1.03, p.R * .36)); dentro = p.cabeca.matrix_world @ V((0, -p.R * .85, p.R * .36))
 
         w = d0.lerp(d1, junta).lerp(pega, desce)
-        w = w.lerp(boca + V((-.068, -.020, -.050)), sobe) + V((0, -.04 * math.sin(math.pi * sobe), 0))
-        w = w + V((-.03, -.03, -.09)) * solta                                    # no fim a mão baixa e o rosto fica livre
+        w = w.lerp(boca + V((-.082, -.035, -.066)), sobe) + V((0, -.04 * math.sin(math.pi * sobe), 0))    # a ponta dos dedos encosta na boca e fica até o fim
         p.mao("d", w, cotovelo=(mistura(.9, .8, sobe), mistura(.2, .1, sobe), mistura(.3, -.6, sobe)))
         p.mao("e", e0.lerp(e1, junta) + V((.05, .01, 0)) * sobe, cotovelo=(.9, .2, .3))
 
-        # os farelos: espalhados, no montinho, na ponta dos dedos
-        ossos(); ponta = p.bracos["d"][2].matrix_world @ V((0, 0, -.10))
-        G.junta(junta, monte.lerp(ponta, rampa(t, 2.9, 3.1))).some(t > 4.65)
+        # os farelos: espalhados, no montinho, na ponta dos dedos (do lado da câmera)
+        ossos(); ponta = p.bracos["d"][2].matrix_world @ V((0, 0, -.10)) + V((0, -.018, .004)) * sobe
+        G.junta(junta, monte.lerp(ponta, rampa(t, 2.9, 3.1)))
+        for k, (o, _, _) in enumerate(G.L):                                      # dois terços entram na boca; o resto continua à vista nos dedos
+            vai = k % 3 != 0
+            if vai: o.location = o.location.lerp(dentro, come)
+            o.hide_render = vai and come >= 1
 
         F.vive(t); camera(**{**QUADRO_FRESTA, "pos": (-.20, -3.2 + .02 * t, 1.35)})
     return quadro

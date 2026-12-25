@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor-claude: a conferência cena a cena aprovou erro entre cenas (prateleira cheia antes da primeira fornada; noite no meio da manhã) | olhar a folha do filme inteiro antes do desenho final; avisado no README do motor | prompt |
+| 2026-12-24 | Agnes: lenço da avó e lampião em todas as fichas, ninguém envelhecia, mãos sujas | estilo sem citar o objeto; ficha de outra idade sem a ficha jovem como referência (`de: []`); regra da graxa só quando o pedido fala em graxa (`kit/imagem.py`) | prompt |
 | 2026-12-24 | motor-claude: com `DISPLAY` de tela remota, o Blender desenhava sem a placa de vídeo, 45 s por quadro | o motor tira o `DISPLAY` antes de chamar; caiu para 0,75 s | infra |
 | 2026-12-24 | motor-claude: `import musica` pegava o `kit/musica.py`, de mesmo nome, e a etapa da trilha parava | carrega pelo caminho do arquivo; um teste confere | infra |
 | 2026-12-24 | motor-claude: fio de lã com relevo no material saía preto | material próprio para o fio, sem relevo | infra |

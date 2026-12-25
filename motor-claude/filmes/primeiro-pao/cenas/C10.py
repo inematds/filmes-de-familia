@@ -5,7 +5,18 @@ DUR = 5.2
 def monta():
     """A neta tira o primeiro pão da fornada, põe sozinho no balaio da avó e diz que não aos fregueses."""
     ceu("madrugada", luz=.5); P = Padaria()
+    for o in list(bpy.context.scene.collection.objects):      # é o primeiro pão do dia: as prateleiras ainda estão vazias
+        if o.name.startswith("pao"):
+            for c in o.children: c.hide_render = True
     p = neta(2); f1, f2 = fregues(1), fregues(2)
+
+    # a boca dela: um fio de lã mais largo e escuro, que se curva no sorriso e se lê de longe
+    p.boca.hide_render = True; R = p.R; mb = feltro((.10, .028, .022), var=.05, relevo=.1); N = 24
+    boca = [bola(R * .036, mb, p.cabeca, sub=2, amassa=0, nome="boca") for _ in range(N + 1)]
+
+    def sorriso(s):
+        w, sobe = mistura(.20, .37, s), mistura(.02, .18, s)
+        for j, b in enumerate(boca): u = 2 * j / N - 1; b.location = na_face(R, w * u, .34 + sobe * u * u, .02)
 
     # a fornada: o lugar da frente, à direita, é o do primeiro pão
     T = tabuleiro(0); T.location = TABULEIRO_BALCAO
@@ -23,7 +34,7 @@ def monta():
     P1 = V((.15, .10, 1.17))                           # recua por cima da fornada
     P2 = V((.38, .20, 1.17))                           # atrás da alça
     B1 = V((bx, by, fundo + .06)); B2 = V((bx, by, fundo))      # passa por baixo da alça e pousa
-    NA_ALCA = V((bx + .01, by + .045, bz + .035)); FREGUESES = V((.75, -1.10, 1.52)); LADO = V((.85, .52, 0))
+    NA_ALCA = V((bx + .01, by + .045, bz + .035)); FREGUESES = V((.75, -1.10, 1.52))
 
     def caminho(t):
         q = A.lerp(A1, rampa(t, .65, 1.10))
@@ -40,10 +51,11 @@ def monta():
         chega = pega + V((.05, .08, .10)) * (1 - rampa(t, 0, .6))
         p.mao("e", chega.lerp(NA_ALCA, solta), cotovelo=(.9, .1, -.25)); p.mao("d", (-.22, .24, 1.0), cotovelo=(.6, .3, -.7))
 
-        # o olhar vai do pão aos fregueses, e a cabeça faz que não
-        g = rampa(t, 2.75, 3.25); nao = math.sin(2 * math.pi * (t - 3.2) / .75) * rampa(t, 3.15, 3.4) * (1 - rampa(t, 4.4, 4.75))
-        p.olha((q + V((0, 0, .05))).lerp(FREGUESES, g) + LADO * (.45 * nao), k=mistura(.5, 1, g))
-        p.pisca_em(t, 1.2, 2.85, 4.75, sorri=.3 + .7 * rampa(t, 2.7, 3.3))
+        # o olhar vai do pão aos fregueses, e a cabeça faz que não: giro largo, que passa pela frente da câmera
+        g = rampa(t, 2.55, 3.0); nao = -math.sin(2 * math.pi * (t - 3.0) / .8) * rampa(t, 2.95, 3.2) * (1 - rampa(t, 4.85, 5.1))
+        p.olha((q + V((0, 0, .05))).lerp(FREGUESES, g), k=mistura(.5, 1, g))
+        p.cabeca.rotation_euler.z += math.radians(-9 * g + 27 * nao)
+        s = .3 + .7 * rampa(t, 2.1, 2.75); p.pisca_em(t, 1.2, 2.5, 4.2, sorri=s); sorriso(s)
 
         # os fregueses esperam: seguem o pão e depois olham para ela
         olho = (q + V((0, 0, .05))).lerp(V((.05, .45, 1.58)), rampa(t, 2.9, 3.5))

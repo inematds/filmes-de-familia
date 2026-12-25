@@ -5,6 +5,9 @@ DUR = 5.0
 def monta():
     """A neta adulta leva um palito aceso ao lampião do balcão; o pavio pega e a padaria inteira clareia."""
     ceu("noite", estrelas=1, luz=.4); P = Padaria(); p = neta(2)
+    for o in list(bpy.context.scene.collection.objects):      # antes da primeira fornada: prateleiras vazias, como na C10
+        if o.name.startswith("pao"):
+            for c in o.children: c.hide_render = True
     # o palito: vara fina de 0,17 m, com a ponta em (0, 0, -.17), e a chaminha que anda na ponta
     C = .17; palito = capsula(.0055, C, feltro((.46, .33, .19), var=.2), None, .0045, nome="palito"); palito.rotation_mode = "QUATERNION"
     chama = bola(.013, luz_propria((1.0, .52, .16), 12, False), None, (0, 0, 0), (.75, .75, 1.7), sub=2, amassa=0, nome="chaminha"); chama.visible_shadow = False

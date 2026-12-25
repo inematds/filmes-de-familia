@@ -1,6 +1,6 @@
 # Motor 100% Claude
 
-Você dá um assunto e sai um curta de família, mudo, com bonecos de feltro. **Nenhum gerador de imagem, de vídeo ou de música entra aqui.**
+Você dá um assunto e sai um curta de família, mudo, com bonecos de feltro. **Nenhum gerador de imagem nem de vídeo entra aqui.** A trilha também sai do código; quem quiser música de estúdio pode trocar pela do Kie (abaixo).
 O Claude pesquisa, escreve a história, modela e anima cada cena em código, olha o resultado, conserta e compõe a trilha. O Blender, que é
 grátis e roda no seu computador, só desenha o que o código manda.
 
@@ -35,12 +35,22 @@ Parou no meio? `segue <nome>` continua: o que não mudou não é refeito. Não g
 Claude Code na assinatura (o motor tira as chaves de API do ambiente), Blender 4.0, ffmpeg, Python com numpy, scipy, opencv e Pillow.
 Uma placa de vídeo faz diferença: 0,75 s por quadro de teste contra 45 s sem ela.
 
+## Música pronta (opcional)
+
+`python3 kie.py filmes/<nome>/kie.json ../output/claude/<nome>/kie` pede a música ao Kie (Suno) e baixa as versões: 12 créditos por pedido, e o `pedido.txt` evita pagar duas vezes. Depois, no `filme.json`:
+
+`"musica_pronta": {"arquivo": "kie/v0.mp3", "credito": "...", "trechos": [{"de": 0, "ini": 0, "dur": 72.9, "entra": 0.05, "sai": 3.0, "ganho": 1.0}]}`
+
+`de` é o ponto da música, `ini` o ponto do filme. Dois trechos servem para emendar e fazer a música subir na cena certa. Sem esse campo, toca a trilha em código.
+
 ## O que já rodou
 
 Em 24/12/2026, dois filmes:
 
-- **Falta Uma** (1min49, 20 cenas), a luta de um criador de ovelhas. A história e as cenas foram escritas numa sessão de conversa com o Claude, que olhou as folhas de imagens e corrigiu; a etapa automática do olho não foi usada nele. O motor desenhou, tocou a música e montou.
-- **O Primeiro Pão** (27 s, 4 cenas), feito pelo comando `novo` a partir de uma frase, sem ninguém mexer na história nem nas cenas. As 4 passaram na primeira olhada. A capa foi escrita à parte.
+- **Falta Uma** (1min53, 21 cenas), a luta de um criador de ovelhas. A história e as cenas foram escritas numa sessão de conversa com o Claude, que olhou as folhas de imagens e corrigiu; a etapa automática do olho não foi usada nele.
+- **O Primeiro Pão** (1min13, 13 cenas). Começou como teste de 4 cenas do comando `novo` (`filmes/teste-pao`). A história completa foi escrita na conversa, e o motor escreveu, olhou e consertou sozinho as 9 cenas novas.
 
-**O que ainda não rodou:** o comando `novo` num filme inteiro, de 90 segundos ou mais, e o conserto automático de uma cena reprovada, porque nenhuma foi.
+**O que o olho automático não pega:** ele confere uma cena por vez, então não vê erro entre cenas. No pão, passaram prateleiras cheias antes da primeira fornada e uma noite no meio da manhã. Olhe a folha do filme inteiro antes do desenho final.
+
+**O que ainda não rodou:** o comando `novo` do assunto até um filme inteiro, sem ninguém mexer na história.
 Um filme de 20 cenas levou cerca de 25 minutos de desenho e montagem, com a placa de vídeo dividida com outros trabalhos.
