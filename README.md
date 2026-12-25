@@ -6,23 +6,23 @@
 
 ## O que é
 
-**Filmes de Família são três curtas de animação feitos com IA, o kit que fez os três e um motor que faz o próximo: você
+**Filmes de Família são treze curtas de animação feitos com IA, o kit que fez os três primeiros e um motor que faz o próximo: você
 dá um assunto e ele leva até o filme.** Serve para quem guarda a história de alguém que cuidou da família e nunca editou
 um vídeo. Você dá o assunto, ou conta a lembrança, e aprova cada etapa. A IA escreve as cenas, desenha e anima; os
 programas deste repositório põem as frases, os sons e a música e montam o filme. Aqui estão o pedido de cada cena, a
 montagem, quanto custou e o que deu errado. Você precisa do Claude Code e do Codex, por assinatura, e de um gerador de vídeo.
 
-**O motor é novo.** Ele já escreveu histórias, fez o ensaio e montou um filme. Desenhar e animar um filme novo inteiro por ele
-ainda não rodou.
+**O motor é novo.** Ele já escreveu histórias e já desenhou, animou e montou filmes com histórias que estavam escritas. As duas metades
+ainda não rodaram juntas, do assunto ao filme pronto.
 
 ## 📖 Guia de uso
 
-Guia completo, com os três filmes inteiros, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
+Guia completo, com os treze filmes inteiros, os cinco formatos, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
 
-🎬 No YouTube: [O Fio Vermelho, versão do HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo, versão do Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versão do Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo, versão do Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versão do Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8)
+🎬 No YouTube: [O Fio Vermelho, versão do HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo, versão do Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versão do Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo, versão do Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versão do Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [O Coração do Alemão, versão de 90 s](https://www.youtube.com/watch?v=8LL7Mdb39b0)
 
 - Construir do zero, da pasta vazia ao filme: [PLAYBOOK.md](PLAYBOOK.md)
-- As cenas dos nossos filmes: [roteiro/](roteiro/) (conta o final dos três)
+- As cenas dos três primeiros filmes: [roteiro/](roteiro/) (conta o final dos três)
 - Todos os números medidos: [docs/DADOS.md](docs/DADOS.md) (também conta o final)
 
 ## Para começar sem programar
@@ -76,10 +76,10 @@ traz de volta os desenhos e clipes de antes, sem gerar nem cobrar de novo. `esta
 - **Escreve em português do Brasil.** Para outra língua, traduza as frases em `filme.json` antes do ensaio.
 - **Nunca publica.**
 
-**O que já rodou, em 24/12/2026:** a história, as paradas, o ensaio e a montagem. **O que ainda não rodou:** desenhar e animar
-um filme novo pelo motor. Os três filmes daqui foram feitos com o mesmo kit, peça por peça.
+**O que já rodou, em 24/12/2026:** a história, as paradas, o ensaio e a montagem. Com histórias já escritas, também o desenho e os
+clipes de três filmes: O Coração do Alemão, Falta Uma e O Primeiro Pão. **O que ainda não rodou:** tudo de uma vez, do assunto ao filme.
 
-## Os três filmes
+## Os três primeiros filmes
 
 | | O Fio Vermelho | No Colo | Depois Eu Ligo |
 |---|---|---|---|
@@ -91,6 +91,26 @@ um filme novo pelo motor. Os três filmes daqui foram feitos com o mesmo kit, pe
 
 Ninguém fala nos filmes. A imagem, poucas frases na tela e a música contam tudo.
 
+## Os outros filmes e os cinco formatos
+
+São treze histórias, em dezoito versões. Todas estão inteiras no [guia](https://inematds.github.io/filmes-de-familia/guia/#filmes).
+
+| Grupo | Filmes |
+|---|---|
+| Família | O Fio Vermelho · No Colo · Depois Eu Ligo · Falta Uma · O Primeiro Pão · O Coração do Alemão (90 s e versão longa) |
+| A escada da IA, do AL1 ao AL6 | Seis Degraus · A Tela Preta · Duas Janelas · Hoje Eu Janto em Casa |
+| O futuro da IA | De Dia (2028) · Duas Batidinhas (2031) · O Último Bolo (2046) |
+
+| Formato | Quem desenha | Quem anima | Gasto, além das assinaturas | Onde usamos |
+|---|---|---|---|---|
+| 1 | Codex | Magnific | 110 ou 280 créditos por segundo de clipe | O Fio Vermelho, No Colo, Depois Eu Ligo |
+| 2 | Codex | Agnes | US$ 0 por clipe, com limite por dia | No Colo e Depois Eu Ligo, segunda versão |
+| 3 | Agnes | Magnific | 11.330 créditos no filme | O Coração do Alemão, 90 s |
+| 4 | Agnes | Agnes | US$ 0 por desenho e por clipe; 12 créditos do Kie na música | Falta Uma e O Primeiro Pão, segunda versão |
+| 5 | Claude, em código, com o Blender | o mesmo código | nada; 12 créditos do Kie quando a música é do Suno | O Coração do Alemão, versão longa; os quatro da escada; os três do futuro; Falta Uma e O Primeiro Pão, primeira versão |
+
+O código do formato 5 ainda não está neste repositório.
+
 ## Quanto custa
 
 O kit é grátis. Para fazer o seu filme, você precisa já ter um plano pago do ChatGPT, que inclui o Codex, a IA que desenha.
@@ -99,7 +119,7 @@ A história e os desenhos gastam a cota dessas assinaturas, sem cobrança por us
 gastam créditos. Os preços de hoje: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) e
 [Magnific](https://www.magnific.com/pricing).
 
-**Quanto custaram os nossos três,** medido em 22 e 23/12/2026:
+**Quanto custaram os três primeiros,** medido em 22 e 23/12/2026:
 
 | O quê | Custo |
 |---|---|

@@ -1,6 +1,6 @@
 # DADOS: fatos medidos do projeto (fonte do guia, do README e do PLAYBOOK)
 
-Tudo aqui foi medido de 22 a 24/12/2026, neste projeto. Número que não está aqui não entra em página nenhuma.
+Tudo aqui foi medido de 22 a 25/12/2026, neste projeto. Número que não está aqui não entra em página nenhuma.
 
 ## Os três filmes
 
@@ -56,8 +56,9 @@ Os três falam de quem cuidou da gente: a avó, a mãe e o pai. Cada filme tem u
 
 ## O motor: do assunto ao filme (medido em 24/12/2026)
 
-O que rodou: a história, as paradas, o ensaio e a montagem. **Desenhar e animar um filme novo pelo motor ainda não rodou:** a cota
-de imagem do Codex acabou durante a construção. Agnes e Magnific foram testados com dublês, sem rede.
+O que rodou: a história, as paradas, o ensaio e a montagem. Ainda em 24/12, o motor também desenhou, animou e montou três filmes com
+histórias que já estavam escritas: O Coração do Alemão (Agnes e Magnific), Falta Uma e O Primeiro Pão (só Agnes). **O que ainda não rodou:**
+as duas metades juntas, do assunto ao filme pronto.
 
 - **A história leva de 8 a 12 minutos,** com o computador ocupado em outros trabalhos. São de 19 a 29 perguntas à IA (medido com Claude
   Opus 5.6), cada uma num processo novo: uma cria oito ideias, dois leitores dizem quais são sobre o assunto, uma plateia de três votos escolhe três, as
@@ -92,7 +93,32 @@ de imagem do Codex acabou durante a construção. Agnes e Magnific foram testado
   havia um erro que ninguém tinha visto: a mãe devia olhar para o alto da escada, e a escada sobe atrás dela.
 - **Custo:** cota da assinatura de quem escreve: de 135 a 207 mil tokens de entrada e de 111 a 143 mil de saída por história. Medimos com o Claude Code; escrever pelo Codex ainda não rodou de verdade.
 
+## Os outros dez filmes e os cinco formatos (24 e 25/12/2026)
+
+São treze histórias em dezoito versões. As três primeiras estão no começo deste arquivo. As outras:
+
+| Filme | Duração | Cenas | Versões |
+|---|---|---|---|
+| Falta Uma | 113 s | 21 | bonecos em código (música do Suno) e Agnes |
+| O Primeiro Pão | 73 s | 13 | bonecos em código (música do Suno) e Agnes |
+| O Coração do Alemão | 90 s | 19 | desenhos do Agnes, clipes do Magnific |
+| O Coração do Alemão, versão longa | 154 s | 27 | bonecos em código |
+| Seis Degraus, A Tela Preta, Duas Janelas, Hoje Eu Janto em Casa | 66, 59, 60 e 66 s | 11, 10, 10 e 11 | bonecos em código |
+| De Dia, Duas Batidinhas, O Último Bolo | 55, 56 e 64 s | 9, 9 e 11 | bonecos em código |
+
+- **Desenho no Agnes** (`FILMES_DESENHO=agnes`): US$ 0 por desenho. Entrou quando a cota do Codex acabou, em O Coração do Alemão.
+- **Magnific em O Coração do Alemão:** 11.330 créditos (103 s de clipe, a 110 por segundo).
+- **Só Agnes:** o serviço recusou pedidos por limite no meio do trabalho; um programa esperou e retomou. Na primeira leva, o lampião
+  apareceu em todos os retratos e ninguém envelhecia: a frase de estilo citava o objeto, e o retrato jovem, usado como referência, travava a
+  idade. Refizemos os retratos sem referência de um para o outro.
+- **Bonecos em código:** o Claude escreve personagens, cenários e movimento, e o Blender 4.0 desenha. Um filme de 20 cenas levou cerca de
+  25 minutos para desenhar e montar, com a placa de vídeo dividida com outros trabalhos. Sem placa, 45 s por quadro de teste, contra 0,75 s.
+- **Música do Suno, pelo Kie:** 12 créditos do Kie por pedido. Foram dois pedidos, um por história.
+- **O que passou na conferência cena a cena e só apareceu no filme inteiro:** erro entre cenas. Em O Primeiro Pão, as prateleiras estavam
+  cheias antes da primeira fornada, e uma cena era de noite no meio da manhã. Corrigimos.
+
 ## Créditos obrigatórios
 - 'Within Our Nature' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - 'With These Hands' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - 'Chasing Daylight' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'There Was a Time' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au (O Coração do Alemão, 90 s)
