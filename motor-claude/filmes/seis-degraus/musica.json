@@ -1,0 +1,203 @@
+{
+ "compasso": 3.0375,
+ "partes": [
+  {
+   "acorde": "Am",
+   "melodia": "",
+   "violao": 0.42,
+   "canta": "violao",
+   "cordas": 0.1,
+   "gaita": 0,
+   "pulso": "nota"
+  },
+  {
+   "acorde": "F",
+   "melodia": "",
+   "violao": 0.43374999999999997,
+   "canta": "violao",
+   "cordas": 0.12,
+   "gaita": 0,
+   "pulso": "nota"
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 C5:1 E5:2",
+   "violao": 0.4475,
+   "canta": "violao",
+   "cordas": 0.14,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "G",
+   "melodia": "D5:2 B4:2",
+   "violao": 0.46125,
+   "canta": "violao",
+   "cordas": 0.16,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "Am",
+   "melodia": "E4:1 A4:1 C5:2",
+   "violao": 0.475,
+   "canta": "violao",
+   "cordas": 0.17,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:1 C5:1 A4:2",
+   "violao": 0.48875,
+   "canta": "violao",
+   "cordas": 0.19,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 C5:1 E5:2",
+   "violao": 0.5025,
+   "canta": "violao",
+   "cordas": 0.21,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "G",
+   "melodia": "D5:2 B4:2",
+   "violao": 0.51625,
+   "canta": "violao",
+   "cordas": 0.23,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "Am",
+   "melodia": "E4:1 A4:1 C5:2",
+   "violao": 0.53,
+   "canta": "violao",
+   "cordas": 0.25,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:1 C5:1 A4:2",
+   "violao": 0.54375,
+   "canta": "ambos",
+   "cordas": 0.27,
+   "gaita": 0.28,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 C5:1 E5:2",
+   "violao": 0.5575,
+   "canta": "ambos",
+   "cordas": 0.29,
+   "gaita": 0.28,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "G",
+   "melodia": "D5:2 B4:2",
+   "violao": 0.57125,
+   "canta": "ambos",
+   "cordas": 0.31,
+   "gaita": 0.28,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "Am",
+   "melodia": "E4:1 A4:1 C5:2",
+   "violao": 0.585,
+   "canta": "ambos",
+   "cordas": 0.32,
+   "gaita": 0.28,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "F",
+   "melodia": "A4:1 C5:1 A4:2",
+   "violao": 0.59875,
+   "canta": "ambos",
+   "cordas": 0.34,
+   "gaita": 0.28,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 C5:1 E5:2",
+   "violao": 0.6125,
+   "canta": "ambos",
+   "cordas": 0.36,
+   "gaita": 0.28,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "G",
+   "melodia": "",
+   "violao": 0.25,
+   "canta": "ambos",
+   "cordas": 0.08,
+   "gaita": 0,
+   "pulso": "nota"
+  },
+  {
+   "acorde": "C",
+   "melodia": "E5:1 G5:1 E5:2",
+   "violao": 0.85,
+   "canta": "ambos",
+   "cordas": 0.72,
+   "gaita": 0.55,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "G",
+   "melodia": "D5:1 B4:1 G4:2",
+   "violao": 0.85,
+   "canta": "ambos",
+   "cordas": 0.72,
+   "gaita": 0.55,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "Am",
+   "melodia": "C5:1 E5:1 A4:2",
+   "violao": 0.85,
+   "canta": "ambos",
+   "cordas": 0.72,
+   "gaita": 0.55,
+   "pulso": "milonga"
+  },
+  {
+   "acorde": "C",
+   "melodia": "E4:2 G4:2",
+   "violao": 0.5,
+   "canta": "violao",
+   "cordas": 0.35,
+   "gaita": 0,
+   "pulso": "calmo"
+  },
+  {
+   "acorde": "G",
+   "melodia": "",
+   "violao": 0.38,
+   "canta": "violao",
+   "cordas": 0.25,
+   "gaita": 0,
+   "pulso": "nota"
+  },
+  {
+   "acorde": "C",
+   "melodia": "",
+   "violao": 0.3,
+   "canta": "violao",
+   "cordas": 0.15,
+   "gaita": 0,
+   "pulso": "nota"
+  }
+ ]
+}

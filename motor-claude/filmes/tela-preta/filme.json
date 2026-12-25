@@ -1,0 +1,165 @@
+{
+ "titulo": "A Tela Preta",
+ "assunto": "o medo do terminal e o primeiro pedido em português",
+ "chamada": {
+  "quem": "você, que tem medo da tela preta",
+  "dor_ou_desejo": "desejo",
+  "nucleo": "A tela preta que assusta é onde a IA deixa de só responder e começa a trabalhar com você.",
+  "metodo": "a escada AL1 a AL6",
+  "formato": "contrario"
+ },
+ "resumo": "Osvaldo só usa a IA no chat: pergunta, copia, e o trabalho continua com ele. A tela preta dá medo, mas só espera um pedido. Ele pede em português, o cursor sai da tela, as notas voam para o lugar. Depois são três telas, um pedido em cada, e a escada segue até o AL6.",
+ "pecas": [
+  "a tela preta",
+  "o cursor",
+  "a pilha"
+ ],
+ "virada": "C07",
+ "auge": "C08",
+ "cartao": {
+  "linhas": [
+   "Ela só espera o seu pedido.",
+   "Aprenda grátis no inema.club"
+  ],
+  "cor": [
+   0.98,
+   0.8,
+   0.08
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "OSVALDO": "homem de 58, cabelo e bigode grisalhos, óculos, casaco azul"
+ },
+ "lugares": {
+  "escritorio": "escritório: mesa larga, pilha à esquerda, tela à direita, bandeja do pronto na ponta, relógio na parede",
+  "escada": "a escada de seis degraus largos, com AL1 a AL6 escritos na frente, à noite"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Osvaldo lê a resposta no chat e copia no papel. A pilha de notas está alta.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "Osvaldo só usava|a IA no chat.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "Osvaldo na escada, parado no segundo degrau. Só os dois primeiros estão acesos.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "Perguntar e copiar é o AL2.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Nove da noite. O chat está cheio de respostas e a pilha não baixou. Ele leva a mão à cabeça.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "A resposta vinha.|O trabalho ficava com ele.",
+   "ini": 0.5,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "A tela fica preta, só com o cursor. Osvaldo recua na cadeira.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "A tela preta dava medo.",
+   "ini": 0.8,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "De perto: a tela preta e o cursor amarelo, piscando, sem pressa.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.4,
+   "frase": "Ela só esperava um pedido.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C06",
+   "ve": "Na tela, ele pede para juntar as notas por mês. A IA pergunta se pode abrir a pasta. Ele diz sim.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 6.4,
+   "frase": "Ele pediu em português.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "teclas",
+     "dur": 2.2,
+     "ini": 0.6,
+     "g": 0.3
+    },
+    {
+     "som": "teclas",
+     "dur": 0.5,
+     "ini": 4.6,
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "ve": "O cursor salta da tela para a mesa, na frente dele. Osvaldo abre as mãos, espantado.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.6,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C08",
+   "ve": "As notas voam da pilha para a bandeja, uma atrás da outra, com três cursores correndo na mesa.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "Três telas acesas, um cursor na frente de cada uma. Osvaldo no meio, com a xícara na mão.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.4,
+   "frase": "Um pedido em cada tela.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C10",
+   "ve": "Na escada, ele sobe do segundo para o terceiro degrau. Os de cima se acendem até o sexto.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 6.0,
+   "frase": "O terminal abre|os outros degraus.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte"
+  }
+ ],
+ "feito_a_mao": true
+}

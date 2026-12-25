@@ -1,0 +1,196 @@
+{
+ "titulo": "Hoje Eu Janto em Casa",
+ "assunto": "um pai sobe do AL1 ao AL5 e volta a jantar com a filha",
+ "chamada": {
+  "quem": "você, que leva trabalho até tarde",
+  "dor_ou_desejo": "desejo",
+  "nucleo": "Quando a rotina roda sozinha com hora, regra e alarme, você volta para casa mais cedo.",
+  "metodo": "a escada AL1 a AL6",
+  "formato": "fim_da_perda"
+ },
+ "resumo": "Bia janta sozinha porque o pai não termina o trabalho. Caio sobe a escada com a mesma rotina: sozinho, no chat, no terminal junto com a IA, conferindo tudo, e por fim com hora, regra e alarme. Ele volta a jantar com ela. A conta estranha não é decidida sem ele: o cursor para, toca o sino e espera.",
+ "pecas": [
+  "a cadeira vazia",
+  "o cursor",
+  "o sino"
+ ],
+ "virada": "C08",
+ "auge": "C09",
+ "cartao": {
+  "linhas": [
+   "Hoje eu janto em casa.",
+   "Aprenda grátis no inema.club"
+  ],
+  "cor": [
+   0.98,
+   0.8,
+   0.08
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "CAIO": "homem de 38, cabelo preto, camisa bege",
+  "BIA": "menina de 8, coque preto, blusa vermelha"
+ },
+ "lugares": {
+  "jantar": "mesa posta para dois, lustre baixo, janela com a noite",
+  "escritorio": "escritório: mesa larga, pilha à esquerda, tela à direita, bandeja do pronto na ponta, relógio na parede",
+  "escada": "a escada de seis degraus largos, com AL1 a AL6 escritos na frente, à noite"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Bia sozinha à mesa do jantar. O outro prato está servido e a cadeira, vazia. Ela olha para a cadeira.",
+   "lugar": "jantar",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "O jantar do pai esfriava.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "Nove da noite. Caio sozinho com a pilha, passando folha por folha. A tela apagada.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "No AL1, tudo passava|pela mão dele.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "O chat aberto. Ele lê e copia no papel. A pilha continua alta.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "No AL2, a IA respondia.|Ele ainda fazia.",
+   "ini": 0.5,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "A tela preta. Ele escreve um pedido e o cursor salta para a mesa.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "Então ele abriu o terminal.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "teclas",
+     "dur": 2.2,
+     "ini": 0.4,
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "ve": "Caio e o cursor passam as folhas juntos.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "No AL3, fizeram juntos.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C06",
+   "ve": "O cursor traz as folhas prontas e Caio carimba cada uma.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "No AL4, ele conferia tudo.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "carimbo",
+     "dur": 4.8,
+     "ini": 0,
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "ve": "Na tela, a rotina escrita: a hora, a regra e o alarme.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 6.4,
+   "frase": "Depois, ele pôs hora,|regra e alarme.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "teclas",
+     "dur": 4.6,
+     "ini": 0.4,
+     "g": 0.26
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ve": "Seis da tarde. Caio apaga a luminária e sai. O cursor fica, trabalhando ao lado do sino.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "AL5: agora roda sozinha.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "A mesa do jantar, com o mesmo enquadramento. Agora Caio está na cadeira, e Bia olha para ele e sorri.",
+   "lugar": "jantar",
+   "espelho": "C01",
+   "dur": 6.0,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C10",
+   "ve": "Noite no escritório. O cursor para diante de uma folha vermelha, não toca nela, e o sino toca.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "A conta estranha|esperou por ele.",
+   "ini": 1.4,
+   "som": "noite",
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "sino",
+     "dur": 1.6,
+     "ini": 0.9,
+     "g": 0.35
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "ve": "Na escada, Caio e Bia no quinto degrau. O sexto está aceso, à frente.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": "O AL6 é o próximo degrau.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  }
+ ],
+ "feito_a_mao": true
+}

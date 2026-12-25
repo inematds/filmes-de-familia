@@ -1,0 +1,168 @@
+{
+ "titulo": "Duas Janelas",
+ "assunto": "dois vizinhos com o mesmo trabalho: um no chat, a outra no terminal",
+ "chamada": {
+  "quem": "você, que trabalha copiando do chat",
+  "dor_ou_desejo": "desejo",
+  "nucleo": "Com o mesmo trabalho e a mesma pilha, quem abre o terminal termina antes.",
+  "metodo": "a escada AL1 a AL6",
+  "formato": "terceiro"
+ },
+ "resumo": "Rui e Nina têm a mesma pilha, em salas vizinhas. Rui pergunta no chat e copia. Nina abre o terminal, passa a fazer junto, depois só confere, depois vai jantar enquanto o trabalho segue. Rui continua no AL2. Nina bate à porta dele e mostra a tela preta.",
+ "pecas": [
+  "as duas salas iguais",
+  "a placa do degrau",
+  "o cursor"
+ ],
+ "virada": "C08",
+ "auge": "C09",
+ "cartao": {
+  "linhas": [
+   "Quem descobre, mostra.",
+   "Aprenda grátis no inema.club"
+  ],
+  "cor": [
+   0.98,
+   0.8,
+   0.08
+  ],
+  "forma": "linha"
+ },
+ "elenco": {
+  "RUI": "homem de 40, barba preta, camisa verde",
+  "NINA": "mulher de 38, coque preto, blusa azul"
+ },
+ "lugares": {
+  "casa": "duas salas vizinhas vistas em corte, com a placa do degrau na parede de cada uma",
+  "escada": "a escada de seis degraus largos, com AL1 a AL6 escritos na frente, à noite"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "As duas salas lado a lado, à noite. Rui e Nina, cada um com a sua pilha igual e o chat aberto. As placas dizem AL2.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "Mesmo trabalho.|Mesma pilha.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "Rui lê o chat e copia no papel.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 4.6,
+   "frase": "AL2: Rui pergunta e copia.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Na sala ao lado, a tela de Nina está preta e ela escreve um pedido.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "Nina abriu o terminal.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "teclas",
+     "dur": 2.6,
+     "ini": 0.6,
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "ve": "As duas salas. Na de Nina, o cursor trabalha com ela e a placa diz AL3. A pilha de Rui não baixa.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "No AL3, a IA faz junto.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "Nina carimba as folhas que o cursor traz. A placa diz AL4.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "No AL4, Nina só confere.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "carimbo",
+     "dur": 5.0,
+     "ini": 0,
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "ve": "Mais tarde. A luz de Nina está apagada, a cadeira vazia, e o cursor trabalha. A placa diz AL5. Rui continua copiando.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 6.0,
+   "frase": "No AL5, Nina foi jantar.|O trabalho seguiu.",
+   "ini": 0.5,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C07",
+   "ve": "Rui, cansado, olha para a parede de onde vem a luz amarela. A pilha dele continua alta.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "Rui ainda estava no AL2.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C08",
+   "ve": "Nina está de pé ao lado de Rui e aponta para a tela dele, agora preta.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "Ela mostrou a tela preta.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "As duas salas acesas. Cursores nas duas mesas e as duas pilhas baixando depressa.",
+   "lugar": "casa",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C10",
+   "ve": "Na escada, Nina no quinto degrau. Rui sobe do segundo para o terceiro.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 6.0,
+   "frase": "O AL6 espera pelos dois.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  }
+ ],
+ "feito_a_mao": true
+}

@@ -1,0 +1,168 @@
+{
+ "titulo": "A Chave",
+ "assunto": "o AL6: a IA propõe melhorar e a regra continua com a pessoa",
+ "chamada": {
+  "quem": "você, que quer a IA rodando sem perder o controle",
+  "dor_ou_desejo": "desejo",
+  "nucleo": "A IA pode melhorar o próprio trabalho, e quem manda na regra continua sendo você.",
+  "metodo": "a escada AL1 a AL6",
+  "formato": "promessa"
+ },
+ "resumo": "Na loja da Cida o trabalho já roda sozinho. Uma noite a IA traz uma ideia para trabalhar melhor. A ideia é testada separada, e a caixa das regras só abre com a chave da Cida. Ela aprova e tudo anda mais depressa. Ela não começou ali: começou numa tela preta, e agora mostra a tela ao aprendiz.",
+ "pecas": [
+  "a folha azul",
+  "a chave",
+  "a tela preta"
+ ],
+ "virada": "C06",
+ "auge": "C07",
+ "cartao": {
+  "linhas": [
+   "A chave fica com você.",
+   "Aprenda grátis no inema.club"
+  ],
+  "cor": [
+   0.98,
+   0.8,
+   0.08
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "CIDA": "mulher de 60, coque branco, óculos, casaco cor de vinho",
+  "TEO": "rapaz de 17, cabelo curto, camisa mostarda"
+ },
+ "lugares": {
+  "escritorio": "escritório: mesa larga, pilha à esquerda, tela à direita, bandeja do pronto na ponta, relógio na parede",
+  "escada": "a escada de seis degraus largos, com AL1 a AL6 escritos na frente, à noite"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Noite. Três cursores trabalham na mesa e as folhas passam. Cida olha, com a xícara na mão.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "AL5: a IA da Cida|já rodava sozinha.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "Um dos cursores sai do trabalho e empurra uma folha azul até a frente dela.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "Uma noite, a IA trouxe|uma ideia.",
+   "ini": 0.5,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Cida levanta a folha azul e lê. O cursor espera na mesa.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "AL6: a IA propõe melhorar|o que ela mesma faz.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "Dentro de uma redoma de vidro, o cursor experimenta a ideia com poucas folhas. Cida observa de fora.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "Primeiro, testou separado.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "O cursor chega à caixa das regras, fechada, e para.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "A regra fica trancada.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C06",
+   "ve": "Cida ergue a chave de latão diante da caixa.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.8,
+   "frase": "A chave é da Cida.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C07",
+   "ve": "Cida carimba a folha azul. As folhas disparam da pilha para a bandeja, com cinco cursores.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 6.0,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "carimbo",
+     "dur": 1.0,
+     "ini": 0,
+     "g": 0.6
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ve": "Na escada acesa, Cida no sexto degrau olha para baixo. Téo está no primeiro.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 5.4,
+   "frase": "Ela não começou aqui.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "De dia. Téo na cadeira, Cida de pé ao lado dele. A tela está preta, com o cursor piscando.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.2,
+   "frase": "Começou numa tela preta.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C10",
+   "ve": "Téo escreve o primeiro pedido e o cursor salta para a mesa. Cida sorri, com a chave na mão.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": "Hoje o Téo abriu o terminal.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "teclas",
+     "dur": 2.2,
+     "ini": 0.5,
+     "g": 0.3
+    }
+   ]
+  }
+ ],
+ "feito_a_mao": true
+}

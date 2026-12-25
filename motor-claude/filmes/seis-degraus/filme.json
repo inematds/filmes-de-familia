@@ -1,0 +1,178 @@
+{
+ "titulo": "Seis Degraus",
+ "assunto": "a escada AL1 a AL6 na mesma tarefa: os pedidos de uma loja",
+ "chamada": {
+  "quem": "você, que usa IA só no chat",
+  "dor_ou_desejo": "desejo",
+  "nucleo": "Você pode fazer a IA trabalhar por você, um degrau de cada vez, e a porta é o terminal.",
+  "metodo": "a escada AL1 a AL6",
+  "formato": "promessa"
+ },
+ "resumo": "Lia passa as noites com a pilha de pedidos da loja. A mesma pilha sobe a escada: no AL1 ela faz sozinha, no AL2 a IA responde no chat, no AL3 ela abre o terminal e o cursor sai da tela para fazer junto, no AL4 ela só confere, no AL5 roda sozinho, no AL6 a IA propõe melhorar e a regra continua dela. No fim, ela sai às seis.",
+ "pecas": [
+  "a pilha",
+  "o cursor amarelo",
+  "a escada"
+ ],
+ "virada": "C06",
+ "auge": "C10",
+ "cartao": {
+  "linhas": [
+   "Em que degrau você está?",
+   "Suba grátis no inema.club"
+  ],
+  "cor": [
+   0.98,
+   0.8,
+   0.08
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "LIA": "mulher de 40, coque preto, blusa cor de telha"
+ },
+ "lugares": {
+  "escritorio": "escritório: mesa larga, pilha à esquerda, tela à direita, bandeja do pronto na ponta, relógio na parede",
+  "escada": "a escada de seis degraus largos, com AL1 a AL6 escritos na frente, à noite"
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Dez da noite. Lia sozinha à mesa, diante de uma pilha alta de pedidos, passa uma folha à mão. A tela está apagada.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.6,
+   "frase": "Toda noite, a mesma pilha.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "Lia no primeiro degrau da escada. Os seis degraus se acendem, um por um.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 6.2,
+   "frase": "AL é quanto a IA|trabalha por você.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Lia escreve à mão e põe uma folha na bandeja. A pilha quase não baixa.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 4.6,
+   "frase": "AL1: você faz sozinho.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "O chat acende. Ela lê a resposta na tela e copia no papel.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.0,
+   "frase": "AL2: a IA responde,|e você faz.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C05",
+   "ve": "De perto, a tela fica preta. O cursor amarelo pisca e um pedido aparece, letra por letra.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.4,
+   "frase": "Um dia, Lia abriu o terminal.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "teclas",
+     "dur": 3.0,
+     "ini": 1.0,
+     "g": 0.3
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "ve": "O cursor salta da tela para a mesa. Lia se espanta, e os dois passam folhas juntos.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "AL3: vocês fazem juntos.",
+   "ini": 2.0,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C07",
+   "ve": "O cursor traz as folhas prontas. Lia carimba uma por uma antes de irem para a bandeja.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.6,
+   "frase": "AL4: a IA faz.|Você confere e libera.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte",
+   "sons": [
+    {
+     "som": "carimbo",
+     "dur": 5.4,
+     "ini": 0,
+     "g": 0.5
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ve": "Noite, luminária apagada, cadeira vazia. O cursor trabalha sozinho e o relógio anda.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": "AL5: roda sozinha,|com hora, regra e alarme.",
+   "ini": 0.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C09",
+   "ve": "De dia, o cursor mostra a Lia uma folha azul, com uma ideia. A outra mão dela está sobre a caixa das regras, fechada.",
+   "lugar": "escritorio",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": "AL6: ela propõe melhorar.|A regra continua sua.",
+   "ini": 0.5,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C10",
+   "ve": "A escada toda acesa. Lia sobe do quinto para o sexto degrau, com um cursor em cada degrau.",
+   "lugar": "escada",
+   "espelho": null,
+   "dur": 5.8,
+   "frase": null,
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  },
+  {
+   "id": "C11",
+   "ve": "A mesma mesa do começo, com a pilha vazia. São seis horas. Lia se levanta para sair e os cursores continuam.",
+   "lugar": "escritorio",
+   "espelho": "C01",
+   "dur": 5.4,
+   "frase": "Hoje a Lia sai às seis.",
+   "ini": 0.6,
+   "som": null,
+   "entra": "corte"
+  }
+ ],
+ "feito_a_mao": true
+}
