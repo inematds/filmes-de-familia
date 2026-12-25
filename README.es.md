@@ -6,23 +6,23 @@
 
 ## Qué es
 
-**Filmes de Família son tres cortos de animación hechos con IA, el kit que hizo los tres y un motor que hace el siguiente: tú
-le das un tema y él lo lleva hasta la película.** Sirve para quien guarda la historia de alguien que cuidó a la familia y nunca ha editado
+**Filmes de Família son trece cortos de animación hechos con IA, el kit que hizo los tres primeros y un motor que hace el siguiente: tú
+le das un tema y él lo lleva hasta la película.** Sirve para quien guarda la historia de alguien que cuidó de la familia y nunca editó
 un video. Tú das el tema, o cuentas el recuerdo, y apruebas cada etapa. La IA escribe las escenas, dibuja y anima; los
-programas de este repositorio ponen las frases, los sonidos y la música y arman la película. Aquí están el pedido de cada escena, el
-montaje, cuánto costó y lo que salió mal. Necesitas Claude Code y Codex, por suscripción, y un generador de video.
+programas de este repositorio ponen las frases, los sonidos y la música y arman la película. Aquí están la instrucción de cada escena, el
+montaje, cuánto costó y lo que salió mal. Necesitas Claude Code y Codex, con suscripción, y un generador de video.
 
-**El motor es nuevo.** Ya escribió historias, hizo el ensayo y armó una película. Dibujar y animar una película nueva completa con él
-todavía no se ha probado.
+**El motor es nuevo.** Ya escribió historias y ya dibujó, animó y armó películas con historias que estaban escritas. Las dos mitades
+todavía no han funcionado juntas, desde el tema hasta la película terminada.
 
 ## 📖 Guía de uso
 
-Guía completa con las tres películas, imágenes de cada etapa y una comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
+Guía completa, con las trece películas enteras, los cinco formatos, imágenes de cada etapa y la comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
 
-🎬 En YouTube: [O Fio Vermelho (El hilo rojo), versión de HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (En brazos), versión de Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo (En brazos), versión de Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (Después lo llamo), versión de Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo (Después lo llamo), versión de Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8)
+🎬 En YouTube: [O Fio Vermelho (El hilo rojo), versión de HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (En brazos), versión de Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versión de Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (Después lo llamo), versión de Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versión de Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [O Coração do Alemão (El corazón del Alemán), versión de 90 s](https://www.youtube.com/watch?v=8LL7Mdb39b0)
 
 - Crea tu película desde cero, empezando con una carpeta vacía: [PLAYBOOK.md](PLAYBOOK.es.md)
-- Las escenas de nuestras películas: [roteiro/](roteiro/) (revela el final de las tres)
+- Las escenas de las tres primeras películas: [roteiro/](roteiro/) (cuenta el final de las tres)
 - Todas las mediciones: [docs/DADOS.md](docs/DADOS.md) (en portugués; también revela el final)
 
 ## Para empezar sin programar
@@ -76,10 +76,10 @@ trae de vuelta los dibujos y clips de antes, sin generar ni cobrar de nuevo. `es
 - **Escribe en portugués de Brasil.** Para otro idioma, traduce las frases en `filme.json` antes del ensayo.
 - **Nunca publica.**
 
-**Lo que ya se probó, al 24/12/2026:** la historia, las pausas, el ensayo y el montaje. **Lo que todavía no se probó:** dibujar y animar
-una película nueva con el motor. Las tres películas de aquí se hicieron con el mismo kit, pieza por pieza.
+**Lo que ya funcionó, al 24 de diciembre de 2026:** la historia, las paradas, el ensayo y el montaje. Con historias ya escritas, también el dibujo y los
+clips de tres películas: O Coração do Alemão (El corazón del Alemán), Falta Uma (Falta una) y O Primeiro Pão (El primer pan). **Lo que todavía no ha funcionado:** todo de una vez, desde el tema hasta la película.
 
-## Las tres películas
+## Las tres primeras películas
 
 | | O Fio Vermelho (El hilo rojo) | No Colo (En brazos) | Depois Eu Ligo (Después lo llamo) |
 |---|---|---|---|
@@ -91,6 +91,26 @@ una película nueva con el motor. Las tres películas de aquí se hicieron con e
 
 En las películas nadie habla. Las imágenes, unas pocas frases en pantalla y la música lo cuentan todo.
 
+## Las otras películas y los cinco formatos
+
+Son trece historias, en dieciocho versiones. Todas están completas en la [guía](https://inematds.github.io/filmes-de-familia/guia/es/#filmes).
+
+| Grupo | Películas |
+|---|---|
+| Familia | O Fio Vermelho (El hilo rojo) · No Colo (En brazos) · Depois Eu Ligo (Después lo llamo) · Falta Uma (Falta una) · O Primeiro Pão (El primer pan) · O Coração do Alemão (El corazón del Alemán) (90 s y versión larga) |
+| La escalera de la IA, del AL1 al AL6 | Seis Degraus (Seis escalones) · A Tela Preta (La pantalla negra) · Duas Janelas (Dos ventanas) · Hoje Eu Janto em Casa (Hoy ceno en casa) |
+| El futuro de la IA | De Dia (De día) (2028) · Duas Batidinhas (Dos palmaditas) (2031) · O Último Bolo (El último pastel) (2046) |
+
+| Formato | Quién dibuja | Quién anima | Gasto, además de las suscripciones | Dónde lo usamos |
+|---|---|---|---|---|
+| 1 | Codex | Magnific | 110 o 280 créditos por segundo de clip | O Fio Vermelho, No Colo, Depois Eu Ligo |
+| 2 | Codex | Agnes | US$ 0 por clip, con límite diario | No Colo y Depois Eu Ligo, segunda versión |
+| 3 | Agnes | Magnific | 11.330 créditos en la película | O Coração do Alemão, 90 s |
+| 4 | Agnes | Agnes | US$ 0 por dibujo y por clip; 12 créditos de Kie en la música | Falta Uma y O Primeiro Pão, segunda versión |
+| 5 | Claude, en código, con Blender | el mismo código | nada; 12 créditos de Kie cuando la música es de Suno | O Coração do Alemão, versión larga; las cuatro de la escalera; las tres del futuro; Falta Uma y O Primeiro Pão, primera versión |
+
+El código del formato 5 todavía no está en este repositorio.
+
 ## Cuánto cuesta
 
 El kit es gratis. Para hacer tu película, necesitas tener ya un plan de pago de ChatGPT, que incluye Codex, la IA que dibuja.
@@ -99,7 +119,7 @@ La historia y los dibujos gastan el cupo de esas suscripciones, sin cobro por us
 gastan créditos. Los precios de hoy: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) y
 [Magnific](https://www.magnific.com/pricing).
 
-**Cuánto costaron las tres nuestras,** medido el 22 y el 23/12/2026:
+**Cuánto costaron las tres primeras,** medido el 22 y 23/12/2026:
 
 | Qué | Costo |
 |---|---|
@@ -210,7 +230,7 @@ Abre una conversación nueva y pide: "crea una película sobre el abuelo que arr
 | Clips en Agnes | `kit/agnes.py`, en el código |
 | Clips en Magnific, por el motor | `FILMES_MAGNIFIC="minimax-video-3_0,2k"` (modelo y tamaño) |
 | Clips en Magnific, en las tres películas | `MOTOR`, en `roteiro/gera.py` |
-| Quién llama a Magnific | `kit/magnific.py`, en el código. Usal cupo de tu Claude Code |
+| Quién llama a Magnific | `kit/magnific.py`, en el código. Usa el cupo de tu Claude Code |
 
 ### Archivos
 

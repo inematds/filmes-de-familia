@@ -6,23 +6,23 @@
 
 ## What it is
 
-**Filmes de Família is three AI-made animated shorts, the kit that made all three, and an engine that makes the next one: you
-give it a topic and it takes it all the way to the film.** It's for anyone who holds the story of someone who cared for the family and has never edited
-a video. You give the topic, or tell the memory, and approve each step. The AI writes the scenes, draws, and animates; the
-programs in this repository add the on-screen lines, the sounds, and the music, and put the film together. Here you'll find the prompt for each scene, the
-edit, how much it cost, and what went wrong. You need Claude Code and Codex, by subscription, and a video generator.
+**Filmes de Família is thirteen short animated films made with AI, the kit that made the first three, and an engine that makes the next one: you
+give it a subject and it takes it all the way to the film.** It is for anyone who holds on to the story of someone who cared for the family and has never edited
+a video. You give the subject, or tell the memory, and approve each step. The AI writes the scenes, draws, and animates; the
+programs in this repository add the captions, the sounds, and the music and put the film together. Here you will find the request for each scene, the
+assembly, how much it cost, and what went wrong. You need Claude Code and Codex, by subscription, and a video generator.
 
-**The engine is new.** It has already written stories, done the rehearsal, and put a film together. Drawing and animating a whole new film with it
-hasn't been run yet.
+**The engine is new.** It has already written stories, and it has already drawn, animated, and assembled films from stories that were already written. The two halves
+have not yet run together, from the subject to the finished film.
 
 ## 📖 User guide
 
-The full guide includes all three films, images from each step, and a comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
+Full guide, with all thirteen complete films, the five formats, images of each step, and the comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
 
-🎬 On YouTube: [O Fio Vermelho (The Red Thread), HappyWan version](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo (In Her Arms), Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo (I’ll Call Later), Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8)
+🎬 On YouTube: [O Fio Vermelho (The Red Thread), HappyWan version](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [O Coração do Alemão (The German’s Heart), 90-second version](https://www.youtube.com/watch?v=8LL7Mdb39b0)
 
 - Build from scratch, from an empty folder to a finished film: [PLAYBOOK.md](PLAYBOOK.en.md)
-- Scenes from our films: [roteiro/](roteiro/) (spoils all three endings)
+- The scenes of the first three films: [roteiro/](roteiro/) (gives away the ending of all three)
 - All the numbers we measured: [docs/DADOS.md](docs/DADOS.md) (in Portuguese; also contains spoilers)
 
 ## Getting started without coding
@@ -76,10 +76,10 @@ brings back the earlier drawings and clips, without generating or charging again
 - **It writes in Brazilian Portuguese.** For another language, translate the lines in `filme.json` before the rehearsal.
 - **It never publishes.**
 
-**What has already run, as of Dec 24, 2026:** the story, the stops, the rehearsal, and the final edit. **What hasn't run yet:** drawing and animating
-a new film through the engine. The three films here were made with the same kit, piece by piece.
+**What has already run, as of December 24, 2026:** the story, the checkpoints, the rehearsal, and the assembly. With stories already written, also the drawing and the
+clips for three films: O Coração do Alemão (The German’s Heart), Falta Uma (One Is Missing), and O Primeiro Pão (The First Loaf). **What has not run yet:** everything at once, from the subject to the film.
 
-## The three films
+## The first three films
 
 | | O Fio Vermelho (The Red Thread) | No Colo (In Her Arms) | Depois Eu Ligo (I'll Call Later) |
 |---|---|---|---|
@@ -91,6 +91,26 @@ a new film through the engine. The three films here were made with the same kit,
 
 No one speaks in these films. The visuals, a few lines of text on screen, and the music tell the whole story.
 
+## The other films and the five formats
+
+There are thirteen stories, in eighteen versions. All of them are available in full in the [guide](https://inematds.github.io/filmes-de-familia/guia/en/#filmes).
+
+| Group | Films |
+|---|---|
+| Family | O Fio Vermelho (The Red Thread) · No Colo (In Her Arms) · Depois Eu Ligo (I’ll Call Later) · Falta Uma (One Is Missing) · O Primeiro Pão (The First Loaf) · O Coração do Alemão (The German’s Heart) (90 s version and long version) |
+| The AI ladder, from AL1 to AL6 | Seis Degraus (Six Steps) · A Tela Preta (The Black Screen) · Duas Janelas (Two Windows) · Hoje Eu Janto em Casa (Tonight I’m Having Dinner at Home) |
+| The future of AI | De Dia (By Day) (2028) · Duas Batidinhas (Two Little Pats) (2031) · O Último Bolo (The Last Cake) (2046) |
+
+| Format | Who draws | Who animates | Cost, beyond the subscriptions | Where we used it |
+|---|---|---|---|---|
+| 1 | Codex | Magnific | 110 or 280 credits per second of clip | O Fio Vermelho, No Colo, Depois Eu Ligo |
+| 2 | Codex | Agnes | US$0 per clip, with a daily limit | No Colo and Depois Eu Ligo, second version |
+| 3 | Agnes | Magnific | 11,330 credits for the film | O Coração do Alemão, 90 s version |
+| 4 | Agnes | Agnes | US$0 per drawing and per clip; 12 Kie credits for the music | Falta Uma and O Primeiro Pão, second version |
+| 5 | Claude, in code, with Blender | the same code | nothing; 12 Kie credits when the music comes from Suno | O Coração do Alemão, long version; the four ladder films; the three future films; Falta Uma and O Primeiro Pão, first version |
+
+The code for format 5 is not in this repository yet.
+
 ## How much it costs
 
 The kit is free. To make your film, you need to already have a paid ChatGPT plan, which includes Codex, the AI that draws.
@@ -99,7 +119,7 @@ The story and the drawings use up the quota of those subscriptions, with no per-
 they use credits. Today's prices: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) and
 [Magnific](https://www.magnific.com/pricing).
 
-**What our three films cost,** measured on Dec 22 and Dec 23, 2026:
+**What the first three cost,** measured on December 22 and 23, 2026:
 
 | What | Cost |
 |---|---|
