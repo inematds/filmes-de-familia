@@ -13,7 +13,7 @@ def monta():
     """O abraço. Mesmo quadro da C15: a Teca à esquerda, o pai ajoelhado à direita, agora sem espaço entre os dois."""
     ceu("tardinha"); L = portao(62); H = L.H; luzes("dourado", (0, 0, 1.0))
     painel((-3.0, -2.2, 1.5), (0, 0, .95), 55, 1.8, (1, .60, .26))                       # o dourado a mais, nas costas do vestido
-    a, f = alemao38(), teca8(); po = Flocos((0, .5, 1.3), 45, 1.5, (1, .70, .34), 1.1, .0045, (.05, 0, .02))
+    a, f = alemao38(), teca8(sujas=True); po = Flocos((0, .5, 1.3), 45, 1.5, (1, .70, .34), 1.1, .0045, (.05, 0, .02))
     pn = pano("ombro", f.tronco); pn.location = (-.115, 0, .655); pn.scale = (.9, 1.7, 1.1)       # o mesmo pano da C24
     A, F0, F1 = V((.195, .046, 0)), V((-.95, -.10, 0)), V((-.195, -.046, 0)); corre = (F1 - F0).length
 

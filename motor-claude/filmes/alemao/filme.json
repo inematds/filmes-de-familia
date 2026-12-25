@@ -224,7 +224,8 @@
    "frase": "Um dia eu limpei o nariz|antes de entrar.",
    "ini": 0.8,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "fundo": 3.2
   },
   {
    "id": "C15",
@@ -393,7 +394,8 @@
    "frase": "Aquelas mãos nunca|estiveram realmente sujas.",
    "ini": 1.0,
    "som": null,
-   "entra": "funde"
+   "entra": "funde",
+   "fundo": 2.4
   }
  ]
 }
