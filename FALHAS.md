@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-25 | motor-claude: três dos cinco filmes do futuro passaram na minha folha e foram reprovados pelo revisor por erro entre cenas (pessoa que some no plano de perto, manhã com cidade de noite) ou frase branca sobre objeto claro | conferir na folha do filme montado: quem estava na cena anterior, hora do dia e o que há atrás de cada frase (`y` e `fundo` no filme.json) | prompt |
+| 2026-12-25 | desenho final morreu junto com a sessão, e a pasta temporária com as ferramentas foi apagada | rodar com `setsid nohup` e guardar ferramentas em `output/claude/_futuro/` | infra |
 | 2026-12-25 | motor-claude, O Coração do Alemão: o pano laranja sumia dos ombros da menina no abraço (C25) e no banco (C26) e voltava na C27; mão com graxa virava luva preta | a mesma linha do `pano` da C24 nas duas cenas; pele e unha aparecendo entre as manchas no `suja_maos`; objeto que passa de uma cena a outra se confere na folha do filme inteiro | prompt |
 | 2026-12-24 | motor-claude: a conferência cena a cena aprovou erro entre cenas (prateleira cheia antes da primeira fornada; noite no meio da manhã) | olhar a folha do filme inteiro antes do desenho final; avisado no README do motor | prompt |
 | 2026-12-24 | Agnes: lenço da avó e lampião em todas as fichas, ninguém envelhecia, mãos sujas | estilo sem citar o objeto; ficha de outra idade sem a ficha jovem como referência (`de: []`); regra da graxa só quando o pedido fala em graxa (`kit/imagem.py`) | prompt |
