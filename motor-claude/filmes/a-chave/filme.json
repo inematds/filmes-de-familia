@@ -54,7 +54,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 5.0,
-   "frase": "Uma noite, a IA trouxe|uma ideia.",
+   "frase": "Uma noite, a IA trouxe uma ideia.", "y": 1030,
    "ini": 0.5,
    "som": "noite",
    "entra": "corte"
@@ -65,7 +65,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 5.6,
-   "frase": "AL6: a IA propõe melhorar|o que ela mesma faz.",
+   "frase": "AL6: a IA propõe melhorar o que faz.", "y": 1000,
    "ini": 0.5,
    "som": null,
    "entra": "corte"
@@ -76,7 +76,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 5.2,
-   "frase": "Primeiro, a IA|testou separado.",
+   "frase": "Primeiro, a IA testou separado.", "y": 1000,
    "ini": 0.6,
    "som": null,
    "entra": "corte"
@@ -98,7 +98,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 4.8,
-   "frase": "A chave é da Cida.",
+   "frase": "A chave é da Cida.", "y": 990,
    "ini": 0.6,
    "som": null,
    "entra": "corte"

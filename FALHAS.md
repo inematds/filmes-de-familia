@@ -2,6 +2,8 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-25 | Motor-claude: frase branca caiu em cima do cursor amarelo e do objeto da cena (conta vermelha, folha azul) em cinco cenas; só apareceu na folha do filme montado | frase em uma linha com `y` de 990 a 1030 no `filme.json`; remonta sem desenhar de novo. Antes de trocar a frase, medir com `telas.cabe` (uma não coube e a montagem falhou três vezes) | prompt |
+| 2026-12-25 | Compressão para o v3 em `pesado.slice` foi congelada pela guarda de calor; o `timeout` de 10 min matou o pai e o envio não saiu | trabalho em `pesado.slice` roda sem `timeout`, em segundo plano, e marca o envio para não mandar duas vezes | infra |
 | 2026-12-25 | motor-claude: três dos cinco filmes do futuro passaram na minha folha e foram reprovados pelo revisor por erro entre cenas (pessoa que some no plano de perto, manhã com cidade de noite) ou frase branca sobre objeto claro | conferir na folha do filme montado: quem estava na cena anterior, hora do dia e o que há atrás de cada frase (`y` e `fundo` no filme.json) | prompt |
 | 2026-12-25 | desenho final morreu junto com a sessão, e a pasta temporária com as ferramentas foi apagada | rodar com `setsid nohup` e guardar ferramentas em `output/claude/_futuro/` | infra |
 | 2026-12-25 | motor-claude, O Coração do Alemão: o pano laranja sumia dos ombros da menina no abraço (C25) e no banco (C26) e voltava na C27; mão com graxa virava luva preta | a mesma linha do `pano` da C24 nas duas cenas; pele e unha aparecendo entre as manchas no `suja_maos`; objeto que passa de uma cena a outra se confere na folha do filme inteiro | prompt |

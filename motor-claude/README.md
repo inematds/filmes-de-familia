@@ -27,7 +27,7 @@ Parou no meio? `segue <nome>` continua: o que não mudou não é refeito. Não g
 
 - `estudio/`: a oficina. `base` (lã, luz, câmera), `mundo` (céu, campo, chuva), `gente`, `bichos`, `coisas` e `roda`, que desenha.
 - `receitas/`: o que o Claude lê antes de escrever a história e as cenas, com o que já deu errado.
-- `musica.py`: violão, gaita e cordas feitos por conta, sem nenhum som gravado. `monta.py`: soma fogo, grilos, motor e cincerro ao kit.
+- `musica.py`: violão, gaita e cordas feitos por conta, sem nenhum som gravado. `monta.py`: soma fogo, grilos, motor, cincerro, teclado, carimbo e sino ao kit.
 - `filmes/falta-uma/`: o primeiro filme, inteiro em código, com a pesquisa e as fontes.
 
 ## O que precisa
@@ -45,10 +45,12 @@ Uma placa de vídeo faz diferença: 0,75 s por quadro de teste contra 45 s sem e
 
 ## O que já rodou
 
-Em 24/12/2026, dois filmes:
+Filmes prontos até aqui:
 
 - **Falta Uma** (1min53, 21 cenas), a luta de um criador de ovelhas. A história e as cenas foram escritas numa sessão de conversa com o Claude, que olhou as folhas de imagens e corrigiu; a etapa automática do olho não foi usada nele.
 - **O Primeiro Pão** (1min13, 13 cenas). Começou como teste de 4 cenas do comando `novo` (`filmes/teste-pao`). A história completa foi escrita na conversa, e o motor escreveu, olhou e consertou sozinho as 9 cenas novas.
+
+- **A escada AL1 a AL6**, cinco filmes de cerca de 1 minuto (24/12/2026): `seis-degraus`, `tela-preta`, `duas-janelas`, `janto-em-casa` e `a-chave`. História, cenas e trilhas escritas na conversa, sem a etapa automática do olho. A IA aparece como o cursor amarelo do terminal. Os cinco usam o mesmo cenário, `filmes/_escada/set.py`, por um atalho em `cenas/set.py`: escritório, tela com texto de verdade, pilha de papéis, escada, elenco. Mudar esse arquivo refaz o desenho dos cinco.
 
 **O que o olho automático não pega:** ele confere uma cena por vez, então não vê erro entre cenas. No pão, passaram prateleiras cheias antes da primeira fornada e uma noite no meio da manhã. Olhe a folha do filme inteiro antes do desenho final.
 
