@@ -56,7 +56,8 @@
    "frase": "AL é quanto a IA|trabalha por você.",
    "ini": 0.5,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "y": 235
   },
   {
    "id": "C03",
@@ -146,7 +147,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 5.8,
-   "frase": "AL6: ela propõe melhorar.|A regra continua sua.",
+   "frase": "AL6: a IA propõe melhorar.|A regra continua sua.",
    "ini": 0.5,
    "som": null,
    "entra": "corte"

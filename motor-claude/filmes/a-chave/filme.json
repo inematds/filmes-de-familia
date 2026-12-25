@@ -76,7 +76,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 5.2,
-   "frase": "Primeiro, testou separado.",
+   "frase": "Primeiro, a IA|testou separado.",
    "ini": 0.6,
    "som": null,
    "entra": "corte"
@@ -87,7 +87,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 4.8,
-   "frase": "A regra fica trancada.",
+   "frase": "As regras ficam trancadas.",
    "ini": 0.6,
    "som": null,
    "entra": "corte"
@@ -131,7 +131,8 @@
    "frase": "Ela não começou aqui.",
    "ini": 0.6,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "y": 190
   },
   {
    "id": "C09",

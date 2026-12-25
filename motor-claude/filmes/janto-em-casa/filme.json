@@ -167,7 +167,7 @@
    "lugar": "escritorio",
    "espelho": null,
    "dur": 5.6,
-   "frase": "A conta estranha|esperou por ele.",
+   "frase": "A conta estranha esperou por ele.", "y": 990,
    "ini": 1.4,
    "som": "noite",
    "entra": "corte",
@@ -189,7 +189,8 @@
    "frase": "O AL6 é o próximo degrau.",
    "ini": 0.6,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "y": 990
   }
  ],
  "feito_a_mao": true

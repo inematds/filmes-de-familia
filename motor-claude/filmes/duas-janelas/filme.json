@@ -161,7 +161,8 @@
    "frase": "O AL6 espera pelos dois.",
    "ini": 0.6,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "y": 990
   }
  ],
  "feito_a_mao": true

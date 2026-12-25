@@ -56,7 +56,8 @@
    "frase": "Perguntar e copiar é o AL2.",
    "ini": 0.6,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "y": 190
   },
   {
    "id": "C03",
@@ -158,7 +159,8 @@
    "frase": "O terminal abre|os outros degraus.",
    "ini": 0.5,
    "som": null,
-   "entra": "corte"
+   "entra": "corte",
+   "y": 205
   }
  ],
  "feito_a_mao": true
