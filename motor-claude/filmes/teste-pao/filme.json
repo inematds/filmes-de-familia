@@ -1,0 +1,127 @@
+{
+ "titulo": "O primeiro pão",
+ "resumo": "De madrugada, à luz do lampião, a avó assa pão para vender de porta em porta e criar os dois netos. À noite, reparte com eles o único pão que sobrou, diz que já comeu, e o prato dela fica vazio. Anos depois, na mesma mesa, com o irmão sentado ao lado, é a neta quem serve: põe um pão inteiro no prato da avó, que o segura com as duas mãos.",
+ "pecas": [
+  "o pão",
+  "o prato vazio da avó",
+  "o lampião aceso"
+ ],
+ "virada": "C04",
+ "auge": "C04",
+ "cartao": {
+  "linhas": [
+   "Pode comer, eu já comi."
+  ],
+  "cor": [
+   1.0,
+   0.62,
+   0.18
+  ],
+  "forma": "fio"
+ },
+ "elenco": {
+  "AVO60": "mulher de 60 anos, baixa e forte, pele morena, cabelo grisalho preso, lenço azul-escuro na cabeça, vestido cinza de manga comprida, avental cru com farinha",
+  "NETA8": "menina de 8 anos, pele morena, dois coques pretos no alto da cabeça, pinta na bochecha esquerda, vestido verde-acinzentado e casaco de lã marrom fechado",
+  "NETO5": "menino de 5 anos, pele morena, cabelo preto cacheado, orelhas de abano, blusa de lã bege e calça marrom",
+  "VIZINHO": "homem de 50 anos, bigode grisalho, chapéu de palha, camisa cinza fechada; aparece só em C02, de costas, em primeiro plano",
+  "AVO82": "a mesma avó aos 82 anos, menor e curvada, cabelo todo branco, rosto com rugas fundas, o mesmo lenço azul-escuro, xale cinza nos ombros",
+  "NETA30": "a mesma neta aos 30 anos, alta, os mesmos dois coques pretos, a mesma pinta na bochecha esquerda, vestido verde-acinzentado e avental cru com farinha",
+  "NETO27": "o mesmo neto aos 27 anos, o mesmo cabelo preto cacheado e as orelhas de abano, barba curta, blusa de lã bege"
+ },
+ "lugares": {
+  "cozinha": "Cozinha simples de parede de barro. À esquerda, fogão a lenha com forno. No centro, mesa de madeira com o lampião de vidro âmbar; os pratos de barro só aparecem nas cenas que os citam. O lado esquerdo da mesa, junto ao fogão, é o de quem serve; do lado direito há um banco comprido. Ao fundo, no centro, janela pequena que mostra a hora do dia.",
+  "portao": "Portão baixo de madeira na frente da casa do vizinho, em rua de terra. O portão fica à direita, a rua se abre à esquerda. Ao fundo, coxilha escura e a casinha da avó, pequena, com a janela acesa."
+ },
+ "cenas": [
+  {
+   "id": "C01",
+   "ve": "Noite fechada na janela. À luz do forno e do lampião, a avó tira do forno um tabuleiro com pães dourados. No banco, o neto dorme encostado na irmã, e a menina, acordada, olha para a avó.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "camera": "plano aberto, altura da mesa, de frente; avó à esquerda junto ao forno, crianças à direita; aproximação muito lenta",
+   "luz": "madrugada; luz laranja do forno à esquerda e do lampião no centro da mesa, azul de noite na janela",
+   "dur": 4.6,
+   "frase": "Minha avó fazia pão|de madrugada.",
+   "ini": 0.8,
+   "som": "fogo",
+   "entra": "preto"
+  },
+  {
+   "id": "C02",
+   "ve": "O dia começa a clarear. No portão, a avó, com um balaio de pães no braço, entrega um pão ao vizinho. Ao lado dela, a neta segura o lampião aceso com uma mão e o irmão com a outra.",
+   "lugar": "portao",
+   "espelho": null,
+   "camera": "plano médio aberto, altura do peito da avó; vizinho de costas à direita, avó no centro, crianças à esquerda; câmera parada",
+   "luz": "primeira claridade fria no horizonte, geada no chão; o lampião ilumina de baixo o rosto da avó e das crianças",
+   "dur": 4.8,
+   "frase": "Vendendo pão,|ela criou nós dois.",
+   "ini": 0.8,
+   "som": "vento",
+   "entra": "corte"
+  },
+  {
+   "id": "C03",
+   "ve": "Noite do mesmo dia. O balaio está vazio no chão. De pé junto à mesa, a avó põe metade do último pão no prato de cada neto. As crianças comem, e o prato dela fica vazio diante do lampião.",
+   "lugar": "cozinha",
+   "espelho": null,
+   "camera": "plano médio, altura da mesa, de frente; avó de pé à esquerda, netos sentados à direita, a menina mais perto dela; o prato vazio na frente, bem visível; câmera parada",
+   "luz": "noite; só o lampião no centro da mesa, com a luz caindo sobre os três pratos de barro; forno apagado",
+   "dur": 5.2,
+   "frase": "Ela dizia que já tinha comido.",
+   "ini": 1.6,
+   "som": "noite",
+   "entra": "corte"
+  },
+  {
+   "id": "C04",
+   "ve": "A mesma mesa, muitos anos depois, com o forno aceso. A neta adulta, de pé no lugar que era da avó, põe um pão inteiro no prato da avó, agora de cabelo branco, que o segura com as duas mãos. O irmão, já adulto, está sentado quieto no mesmo lugar em que comia quando criança.",
+   "lugar": "cozinha",
+   "espelho": "C03",
+   "camera": "exatamente o mesmo enquadramento de C03; neta adulta de pé à esquerda, avó sentada no lugar que era da menina, neto adulto ao lado dela, no lugar dele de criança; na mesa, só o prato da avó e o lampião; aproximação muito lenta até as mãos da avó no pão, e a imagem para aí",
+   "luz": "madrugada; o mesmo lampião no centro da mesa, luz laranja do forno à esquerda, azul de noite na janela; o pão e o rosto da avó são o ponto mais claro",
+   "dur": 6.2,
+   "frase": null,
+   "ini": 0,
+   "som": "fogo",
+   "entra": "funde"
+  }
+ ],
+ "assunto": "a avó que fazia pão de madrugada para vender e criar os netos",
+ "critica": {
+  "recontou": "Uma avó fazia pão de madrugada e saía cedo com os dois netos para entregar, e foi assim que criou os dois. De noite, repartia o último pão entre as crianças, ficava com o prato vazio e dizia que já tinha comido. Muitos anos depois, a neta, já adulta, dá um pão inteiro para a avó velhinha, fica ela com o prato vazio e diz a mesma mentira.",
+  "perguntas": [
+   "Cadê o irmão no final?",
+   "A neta ainda passa necessidade depois de adulta, ou por que ela também fica sem comer?",
+   "Onde estavam os pais das crianças?",
+   "O vizinho comprou o pão ou ganhou?"
+  ],
+  "melhor": [
+   "Ela dizia que já tinha comido.",
+   "A avó põe metade do último pão no prato de cada neto, e o prato dela fica vazio diante do lampião.",
+   "Pode comer, eu já comi."
+  ],
+  "trava": [
+   {
+    "cena": "C04",
+    "problema": "O prato vazio da neta faz pensar que, tantos anos depois, a família continua sem ter o que comer. Em vez de se emocionar com o carinho, a pessoa fica com pena da neta ou acha o sacrifício exagerado, porque com o forno aceso ela podia ter feito mais pão.",
+    "conserto": "Tirar o prato vazio da frente da neta. Ela só põe o pão inteiro no prato da avó, e a frase final já lembra a mentira antiga, agora como carinho."
+   },
+   {
+    "cena": "C04",
+    "problema": "O irmão aparece em todas as cenas e some no final sem explicação. Como o filme disse que ela criou os dois, muita gente vai se perguntar se ele morreu ou abandonou a avó, bem na hora de sentir o abraço da história.",
+    "conserto": "Deixar o irmão, já adulto, sentado quieto no mesmo lugar em que comia quando criança."
+   },
+   {
+    "cena": "C04",
+    "problema": "Acontece muita coisa em poucos segundos: passaram os anos, as duas trocaram de lugar, a neta serve, a avó segura o pão e morde. No celular, vendo uma vez só, o olho vai para a mordida e perde o gesto da neta, que é o que importa.",
+    "conserto": "Tirar a mordida. A neta põe o pão no prato, a avó segura com as duas mãos, e a imagem para aí."
+   },
+   {
+    "cena": "C02",
+    "problema": "A avó entrega o pão ao vizinho e não se vê venda nenhuma. Parece um presente, e a pessoa não entende direito como aquele pão sustentou as crianças.",
+    "conserto": "Trocar só a frase da tela por: \"Vendendo pão, ela criou nós dois.\""
+   }
+  ],
+  "nota": 8.0
+ }
+}

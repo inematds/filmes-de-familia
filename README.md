@@ -46,6 +46,11 @@ No fim, me entregue o filme, o crédito da música e a lista do que deu errado.
 
 A IA lê este repositório, explica e pergunta antes de instalar ou gastar. Você responde e aprova.
 
+## Sem gerador nenhum: o motor 100% Claude
+
+Há um segundo motor neste repositório, que não usa gerador de imagem, de vídeo nem de música. O Claude escreve a história, os bonecos de
+feltro, a animação e a trilha em código, e o Blender, grátis, desenha: [motor-claude/](motor-claude/README.md).
+
 ## Do assunto ao filme, com o motor
 
 ```bash

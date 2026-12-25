@@ -1,0 +1,109 @@
+{
+ "compasso": 2.4333,
+ "clima": "Começa pequeno, só violão em lá menor, na luz do forno. O dia clareia com um motivo de três notas que sobe em dó, e a gaita entra de leve no portão. Na noite do último pão a música vai se esvaziando, até uma nota só diante do prato vazio. Em 14.6 s, na mesa de muitos anos depois, o mesmo motivo volta mais alto em dó maior, com violão, gaita e cordas juntos, e depois repousa.",
+ "partes": [
+  {
+   "acorde": "Am",
+   "melodia": "E4:1 A4:3",
+   "violao": 0.35,
+   "pulso": "nota",
+   "canta": "violao",
+   "forca": 0.45
+  },
+  {
+   "acorde": "Fmaj7",
+   "melodia": "-:1 A4:1 G4:1 E4:1",
+   "violao": 0.4,
+   "pulso": "calmo",
+   "canta": "violao",
+   "forca": 0.5
+  },
+  {
+   "acorde": "C",
+   "melodia": "E4:1 G4:1 C5:2",
+   "violao": 0.5,
+   "pulso": "calmo",
+   "canta": "violao",
+   "forca": 0.6,
+   "cordas": 0.15
+  },
+  {
+   "acorde": "G/B",
+   "melodia": "B4:1.5 A4:.5 G4:2",
+   "violao": 0.5,
+   "pulso": "calmo",
+   "canta": "gaita",
+   "forca": 0.55,
+   "cordas": 0.2,
+   "gaita": 0.3
+  },
+  {
+   "acorde": "Am",
+   "melodia": "E4:1 A4:1 E4:2",
+   "violao": 0.35,
+   "pulso": "nota",
+   "canta": "violao",
+   "forca": 0.45,
+   "cordas": 0.1
+  },
+  {
+   "acorde": "Esus",
+   "melodia": "B3:1 -:3",
+   "violao": 0.12,
+   "pulso": "",
+   "canta": "violao",
+   "forca": 0.3,
+   "cordas": 0,
+   "gaita": 0
+  },
+  {
+   "acorde": "C",
+   "melodia": "G4:1 C5:1 E5:2",
+   "violao": 1.0,
+   "pulso": "milonga",
+   "canta": "ambos",
+   "forca": 0.95,
+   "cordas": 1.0,
+   "gaita": 0.7
+  },
+  {
+   "acorde": "G/B",
+   "melodia": "D5:2 B4:1 G4:1",
+   "violao": 0.9,
+   "pulso": "milonga",
+   "canta": "ambos",
+   "forca": 0.88,
+   "cordas": 0.85,
+   "gaita": 0.6
+  },
+  {
+   "acorde": "Fmaj7",
+   "melodia": "A4:1 C5:1 E5:1 C5:1",
+   "violao": 0.7,
+   "pulso": "calmo",
+   "canta": "ambos",
+   "forca": 0.75,
+   "cordas": 0.6,
+   "gaita": 0.4
+  },
+  {
+   "acorde": "Dm7",
+   "melodia": "A4:2 F4:1 D4:1",
+   "violao": 0.5,
+   "pulso": "calmo",
+   "canta": "violao",
+   "forca": 0.6,
+   "cordas": 0.35,
+   "gaita": 0.15
+  },
+  {
+   "acorde": "C",
+   "melodia": "E4:1 C4:3",
+   "violao": 0.35,
+   "pulso": "nota",
+   "canta": "violao",
+   "forca": 0.5,
+   "cordas": 0.15
+  }
+ ]
+}

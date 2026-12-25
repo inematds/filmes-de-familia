@@ -2,6 +2,9 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 2026-12-24 | motor-claude: com `DISPLAY` de tela remota, o Blender desenhava sem a placa de vídeo, 45 s por quadro | o motor tira o `DISPLAY` antes de chamar; caiu para 0,75 s | infra |
+| 2026-12-24 | motor-claude: `import musica` pegava o `kit/musica.py`, de mesmo nome, e a etapa da trilha parava | carrega pelo caminho do arquivo; um teste confere | infra |
+| 2026-12-24 | motor-claude: fio de lã com relevo no material saía preto | material próprio para o fio, sem relevo | infra |
 | 2026-12-24 | `kit/agnes.py`: com a fila de vídeo cheia (503 `video_queue_full`), ele achava que o serviço estava fora e desistia de tudo | fila cheia é espera, como o 429; um teste confere | infra |
 | 2026-12-24 | desenho no Agnes: ele só segue duas referências, e nas cenas com três pessoas alguém ficava sem rosto certo | as pessoas viram uma folha só, e a segunda referência é o lugar ou a cena anterior; um teste confere | infra |
 | 2026-12-24 | desenho no Agnes: "mãos pretas de graxa" virou luva preta | o pedido diz mão nua, com pele e unha entre as manchas | prompt |
