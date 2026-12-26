@@ -93,9 +93,9 @@ as duas metades juntas, do assunto ao filme pronto.
   havia um erro que ninguém tinha visto: a mãe devia olhar para o alto da escada, e a escada sobe atrás dela.
 - **Custo:** cota da assinatura de quem escreve: de 135 a 207 mil tokens de entrada e de 111 a 143 mil de saída por história. Medimos com o Claude Code; escrever pelo Codex ainda não rodou de verdade.
 
-## Os outros dez filmes e os cinco formatos (24 e 25/12/2026)
+## Os outros treze filmes e os cinco formatos (24 e 25/12/2026)
 
-São treze histórias em dezoito versões. As três primeiras estão no começo deste arquivo. As outras:
+São dezesseis histórias em vinte e uma versões. As três primeiras estão no começo deste arquivo. As outras:
 
 | Filme | Duração | Cenas | Versões |
 |---|---|---|---|
@@ -103,8 +103,8 @@ São treze histórias em dezoito versões. As três primeiras estão no começo 
 | O Primeiro Pão | 73 s | 13 | bonecos em código (música do Suno) e Agnes |
 | O Coração do Alemão | 90 s | 19 | desenhos do Agnes, clipes do Magnific |
 | O Coração do Alemão, versão longa | 154 s | 27 | bonecos em código |
-| Seis Degraus, A Tela Preta, Duas Janelas, Hoje Eu Janto em Casa | 66, 59, 60 e 66 s | 11, 10, 10 e 11 | bonecos em código |
-| De Dia, Duas Batidinhas, O Último Bolo | 55, 56 e 64 s | 9, 9 e 11 | bonecos em código |
+| Seis Degraus, A Tela Preta, Duas Janelas, Hoje Eu Janto em Casa, A Chave | 66, 59, 60, 66 e 59 s | 11, 10, 10, 11 e 10 | bonecos em código |
+| De Dia, Duas Batidinhas, Ela Sabe, O Pontinho Vermelho, O Último Bolo | 55, 56, 60, 66 e 64 s | 9, 9, 10, 11 e 11 | bonecos em código |
 
 - **Desenho no Agnes** (`FILMES_DESENHO=agnes`): US$ 0 por desenho. Entrou quando a cota do Codex acabou, em O Coração do Alemão.
 - **Magnific em O Coração do Alemão:** 11.330 créditos (103 s de clipe, a 110 por segundo).

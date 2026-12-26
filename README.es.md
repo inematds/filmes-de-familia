@@ -6,7 +6,7 @@
 
 ## Qué es
 
-**Filmes de Família son trece cortos de animación hechos con IA, el kit que hizo los tres primeros y un motor que hace el siguiente: tú
+**Filmes de Família son dieciséis cortos de animación hechos con IA, el kit que hizo los tres primeros y un motor que hace el siguiente: tú
 le das un tema y él lo lleva hasta la película.** Sirve para quien guarda la historia de alguien que cuidó de la familia y nunca editó
 un video. Tú das el tema, o cuentas el recuerdo, y apruebas cada etapa. La IA escribe las escenas, dibuja y anima; los
 programas de este repositorio ponen las frases, los sonidos y la música y arman la película. Aquí están la instrucción de cada escena, el
@@ -17,9 +17,9 @@ todavía no han funcionado juntas, desde el tema hasta la película terminada.
 
 ## 📖 Guía de uso
 
-Guía completa, con las trece películas enteras, los cinco formatos, imágenes de cada etapa y la comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
+Guía completa, con las dieciséis películas enteras, los cinco formatos, imágenes de cada etapa y la comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
 
-🎬 En YouTube: [O Fio Vermelho (El hilo rojo), versión de HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (En brazos), versión de Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versión de Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (Después lo llamo), versión de Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versión de Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [O Coração do Alemão (El corazón del Alemán), versión de 90 s](https://www.youtube.com/watch?v=8LL7Mdb39b0)
+🎬 En YouTube: [O Fio Vermelho (El hilo rojo)](https://www.youtube.com/watch?v=_GUpmGKIqK4) · [No Colo (En brazos), versión Magnific](https://www.youtube.com/watch?v=lvQNP7lmEl8) · [No Colo (En brazos), versión Agnes](https://www.youtube.com/watch?v=QHbw5YI_qMA) · [Depois Eu Ligo (Después lo llamo), versión Magnific](https://www.youtube.com/watch?v=k2jby5s4S34) · [Depois Eu Ligo (Después lo llamo), versión Agnes](https://www.youtube.com/watch?v=PwbOUBr_giU) · [Falta Uma (Falta una), versión muñecos](https://www.youtube.com/watch?v=9jri_jlFlUI) · [O Primeiro Pão (El primer pan), versión Agnes](https://www.youtube.com/watch?v=DNSHClh6MFo) · [O Coração do Alemão (El corazón del Alemán)](https://www.youtube.com/watch?v=8LL7Mdb39b0) · [O Coração do Alemão, versão longa (El corazón del Alemán, versión larga)](https://www.youtube.com/watch?v=gXxPiOOX9QU)
 
 - Crea tu película desde cero, empezando con una carpeta vacía: [PLAYBOOK.md](PLAYBOOK.es.md)
 - Las escenas de las tres primeras películas: [roteiro/](roteiro/) (cuenta el final de las tres)
@@ -45,6 +45,10 @@ Al final, entrégame la película, el crédito de la música y la lista de lo qu
 ```
 
 La IA lee este repositorio, te lo explica y pregunta antes de instalar o gastar. Tú respondes y apruebas.
+
+## Sin ningún generador: el motor 100% Claude
+
+Hay un segundo motor en este repositorio, que no usa generador de imagen, de video ni de música. Claude escribe la historia, los muñecos de fieltro, la animación y la banda sonora en código, y Blender, gratis, dibuja: [motor-claude/](motor-claude/README.md) (en portugués).
 
 ## Del tema a la película, con el motor
 
@@ -93,13 +97,13 @@ En las películas nadie habla. Las imágenes, unas pocas frases en pantalla y la
 
 ## Las otras películas y los cinco formatos
 
-Son trece historias, en dieciocho versiones. Todas están completas en la [guía](https://inematds.github.io/filmes-de-familia/guia/es/#filmes).
+Son dieciséis historias, en veintiuna versiones. Todas están en la [guía](https://inematds.github.io/filmes-de-familia/guia/es/#filmes), con el enlace de cada una en YouTube.
 
 | Grupo | Películas |
 |---|---|
 | Familia | O Fio Vermelho (El hilo rojo) · No Colo (En brazos) · Depois Eu Ligo (Después lo llamo) · Falta Uma (Falta una) · O Primeiro Pão (El primer pan) · O Coração do Alemão (El corazón del Alemán) (90 s y versión larga) |
-| La escalera de la IA, del AL1 al AL6 | Seis Degraus (Seis escalones) · A Tela Preta (La pantalla negra) · Duas Janelas (Dos ventanas) · Hoje Eu Janto em Casa (Hoy ceno en casa) |
-| El futuro de la IA | De Dia (De día) (2028) · Duas Batidinhas (Dos palmaditas) (2031) · O Último Bolo (El último pastel) (2046) |
+| La escalera de la IA, del AL1 al AL6 | Seis Degraus (Seis escalones) · A Tela Preta (La pantalla negra) · Duas Janelas (Dos ventanas) · Hoje Eu Janto em Casa (Hoy ceno en casa) · A Chave (La llave) |
+| El futuro de la IA | De Dia (De día) (2028) · Duas Batidinhas (Dos palmaditas) (2031) · Ela Sabe (Ella sabe) (2036) · O Pontinho Vermelho (El puntito rojo) (2041) · O Último Bolo (El último pastel) (2046) |
 
 | Formato | Quién dibuja | Quién anima | Gasto, además de las suscripciones | Dónde lo usamos |
 |---|---|---|---|---|
@@ -107,9 +111,9 @@ Son trece historias, en dieciocho versiones. Todas están completas en la [guía
 | 2 | Codex | Agnes | US$ 0 por clip, con límite diario | No Colo y Depois Eu Ligo, segunda versión |
 | 3 | Agnes | Magnific | 11.330 créditos en la película | O Coração do Alemão, 90 s |
 | 4 | Agnes | Agnes | US$ 0 por dibujo y por clip; 12 créditos de Kie en la música | Falta Uma y O Primeiro Pão, segunda versión |
-| 5 | Claude, en código, con Blender | el mismo código | nada; 12 créditos de Kie cuando la música es de Suno | O Coração do Alemão, versión larga; las cuatro de la escalera; las tres del futuro; Falta Uma y O Primeiro Pão, primera versión |
+| 5 | Claude, en código, con Blender | el mismo código | nada; 12 créditos de Kie cuando la música es de Suno | O Coração do Alemão, versión larga; las cinco de la escalera; las cinco del futuro; Falta Uma y O Primeiro Pão, primera versión |
 
-El código del formato 5 todavía no está en este repositorio.
+El código del formato 5 está en [motor-claude/](motor-claude/README.md), con las historias y las escenas de las películas.
 
 ## Cuánto cuesta
 

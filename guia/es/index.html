@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filmes de Família: trece cortos hechos con IA, para ver y hacer el tuyo</title>
-<meta name="description" content="Trece cortos de animación hechos con IA, empezando por la abuela, la madre y el padre. Míralos en la página, gratis, y conoce las cinco maneras de hacerlos, el costo y los errores.">
+<title>Filmes de Família: dieciséis cortos hechos con IA, para ver y hacer el tuyo</title>
+<meta name="description" content="Dieciséis cortos de animación hechos con IA, empezando por la abuela, la madre y el padre. Míralos gratis en YouTube y conoce las cinco maneras de hacerlos, el costo y los errores.">
 <meta property="og:title" content="Un día, alguien te cargó en brazos por última vez">
-<meta property="og:description" content="Trece cortos de animación sobre quienes nos cuidaron y sobre lo que viene. Míralos y cuenta tu historia. Gratis en inema.club.">
+<meta property="og:description" content="Dieciséis cortos de animación sobre quienes nos cuidaron y sobre lo que viene. Míralos y cuenta tu historia. Gratis en inema.club.">
 <meta property="og:image" content="https://inematds.github.io/filmes-de-familia/guia/assets/banner-es.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/filmes-de-familia/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/filmes-de-familia/guia/en/">
@@ -317,6 +317,9 @@
 .versoes button{min-height:42px;padding:.4em 1em;border-radius:10px;border:1px solid var(--dash);background:none;color:var(--txt);font:600 .92rem Sora,sans-serif;cursor:pointer}
 .versoes button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#0c0c10}
 /* a sala de cinema: três cartazes lado a lado; o que está tocando ocupa a largura toda */
+.filme.yt .filme-v{display:block}.filme.yt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.filme.yt a.filme-v:focus-visible{outline:3px solid var(--fill);outline-offset:3px}
+.toca.espera{background:rgba(12,12,16,.86);color:#fff;font-size:.92rem;min-height:42px}.yt-nota{margin:0;font-size:.92rem;color:var(--mut)}
+.versoes a,.versoes span+span{display:inline-flex;align-items:center;min-height:42px}.versoes a{padding:.4em 1em;border-radius:10px;border:1px solid var(--dash);color:var(--txt);font:600 .92rem Sora,sans-serif;text-decoration:none}.versoes a:hover{border-color:var(--fill)}
 .cine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;margin-top:30px}
 .cine-f{display:flex;flex-direction:column;gap:8px;min-width:0}
 .cine-f .num{margin:6px 0 0;font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
@@ -419,6 +422,7 @@
 #filmes .sub+.grupo{margin-top:34px;padding-top:0;border-top:0}.grupo+.sub{margin-top:10px}
 .cine-f h4{margin:0;font:800 1.35rem/1.25 Sora,sans-serif}
 @media (min-width:1101px){.cine.quatro{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.quatro .cine-f h4{font-size:1.18rem}.quatro .toca{min-height:40px;padding:.4em .9em .4em .7em;font-size:.84rem;left:8px;bottom:8px}.quatro .toca svg{width:18px;height:18px}.quatro .versoes{gap:6px;flex-wrap:nowrap}.quatro .versoes button{padding:.4em .7em;font-size:.86rem}}
+.quatro .filme.yt .versoes{flex-wrap:wrap}.quatro .versoes span+span,.quatro .versoes a+span{min-height:0;font-size:.88rem}
 @media (min-width:901px) and (max-width:1100px){.cine.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fmts{margin-top:30px}
 .fmt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 34px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
@@ -451,10 +455,10 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Filmes de Família</span> <span class="esp">Trece cortos con IA, para ver aquí</span></span><span class="vh">: </span>
+<span class="marcao"><span class="nm">Filmes de Família</span> <span class="esp">Dieciséis cortos con IA, para ver aquí</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Un día, alguien te cargó</span> <span class="l">en brazos</span> <span class="l"><em>por última vez.</em></span></span>
 </h1>
-<p class="lead">Quien te cuidó merece una película. Aquí hay trece cortos para ver ahora, empezando por la abuela, la madre y el padre. Después, da un tema o cuenta tu recuerdo: la inteligencia artificial (IA) escribe la historia, dibuja y anima, y tú apruebas cada etapa.</p>
+<p class="lead">Quien te cuidó merece una película. Aquí hay dieciséis cortos para ver ahora, empezando por la abuela, la madre y el padre. Después, da un tema o cuenta tu recuerdo: la inteligencia artificial (IA) escribe la historia, dibuja y anima, y tú apruebas cada etapa.</p>
 </div>
 <figure class="f2"><img alt="Banner Filmes de Família: cuenta la historia de quien te cuidó" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -463,7 +467,7 @@
 <a class="btn ghost" href="#comecar">Contar mi historia</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Trece historias, de casi un minuto a dos minutos y medio, gratis, en esta página. Cinco de ellas en dos versiones completas, hechas de <a href="#formatos">maneras diferentes</a>.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dieciséis historias, de casi un minuto a dos minutos y medio, gratis. Cinco de ellas en dos versiones completas, hechas de <a href="#formatos">maneras diferentes</a>.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para verlas, basta el celular. Para hacer la tuya, una computadora: solo probamos en Linux; en Windows y en Mac, todavía no. La guía y el kit son gratis, y no programas ni editas.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El <a href="#motor">motor</a> es nuevo: ya escribió historias y ya dibujó, animó y montó películas. Las dos mitades todavía no han funcionado juntas, desde el tema hasta la película terminada.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hacer tu película tiene costo: las suscripciones de la IA que escribe y de la que dibuja, y un generador de video. El Agnes salió a US$ 0 por clip.</span></li>
@@ -476,27 +480,33 @@
 
 <section id="filmes"><div class="wrap">
 <p class="kicker">Mira ahora</p>
-<h2>Trece historias, en dieciocho versiones</h2>
-<p class="sub">Todas con sonido y sin diálogos. Donde haya dos versiones, cambia a mitad de la película: sigue desde el mismo segundo. Codex, la IA que viene en ChatGPT, dibuja. Magnific y Agnes son servicios de IA que les dan movimiento a los dibujos; en tres películas, Agnes también dibujó. Los muñecos los hace en código Claude, otra IA, sin generador de video. Lo que cambia está explicado en <a href="#formatos">Los formatos</a>.</p>
+<h2>Dieciséis historias, en veintiuna versiones</h2>
+<p class="sub">Todas con sonido y sin diálogos. Toca la portada: la película se abre en YouTube. Las que todavía no tienen versión en español se reproducen aquí mismo, con subtítulos. Donde haya dos versiones, elige debajo de la portada. Codex, la IA que viene en ChatGPT, dibuja. Magnific y Agnes son servicios de IA que les dan movimiento a los dibujos; en tres películas, Agnes también dibujó. Los muñecos los hace en código Claude, otra IA, sin generador de video. Lo que cambia está explicado en <a href="#formatos">Los formatos</a>.</p>
 <h3 class="grupo">Las tres primeras: la abuela, la madre y el padre</h3>
 <div class="cine">
 <article class="cine-f fio">
-<figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-fio.jpg" src="../assets/filme-fio-happywan.mp4" width="854" height="480" aria-label="O Fio Vermelho, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 84 s</button></div>
+<!-- YT:fio -->
+<figure class="filme yt"><a class="filme-v" href="https://www.youtube.com/watch?v=_GUpmGKIqK4" target="_blank" rel="noopener" aria-label="Ver: O Fio Vermelho (El hilo rojo), 84 s, se abre en YouTube"><img src="../assets/filme-fio.jpg" width="854" height="480" loading="lazy" alt=""><span class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 84 s</span></a>
 <figcaption>Dibujos de Codex, clips de Magnific.</figcaption></figure>
+<!-- /YT:fio -->
 <p class="num">la abuela</p>
 <h4>O Fio Vermelho (El hilo rojo)</h4>
 <p class="gancho">La abuela olvidó el nombre de su nieta. La nieta no se da por vencida con ella.</p>
 </article>
 <article class="cine-f colo">
-<figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-colo.jpg" src="../assets/filme-colo-magnific.mp4" width="854" height="480" aria-label="No Colo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 93 s</button></div>
-<figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="magnific" aria-pressed="true">Magnific</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes, a US$ 0</button></span></figcaption></figure>
+<!-- YT:colo -->
+<figure class="filme yt"><a class="filme-v" href="https://www.youtube.com/watch?v=lvQNP7lmEl8" target="_blank" rel="noopener" aria-label="Ver: No Colo (En brazos), 93 s, se abre en YouTube"><img src="../assets/filme-colo.jpg" width="854" height="480" loading="lazy" alt=""><span class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 93 s</span></a>
+<figcaption><span class="versoes"><span>Versión:</span> <a href="https://www.youtube.com/watch?v=lvQNP7lmEl8" target="_blank" rel="noopener">Magnific</a> <a href="https://www.youtube.com/watch?v=QHbw5YI_qMA" target="_blank" rel="noopener">Agnes</a></span></figcaption></figure>
+<!-- /YT:colo -->
 <p class="num">la madre</p>
 <h4>No Colo (En brazos)</h4>
 <p class="gancho">Solo quería ver el mar una vez más. Había una escalera en el camino.</p>
 </article>
 <article class="cine-f ligo">
-<figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-ligo.jpg" src="../assets/filme-ligo-magnific.mp4" width="854" height="480" aria-label="Depois Eu Ligo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 96 s</button></div>
-<figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="magnific" aria-pressed="true">Magnific</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes, a US$ 0</button></span></figcaption></figure>
+<!-- YT:ligo -->
+<figure class="filme yt"><a class="filme-v" href="https://www.youtube.com/watch?v=k2jby5s4S34" target="_blank" rel="noopener" aria-label="Ver: Depois Eu Ligo (Después lo llamo), 96 s, se abre en YouTube"><img src="../assets/filme-ligo.jpg" width="854" height="480" loading="lazy" alt=""><span class="toca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 96 s</span></a>
+<figcaption><span class="versoes"><span>Versión:</span> <a href="https://www.youtube.com/watch?v=k2jby5s4S34" target="_blank" rel="noopener">Magnific</a> <a href="https://www.youtube.com/watch?v=PwbOUBr_giU" target="_blank" rel="noopener">Agnes</a></span></figcaption></figure>
+<!-- /YT:ligo -->
 <p class="num">el padre</p>
 <h4>Depois Eu Ligo (Después lo llamo)</h4>
 <p class="gancho">Cada domingo él llama. Cada domingo ella lo deja para después.</p>
@@ -505,29 +515,41 @@
 <h3 class="grupo">Tres historias de familia más, en cuatro películas</h3>
 <div class="cine quatro">
 <article class="cine-f">
+<!-- YT:ovelha -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-ovelha.jpg" src="../assets/filme-ovelha-claude.mp4" width="854" height="480" aria-label="Falta Uma, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 113 s</button></div>
 <figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="claude" aria-pressed="true">Muñecos</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes</button></span></figcaption></figure>
+<p class="yt-nota"><a href="https://www.youtube.com/watch?v=9jri_jlFlUI" target="_blank" rel="noopener">En YouTube, en portugués (Muñecos)</a></p>
+<!-- /YT:ovelha -->
 <p class="num">el padre, criador de ovejas</p>
 <h4>Falta Uma (Falta una)</h4>
 <p class="gancho">Cada noche él cuenta las ovejas. Si falta una, el farol se queda encendido.</p>
 </article>
 <article class="cine-f">
+<!-- YT:pao -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-pao.jpg" src="../assets/filme-pao-claude.mp4" width="854" height="480" aria-label="O Primeiro Pão, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 73 s</button></div>
 <figcaption><span class="versoes" role="group" aria-label="Versión de la película" hidden><span>Versión:</span> <button type="button" data-motor="claude" aria-pressed="true">Muñecos</button> <button type="button" data-motor="agnes" aria-pressed="false">Agnes</button></span></figcaption></figure>
+<p class="yt-nota"><a href="https://www.youtube.com/watch?v=DNSHClh6MFo" target="_blank" rel="noopener">En YouTube, en portugués (Agnes)</a></p>
+<!-- /YT:pao -->
 <p class="num">la abuela, panadera</p>
 <h4>O Primeiro Pão (El primer pan)</h4>
 <p class="gancho">Ella repartía el último pan entre sus nietos y decía que ya había comido.</p>
 </article>
 <article class="cine-f">
+<!-- YT:alemao -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-alemao.jpg" src="../assets/filme-alemao-magnific.mp4" width="854" height="480" aria-label="O Coração do Alemão, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 90 s</button></div>
 <figcaption>Dibujos de Agnes, clips de Magnific.</figcaption></figure>
+<p class="yt-nota"><a href="https://www.youtube.com/watch?v=8LL7Mdb39b0" target="_blank" rel="noopener">En YouTube, en portugués</a></p>
+<!-- /YT:alemao -->
 <p class="num">el padre, mecánico</p>
 <h4>O Coração do Alemão (El corazón del Alemán)</h4>
 <p class="gancho">Ella empezó a sentir vergüenza de las manos de su padre, siempre negras de grasa.</p>
 </article>
 <article class="cine-f">
+<!-- YT:alemaolongo -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-alemaolongo.jpg" src="../assets/filme-alemaolongo-claude.mp4" width="854" height="480" aria-label="O Coração do Alemão, versión larga, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 154 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<p class="yt-nota"><a href="https://www.youtube.com/watch?v=gXxPiOOX9QU" target="_blank" rel="noopener">En YouTube, en portugués</a></p>
+<!-- /YT:alemaolongo -->
 <p class="num">el padre, mecánico</p>
 <h4>O Coração do Alemão, versión larga</h4>
 <p class="gancho">La misma historia con más detalles: el trapo naranja, la grasa en la nariz, las noches frotándose las manos.</p>
@@ -535,57 +557,98 @@
 </div>
 <p class="mut credito">Música de O Coração do Alemão, en la versión de 90 s: There Was a Time, de Scott Buckley, con licencia CC-BY 4.0. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></p>
 <h3 class="grupo">La escalera de la IA: aprender con una historia</h3>
-<p class="sub">AL es cuánto trabaja la IA por ti. En AL1, lo haces todo tú solo. En AL6, ella propone mejoras y la regla sigue siendo tuya. La IA aparece como un cursor amarillo, y las cuatro películas son de muñecos en código.</p>
-<div class="cine quatro">
+<p class="sub">AL es cuánto trabaja la IA por ti. En AL1, lo haces todo tú solo. En AL6, ella propone mejoras y la regla sigue siendo tuya. La IA aparece como un cursor amarillo, y las cinco películas son de muñecos en código.</p>
+<div class="cine">
 <article class="cine-f">
+<!-- YT:degraus -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-degraus.jpg" src="../assets/filme-degraus-claude.mp4" width="854" height="480" aria-label="Seis Degraus, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 66 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:degraus -->
 <p class="num">los seis niveles</p>
 <h4>Seis Degraus (Seis escalones)</h4>
 <p class="gancho">La misma pila de pedidos, cada noche. Lia sube un escalón a la vez.</p>
 </article>
 <article class="cine-f">
+<!-- YT:telapreta -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-telapreta.jpg" src="../assets/filme-telapreta-claude.mp4" width="854" height="480" aria-label="A Tela Preta, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 59 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:telapreta -->
 <p class="num">el miedo a la terminal</p>
 <h4>A Tela Preta (La pantalla negra)</h4>
 <p class="gancho">Osvaldo le tiene miedo a la terminal, la pantalla negra donde se pide por escrito. Pero la pantalla solo espera un pedido.</p>
 </article>
 <article class="cine-f">
+<!-- YT:janelas -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-janelas.jpg" src="../assets/filme-janelas-claude.mp4" width="854" height="480" aria-label="Duas Janelas, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 60 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:janelas -->
 <p class="num">dos vecinos</p>
 <h4>Duas Janelas (Dos ventanas)</h4>
 <p class="gancho">Rui y Nina tienen el mismo trabajo. Él copia del chat. Ella abrió la terminal.</p>
 </article>
 <article class="cine-f">
+<!-- YT:janto -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-janto.jpg" src="../assets/filme-janto-claude.mp4" width="854" height="480" aria-label="Hoje Eu Janto em Casa, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 66 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:janto -->
 <p class="num">un padre y su hija</p>
 <h4>Hoje Eu Janto em Casa (Hoy ceno en casa)</h4>
 <p class="gancho">Cada noche la cena del padre se enfría. Hasta que él le enseña la rutina a la IA.</p>
 </article>
+<article class="cine-f">
+<!-- YT:chave -->
+<figure class="filme yt"><div class="filme-v"><img src="../assets/filme-chave.jpg" width="854" height="480" loading="lazy" alt="A Chave (La llave)"><span class="toca espera">En YouTube el 30/12</span></div>
+<figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:chave -->
+<p class="num">quién decide</p>
+<h4>A Chave (La llave)</h4>
+<p class="gancho">La IA de Cida quiere mejorar su propio trabajo. La llave de las reglas se la queda Cida.</p>
+</article>
 </div>
 <h3 class="grupo">El futuro de la IA: la familia dentro de algunos años</h3>
-<p class="sub">Son historias inventadas, no predicciones. Las tres películas son de muñecos en código.</p>
+<p class="sub">Son historias inventadas, no predicciones. Las cinco películas son de muñecos en código.</p>
 <div class="cine">
 <article class="cine-f">
+<!-- YT:dedia -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-dedia.jpg" src="../assets/filme-dedia-claude.mp4" width="854" height="480" aria-label="De Dia, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 55 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:dedia -->
 <p class="num">2028</p>
 <h4>De Dia (De día)</h4>
 <p class="gancho">El padre sale antes de que su hijo despierte. Un día, las máquinas se quedan con su trabajo.</p>
 </article>
 <article class="cine-f">
+<!-- YT:batidinhas -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-batidinhas.jpg" src="../assets/filme-batidinhas-claude.mp4" width="854" height="480" aria-label="Duas Batidinhas, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 56 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:batidinhas -->
 <p class="num">2031</p>
 <h4>Duas Batidinhas (Dos palmaditas)</h4>
 <p class="gancho">La abuela le enseña al robot de la casa a arropar a su nieta. Después, empieza a olvidar.</p>
 </article>
 <article class="cine-f">
+<!-- YT:sabe -->
+<figure class="filme yt"><div class="filme-v"><img src="../assets/filme-sabe.jpg" width="854" height="480" loading="lazy" alt="Ela Sabe (Ella sabe)"><span class="toca espera">En YouTube el 28/12</span></div>
+<figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:sabe -->
+<p class="num">2036</p>
+<h4>Ela Sabe (Ella sabe)</h4>
+<p class="gancho">Una luz lo elige todo por la familia. Hasta que la hija hace una pregunta.</p>
+</article>
+<article class="cine-f">
+<!-- YT:pontinho -->
+<figure class="filme yt"><div class="filme-v"><img src="../assets/filme-pontinho.jpg" width="854" height="480" loading="lazy" alt="O Pontinho Vermelho (El puntito rojo)"><span class="toca espera">En YouTube el 29/12</span></div>
+<figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:pontinho -->
+<p class="num">2041</p>
+<h4>O Pontinho Vermelho (El puntito rojo)</h4>
+<p class="gancho">El papá le enseñó a su hija a encontrar Marte en el cielo. Un día, ella se fue a vivir allá.</p>
+</article>
+<article class="cine-f">
+<!-- YT:bolo -->
 <figure class="filme"><div class="filme-v"><video controls playsinline preload="none" poster="../assets/filme-bolo.jpg" src="../assets/filme-bolo-claude.mp4" width="854" height="480" aria-label="O Último Bolo, la película completa, con sonido"></video><button class="toca" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Ver, 64 s</button></div>
 <figcaption>Muñecos en código.</figcaption></figure>
+<!-- /YT:bolo -->
 <p class="num">2046</p>
 <h4>O Último Bolo (El último pastel)</h4>
 <p class="gancho">En cada cumpleaños el abuelo dice lo mismo: este es el último.</p>
@@ -597,7 +660,7 @@
 <p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Guardas la historia de quien te cuidó y no quieres que se pierda.</strong> Este proyecto la convierte en un corto animado: la IA dibuja y anima, un programa lo arma, y decides tú. Aquí están:</p>
 <ul class="tres-j">
-<li><b>las películas:</b> trece historias listas, para que veas hasta dónde se puede llegar;</li>
+<li><b>las películas:</b> dieciséis historias listas, para que veas hasta dónde se puede llegar;</li>
 <li><b>el camino:</b> siete etapas, con imágenes de las propias películas;</li>
 <li><b>el motor:</b> le das un tema, él escribe la historia y la lleva hasta la película, y se detiene en cada etapa para esperar tu sí;</li>
 <li><b>el kit:</b> los pedidos y los programas de las tres primeras, listos para tu historia.</li>
@@ -905,8 +968,8 @@
 <div><p class="num">Formato 5</p>
 <h3>Muñecos en código, hechos por Claude</h3>
 <p>Ningún generador de imagen ni de video. Claude escribe en código cada muñeco de fieltro, cada escenario y cada gesto. Blender, un programa gratuito de animación 3D, dibuja la película en la computadora.</p>
-<p class="quando"><b>Elígelo cuando</b> quieres el mismo personaje de principio a fin y poder arreglar un gesto sin cambiar lo demás. A cambio, los muñecos son sencillos, y el código de este formato todavía no está en el kit.</p>
-<p class="mut"><b>Películas:</b> la versión larga de O Coração do Alemão, las cuatro de la escalera, las tres del futuro y la primera versión de Falta Uma y de O Primeiro Pão.<br><b>Gasto:</b> cupo de la suscripción de Claude. Una película de 20 escenas tardó unos 25 minutos en dibujarse y montarse, en una computadora con tarjeta de video. En Falta Uma y O Primeiro Pão, se suman los 12 créditos de la música.</p></div>
+<p class="quando"><b>Elígelo cuando</b> quieres el mismo personaje de principio a fin y poder arreglar un gesto sin cambiar lo demás. A cambio, los muñecos son simples. El código está en el kit, en la carpeta <a href="https://github.com/inematds/filmes-de-familia/tree/main/motor-claude" target="_blank" rel="noopener">motor-claude</a>.</p>
+<p class="mut"><b>Películas:</b> la versión larga de O Coração do Alemão, las cinco de la escalera, las cinco del futuro y la primera versión de Falta Uma y de O Primeiro Pão.<br><b>Gasto:</b> cupo de la suscripción de Claude. Una película de 20 escenas tardó unos 25 minutos en dibujarse y montarse, en una computadora con tarjeta de video. En Falta Uma y O Primeiro Pão, se suman los 12 créditos de la música.</p></div>
 </article>
 </div>
 <p class="mut credito">Los formatos 1 a 4 usan las piezas de este kit. El precio del crédito cambia según tu plan: revísalo en la <a href="https://www.magnific.com/pricing" target="_blank" rel="noopener">página de precios de Magnific</a>.</p>
@@ -936,8 +999,8 @@
 <h3 class="grupo">Y tres tipos de historia</h3>
 <div class="tres-c">
 <div class="bloco"><h4>Recuerdo de familia</h4><p class="mut">Quien cuenta es el hijo o el nieto, con pocas frases, y un objeto lleva el sentimiento: la lana, el farol, el trapo naranja. Son seis historias.</p></div>
-<div class="bloco"><h4>Clase en forma de historia</h4><p class="mut">Una persona con un problema de trabajo aprende una cosa por película. Son cuatro, en la escalera de la IA.</p></div>
-<div class="bloco"><h4>Futuro imaginado</h4><p class="mut">La misma familia de siempre, con un cambio que la IA puede traer. Son tres, de 2028 a 2046.</p></div>
+<div class="bloco"><h4>Clase en forma de historia</h4><p class="mut">Una persona con un problema de trabajo aprende una cosa por película. Son cinco, en la escalera de la IA.</p></div>
+<div class="bloco"><h4>Futuro imaginado</h4><p class="mut">La misma familia de siempre, con un cambio que la IA puede traer. Son cinco, de 2028 a 2046.</p></div>
 </div>
 </div></section>
 <section id="comparar"><div class="wrap">
@@ -964,7 +1027,7 @@
 </tbody>
 </table>
 </div>
-<p class="mut credito">Medido el 22 y el 23 de diciembre de 2026. En esta página, las películas están en 854 × 480 para que carguen rápido. Elegimos al ganador de cada escena después de verla cuadro por cuadro.</p>
+<p class="mut credito">Medido el 22 y el 23 de diciembre de 2026. Elegimos al ganador de cada escena después de verla cuadro por cuadro.</p>
 </div></section>
 
 <section id="erros"><div class="wrap">
@@ -1181,7 +1244,7 @@ Al final, entrégame la película, el crédito de la música y la lista de lo qu
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 <style>.gv{--gv-a:var(--amb,var(--fill,#FACC15));--gv-l:var(--line,#272730);--gv-c:var(--card,#16161e);--gv-m:var(--mut,#9a9aa6);margin-top:22px}.gv-grp+.gv-grp{margin-top:44px;padding-top:30px;border-top:1px solid var(--gv-l)}.gv h3{font-family:inherit;font-size:1.15rem;font-weight:700;margin:0 0 16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gv h3:before{content:"";width:4px;height:1em;border-radius:2px;background:var(--gv-a);align-self:center}.gv-n{font-size:.8rem;font-weight:500;color:var(--gv-m)}.gv-ex{display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;max-width:1100px}.gv-ex.gv-1{grid-template-columns:minmax(0,860px)}.gv-o{font-size:.75rem;color:var(--gv-m);font-weight:400;margin-left:6px}.gv-g{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gv-g.gv-s{grid-template-columns:repeat(auto-fill,minmax(150px,190px))}.gv-c{margin:0;min-width:0}.gv-v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--gv-l);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;padding:0}.gv-s .gv-v{aspect-ratio:9/16}.gv-ex>.gv-c:first-child .gv-v{border-radius:16px}.gv-v img{width:100%;height:100%;object-fit:cover;display:block}.gv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.gv-p{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--gv-a);box-shadow:0 3px 14px rgba(0,0,0,.55);transition:transform .15s}.gv-v:hover .gv-p{transform:scale(1.1)}.gv-ex>.gv-c:first-child .gv-p{width:56px;height:56px;left:14px;bottom:14px}.gv-p:after{content:"";position:absolute;left:16px;top:12px;border-left:14px solid #0c0c10;border-top:9px solid transparent;border-bottom:9px solid transparent}.gv-ex>.gv-c:first-child .gv-p:after{left:22px;top:17px;border-left-width:17px;border-top-width:11px;border-bottom-width:11px}.gv-t{margin:8px 2px 0;font-size:.88rem;line-height:1.35;color:var(--txt,#e9e9ee)}.gv-ex>.gv-c:first-child .gv-t{font-size:1rem}.gv-r{display:flex;gap:12px;align-items:center;border:1px solid var(--gv-l);border-radius:12px;background:var(--gv-c);padding:8px;text-decoration:none;color:inherit}.gv-r img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.gv-r span{font-size:.9rem;line-height:1.35}@media(max-width:700px){.gv-ex{grid-template-columns:1fr}.gv-grp+.gv-grp{margin-top:34px;padding-top:24px}}@media(max-width:600px){.gv-g.gv-s{grid-template-columns:1fr 1fr}.gv-t{font-size:.82rem}.gv-r img{width:96px}}</style><div class="gv"><div class="gv-grp"><h3>Lo que produce<span class="gv-n">1</span></h3><div class="gv-g"><div class="gv-c"><button type="button" class="gv-v" data-id="_GUpmGKIqK4" aria-label="Ver: La abuela olvidó su nombre y la niña hizo un camino de lana | Cortometraje emotivo hecho con IA"><img src="https://i.ytimg.com/vi/_GUpmGKIqK4/hqdefault.jpg" alt="" loading="lazy"><span class="gv-p"></span></button><p class="gv-t">La abuela olvidó su nombre y la niña hizo un camino de lana | Cortometraje emotivo hecho con IA</p></div></div></div></div><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".gv-v");if(!b||b.dataset.on)return;b.dataset.on=1;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label")||"";b.appendChild(f);});</script>
 <!-- VIDEOS:FIM -->
-<p style="margin-top:22px">En YouTube, hasta ahora: <a href="https://www.youtube.com/watch?v=KcZjKSX1uVk" target="_blank" rel="noopener">O Fio Vermelho (El hilo rojo)</a> · <a href="https://www.youtube.com/watch?v=3htawXAhC98" target="_blank" rel="noopener">No Colo (En brazos), versión de Magnific</a> · <a href="https://www.youtube.com/watch?v=NqIlMlyqRJE" target="_blank" rel="noopener">No Colo, versión de Agnes</a> · <a href="https://www.youtube.com/watch?v=-xKpQa3Bl9M" target="_blank" rel="noopener">Depois Eu Ligo (Después lo llamo), versión de Magnific</a> · <a href="https://www.youtube.com/watch?v=cZVBkYu6dq8" target="_blank" rel="noopener">Depois Eu Ligo, versión de Agnes</a> · <a href="https://www.youtube.com/watch?v=8LL7Mdb39b0" target="_blank" rel="noopener">O Coração do Alemão (El corazón del Alemán), versión de 90 s</a>. Las trece están completas <a href="#filmes">en esta página</a>.</p>
+<p style="margin-top:22px">Cada película, con el enlace de cada versión, está en <a href="#filmes">Las películas</a>.</p>
 </div></section>
 <script>
 /* vídeos lado a lado: tocam quando aparecem e param fora da tela; com movimento reduzido, só no clique */
@@ -1198,7 +1261,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 /* os filmes inteiros: botão grande para começar, um por vez, e a troca de versão continua do mesmo segundo */
 document.addEventListener('DOMContentLoaded',function(){
-  var fs=[].slice.call(document.querySelectorAll('.filme'));
+  var fs=[].slice.call(document.querySelectorAll('.filme:not(.yt)'));
   fs.forEach(function(f){
     var v=f.querySelector('video'),t=f.querySelector('.toca'),g=f.querySelector('.versoes'),bs=[].slice.call(f.querySelectorAll('[data-motor]'));
     v.poster=v.getAttribute('src').replace(/-[a-z]+\.mp4$/,'.jpg');v.controls=false;t.hidden=false;

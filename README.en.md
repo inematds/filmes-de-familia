@@ -6,7 +6,7 @@
 
 ## What it is
 
-**Filmes de Família is thirteen short animated films made with AI, the kit that made the first three, and an engine that makes the next one: you
+**Filmes de Família is sixteen short animated films made with AI, the kit that made the first three, and an engine that makes the next one: you
 give it a subject and it takes it all the way to the film.** It is for anyone who holds on to the story of someone who cared for the family and has never edited
 a video. You give the subject, or tell the memory, and approve each step. The AI writes the scenes, draws, and animates; the
 programs in this repository add the captions, the sounds, and the music and put the film together. Here you will find the request for each scene, the
@@ -17,9 +17,9 @@ have not yet run together, from the subject to the finished film.
 
 ## 📖 User guide
 
-Full guide, with all thirteen complete films, the five formats, images of each step, and the comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
+Full guide, with all sixteen complete films, the five formats, images of each step, and the comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
 
-🎬 On YouTube: [O Fio Vermelho (The Red Thread), HappyWan version](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [O Coração do Alemão (The German’s Heart), 90-second version](https://www.youtube.com/watch?v=8LL7Mdb39b0)
+🎬 On YouTube: [O Fio Vermelho (The Red Thread)](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo (In Her Arms), Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo (I’ll Call Later), Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [Falta Uma (One Is Missing), puppets version](https://www.youtube.com/watch?v=9jri_jlFlUI) · [O Primeiro Pão (The First Loaf), Agnes version](https://www.youtube.com/watch?v=DNSHClh6MFo) · [O Coração do Alemão (The German’s Heart)](https://www.youtube.com/watch?v=8LL7Mdb39b0) · [O Coração do Alemão, versão longa (The German’s Heart, long version)](https://www.youtube.com/watch?v=gXxPiOOX9QU)
 
 - Build from scratch, from an empty folder to a finished film: [PLAYBOOK.md](PLAYBOOK.en.md)
 - The scenes of the first three films: [roteiro/](roteiro/) (gives away the ending of all three)
@@ -45,6 +45,10 @@ At the end, give me the film, the music credit, and the list of what went wrong.
 ```
 
 The AI reads this repository, explains it, and asks before installing or spending anything. You answer and approve.
+
+## No generator at all: the 100% Claude engine
+
+There's a second engine in this repository that uses no image, video, or music generator. Claude writes the story, the felt puppets, the animation, and the soundtrack in code, and Blender, which is free, draws it: [motor-claude/](motor-claude/README.md) (in Portuguese).
 
 ## From subject to film, with the engine
 
@@ -93,13 +97,13 @@ No one speaks in these films. The visuals, a few lines of text on screen, and th
 
 ## The other films and the five formats
 
-There are thirteen stories, in eighteen versions. All of them are available in full in the [guide](https://inematds.github.io/filmes-de-familia/guia/en/#filmes).
+There are sixteen stories, in twenty-one versions. They're all in the [guide](https://inematds.github.io/filmes-de-familia/guia/en/#filmes), with a YouTube link for each one.
 
 | Group | Films |
 |---|---|
 | Family | O Fio Vermelho (The Red Thread) · No Colo (In Her Arms) · Depois Eu Ligo (I’ll Call Later) · Falta Uma (One Is Missing) · O Primeiro Pão (The First Loaf) · O Coração do Alemão (The German’s Heart) (90 s version and long version) |
-| The AI ladder, from AL1 to AL6 | Seis Degraus (Six Steps) · A Tela Preta (The Black Screen) · Duas Janelas (Two Windows) · Hoje Eu Janto em Casa (Tonight I’m Having Dinner at Home) |
-| The future of AI | De Dia (By Day) (2028) · Duas Batidinhas (Two Little Pats) (2031) · O Último Bolo (The Last Cake) (2046) |
+| The AI ladder, from AL1 to AL6 | Seis Degraus (Six Steps) · A Tela Preta (The Black Screen) · Duas Janelas (Two Windows) · Hoje Eu Janto em Casa (Tonight I’m Having Dinner at Home) · A Chave (The Key) |
+| The future of AI | De Dia (By Day) (2028) · Duas Batidinhas (Two Little Pats) (2031) · Ela Sabe (She Knows) (2036) · O Pontinho Vermelho (The Little Red Dot) (2041) · O Último Bolo (The Last Cake) (2046) |
 
 | Format | Who draws | Who animates | Cost, beyond the subscriptions | Where we used it |
 |---|---|---|---|---|
@@ -107,9 +111,9 @@ There are thirteen stories, in eighteen versions. All of them are available in f
 | 2 | Codex | Agnes | US$0 per clip, with a daily limit | No Colo and Depois Eu Ligo, second version |
 | 3 | Agnes | Magnific | 11,330 credits for the film | O Coração do Alemão, 90 s version |
 | 4 | Agnes | Agnes | US$0 per drawing and per clip; 12 Kie credits for the music | Falta Uma and O Primeiro Pão, second version |
-| 5 | Claude, in code, with Blender | the same code | nothing; 12 Kie credits when the music comes from Suno | O Coração do Alemão, long version; the four ladder films; the three future films; Falta Uma and O Primeiro Pão, first version |
+| 5 | Claude, in code, with Blender | the same code | nothing; 12 Kie credits when the music comes from Suno | O Coração do Alemão, long version; the five ladder films; the five future films; Falta Uma and O Primeiro Pão, first version |
 
-The code for format 5 is not in this repository yet.
+The code for format 5 is in [motor-claude/](motor-claude/README.md), with the films' stories and scenes.
 
 ## How much it costs
 

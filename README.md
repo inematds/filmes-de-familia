@@ -6,7 +6,7 @@
 
 ## O que é
 
-**Filmes de Família são treze curtas de animação feitos com IA, o kit que fez os três primeiros e um motor que faz o próximo: você
+**Filmes de Família são dezesseis curtas de animação feitos com IA, o kit que fez os três primeiros e um motor que faz o próximo: você
 dá um assunto e ele leva até o filme.** Serve para quem guarda a história de alguém que cuidou da família e nunca editou
 um vídeo. Você dá o assunto, ou conta a lembrança, e aprova cada etapa. A IA escreve as cenas, desenha e anima; os
 programas deste repositório põem as frases, os sons e a música e montam o filme. Aqui estão o pedido de cada cena, a
@@ -17,9 +17,9 @@ ainda não rodaram juntas, do assunto ao filme pronto.
 
 ## 📖 Guia de uso
 
-Guia completo, com os treze filmes inteiros, os cinco formatos, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
+Guia completo, com os dezesseis filmes inteiros, os cinco formatos, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
 
-🎬 No YouTube: [O Fio Vermelho, versão do HappyWan](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo, versão do Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versão do Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo, versão do Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versão do Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [O Coração do Alemão, versão de 90 s](https://www.youtube.com/watch?v=8LL7Mdb39b0)
+🎬 No YouTube: [O Fio Vermelho](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo, versão Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versão Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo, versão Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versão Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [Falta Uma, versão bonecos](https://www.youtube.com/watch?v=9jri_jlFlUI) · [O Primeiro Pão, versão Agnes](https://www.youtube.com/watch?v=DNSHClh6MFo) · [O Coração do Alemão](https://www.youtube.com/watch?v=8LL7Mdb39b0) · [O Coração do Alemão, versão longa](https://www.youtube.com/watch?v=gXxPiOOX9QU)
 
 - Construir do zero, da pasta vazia ao filme: [PLAYBOOK.md](PLAYBOOK.md)
 - As cenas dos três primeiros filmes: [roteiro/](roteiro/) (conta o final dos três)
@@ -98,13 +98,13 @@ Ninguém fala nos filmes. A imagem, poucas frases na tela e a música contam tud
 
 ## Os outros filmes e os cinco formatos
 
-São treze histórias, em dezoito versões. Todas estão inteiras no [guia](https://inematds.github.io/filmes-de-familia/guia/#filmes).
+São dezesseis histórias, em vinte e uma versões. Todas estão no [guia](https://inematds.github.io/filmes-de-familia/guia/#filmes), com o link de cada uma no YouTube.
 
 | Grupo | Filmes |
 |---|---|
 | Família | O Fio Vermelho · No Colo · Depois Eu Ligo · Falta Uma · O Primeiro Pão · O Coração do Alemão (90 s e versão longa) |
-| A escada da IA, do AL1 ao AL6 | Seis Degraus · A Tela Preta · Duas Janelas · Hoje Eu Janto em Casa |
-| O futuro da IA | De Dia (2028) · Duas Batidinhas (2031) · O Último Bolo (2046) |
+| A escada da IA, do AL1 ao AL6 | Seis Degraus · A Tela Preta · Duas Janelas · Hoje Eu Janto em Casa · A Chave |
+| O futuro da IA | De Dia (2028) · Duas Batidinhas (2031) · Ela Sabe (2036) · O Pontinho Vermelho (2041) · O Último Bolo (2046) |
 
 | Formato | Quem desenha | Quem anima | Gasto, além das assinaturas | Onde usamos |
 |---|---|---|---|---|
@@ -112,9 +112,9 @@ São treze histórias, em dezoito versões. Todas estão inteiras no [guia](http
 | 2 | Codex | Agnes | US$ 0 por clipe, com limite por dia | No Colo e Depois Eu Ligo, segunda versão |
 | 3 | Agnes | Magnific | 11.330 créditos no filme | O Coração do Alemão, 90 s |
 | 4 | Agnes | Agnes | US$ 0 por desenho e por clipe; 12 créditos do Kie na música | Falta Uma e O Primeiro Pão, segunda versão |
-| 5 | Claude, em código, com o Blender | o mesmo código | nada; 12 créditos do Kie quando a música é do Suno | O Coração do Alemão, versão longa; os quatro da escada; os três do futuro; Falta Uma e O Primeiro Pão, primeira versão |
+| 5 | Claude, em código, com o Blender | o mesmo código | nada; 12 créditos do Kie quando a música é do Suno | O Coração do Alemão, versão longa; os cinco da escada; os cinco do futuro; Falta Uma e O Primeiro Pão, primeira versão |
 
-O código do formato 5 ainda não está neste repositório.
+O código do formato 5 está em [motor-claude/](motor-claude/README.md), com as histórias e as cenas dos filmes.
 
 ## Quanto custa
 

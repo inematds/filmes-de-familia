@@ -52,6 +52,8 @@ Filmes prontos até aqui:
 
 - **A escada AL1 a AL6**, cinco filmes de cerca de 1 minuto (24/12/2026): `seis-degraus`, `tela-preta`, `duas-janelas`, `janto-em-casa` e `a-chave`. História, cenas e trilhas escritas na conversa, sem a etapa automática do olho. A IA aparece como o cursor amarelo do terminal. Os cinco usam o mesmo cenário, `filmes/_escada/set.py`, por um atalho em `cenas/set.py`: escritório, tela com texto de verdade, pilha de papéis, escada, elenco. Mudar esse arquivo refaz o desenho dos cinco.
 
+- **O futuro da IA**, cinco filmes de cerca de 1 minuto (24 e 25/12/2026): `futuro-2-de-dia` (2028), `futuro-5-duas-batidinhas` (2031), `futuro-10-ela-sabe` (2036), `futuro-15-pontinho-vermelho` (2041) e `futuro-20-ultimo-bolo` (2046). História, cenas e trilhas escritas na conversa, sem a etapa automática do olho. O cenário comum (robô, luz, cidade, foguete, Marte, casa e quarto) está em `filmes/futuro_set.py`, e cada filme leva a própria cópia em `cenas/set.py`: mudar o comum não redesenha os prontos. Os sons novos (máquinas, foguete, coração, tapinha, sopro) estão em `sons_futuro.py`.
+
 **O que o olho automático não pega:** ele confere uma cena por vez, então não vê erro entre cenas. No pão, passaram prateleiras cheias antes da primeira fornada e uma noite no meio da manhã. Olhe a folha do filme inteiro antes do desenho final.
 
 **O que ainda não rodou:** o comando `novo` do assunto até um filme inteiro, sem ninguém mexer na história.
