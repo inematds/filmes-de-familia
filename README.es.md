@@ -17,9 +17,9 @@ todavía no han funcionado juntas, desde el tema hasta la película terminada.
 
 ## 📖 Guía de uso
 
-Guía completa, con las dieciséis películas enteras, los cinco formatos, imágenes de cada etapa y la comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
+Guía completa, con las dieciséis películas, los cinco formatos, imágenes de cada etapa y la comparación de los generadores: **https://inematds.github.io/filmes-de-familia/guia/es/**
 
-🎬 En YouTube: [O Fio Vermelho (El hilo rojo)](https://www.youtube.com/watch?v=_GUpmGKIqK4) · [No Colo (En brazos), versión Magnific](https://www.youtube.com/watch?v=lvQNP7lmEl8) · [No Colo (En brazos), versión Agnes](https://www.youtube.com/watch?v=QHbw5YI_qMA) · [Depois Eu Ligo (Después lo llamo), versión Magnific](https://www.youtube.com/watch?v=k2jby5s4S34) · [Depois Eu Ligo (Después lo llamo), versión Agnes](https://www.youtube.com/watch?v=PwbOUBr_giU) · [Falta Uma (Falta una), versión muñecos](https://www.youtube.com/watch?v=9jri_jlFlUI) · [O Primeiro Pão (El primer pan), versión Agnes](https://www.youtube.com/watch?v=DNSHClh6MFo) · [O Coração do Alemão (El corazón del Alemán)](https://www.youtube.com/watch?v=8LL7Mdb39b0) · [O Coração do Alemão, versão longa (El corazón del Alemán, versión larga)](https://www.youtube.com/watch?v=gXxPiOOX9QU)
+🎬 En YouTube: [O Fio Vermelho (El hilo rojo)](https://www.youtube.com/watch?v=_GUpmGKIqK4) · [No Colo (En brazos), versión Magnific](https://www.youtube.com/watch?v=lvQNP7lmEl8) · [No Colo (En brazos), versión Agnes](https://www.youtube.com/watch?v=QHbw5YI_qMA) · [Depois Eu Ligo (Después lo llamo), versión Magnific](https://www.youtube.com/watch?v=k2jby5s4S34) · [Depois Eu Ligo (Después lo llamo), versión Agnes](https://www.youtube.com/watch?v=PwbOUBr_giU) · [Falta Uma (Falta una), versión muñecos](https://www.youtube.com/watch?v=9jri_jlFlUI) (en portugués) · [O Primeiro Pão (El primer pan), versión Agnes](https://www.youtube.com/watch?v=DNSHClh6MFo) (en portugués) · [O Coração do Alemão (El corazón del Alemán)](https://www.youtube.com/watch?v=8LL7Mdb39b0) (en portugués) · [O Coração do Alemão, versão longa (El corazón del Alemán, versión larga)](https://www.youtube.com/watch?v=gXxPiOOX9QU) (en portugués)
 
 - Crea tu película desde cero, empezando con una carpeta vacía: [PLAYBOOK.md](PLAYBOOK.es.md)
 - Las escenas de las tres primeras películas: [roteiro/](roteiro/) (cuenta el final de las tres)
@@ -97,7 +97,7 @@ En las películas nadie habla. Las imágenes, unas pocas frases en pantalla y la
 
 ## Las otras películas y los cinco formatos
 
-Son dieciséis historias, en veintiuna versiones. Todas están en la [guía](https://inematds.github.io/filmes-de-familia/guia/es/#filmes), con el enlace de cada una en YouTube.
+Son dieciséis historias, en veintiuna versiones. Todas están en la [guía](https://inematds.github.io/filmes-de-familia/guia/es/#filmes). Las que ya se estrenaron en YouTube tienen el enlace.
 
 | Grupo | Películas |
 |---|---|

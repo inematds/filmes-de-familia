@@ -100,7 +100,7 @@ São dezesseis histórias em vinte e uma versões. As três primeiras estão no 
 | Filme | Duração | Cenas | Versões |
 |---|---|---|---|
 | Falta Uma | 113 s | 21 | bonecos em código (música do Suno) e Agnes |
-| O Primeiro Pão | 73 s | 13 | bonecos em código (música do Suno) e Agnes |
+| O Primeiro Pão | 73 s; 72 s no Agnes | 13 | bonecos em código (música do Suno) e Agnes |
 | O Coração do Alemão | 90 s | 19 | desenhos do Agnes, clipes do Magnific |
 | O Coração do Alemão, versão longa | 154 s | 27 | bonecos em código |
 | Seis Degraus, A Tela Preta, Duas Janelas, Hoje Eu Janto em Casa, A Chave | 66, 59, 60, 66 e 59 s | 11, 10, 10, 11 e 10 | bonecos em código |

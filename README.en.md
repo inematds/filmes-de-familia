@@ -17,9 +17,9 @@ have not yet run together, from the subject to the finished film.
 
 ## 📖 User guide
 
-Full guide, with all sixteen complete films, the five formats, images of each step, and the comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
+Full guide, with all sixteen films, the five formats, images of each step, and the comparison of the generators: **https://inematds.github.io/filmes-de-familia/guia/en/**
 
-🎬 On YouTube: [O Fio Vermelho (The Red Thread)](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo (In Her Arms), Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo (I’ll Call Later), Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [Falta Uma (One Is Missing), puppets version](https://www.youtube.com/watch?v=9jri_jlFlUI) · [O Primeiro Pão (The First Loaf), Agnes version](https://www.youtube.com/watch?v=DNSHClh6MFo) · [O Coração do Alemão (The German’s Heart)](https://www.youtube.com/watch?v=8LL7Mdb39b0) · [O Coração do Alemão, versão longa (The German’s Heart, long version)](https://www.youtube.com/watch?v=gXxPiOOX9QU)
+🎬 On YouTube: [O Fio Vermelho (The Red Thread)](https://www.youtube.com/watch?v=KcZjKSX1uVk) (in Portuguese) · [No Colo (In Her Arms), Magnific version](https://www.youtube.com/watch?v=3htawXAhC98) (in Portuguese) · [No Colo (In Her Arms), Agnes version](https://www.youtube.com/watch?v=NqIlMlyqRJE) (in Portuguese) · [Depois Eu Ligo (I’ll Call Later), Magnific version](https://www.youtube.com/watch?v=-xKpQa3Bl9M) (in Portuguese) · [Depois Eu Ligo (I’ll Call Later), Agnes version](https://www.youtube.com/watch?v=cZVBkYu6dq8) (in Portuguese) · [Falta Uma (One Is Missing), puppets version](https://www.youtube.com/watch?v=9jri_jlFlUI) (in Portuguese) · [O Primeiro Pão (The First Loaf), Agnes version](https://www.youtube.com/watch?v=DNSHClh6MFo) (in Portuguese) · [O Coração do Alemão (The German’s Heart)](https://www.youtube.com/watch?v=8LL7Mdb39b0) (in Portuguese) · [O Coração do Alemão, versão longa (The German’s Heart, long version)](https://www.youtube.com/watch?v=gXxPiOOX9QU) (in Portuguese)
 
 - Build from scratch, from an empty folder to a finished film: [PLAYBOOK.md](PLAYBOOK.en.md)
 - The scenes of the first three films: [roteiro/](roteiro/) (gives away the ending of all three)
@@ -97,7 +97,7 @@ No one speaks in these films. The visuals, a few lines of text on screen, and th
 
 ## The other films and the five formats
 
-There are sixteen stories, in twenty-one versions. They're all in the [guide](https://inematds.github.io/filmes-de-familia/guia/en/#filmes), with a YouTube link for each one.
+There are sixteen stories, in twenty-one versions. All of them are in the [guide](https://inematds.github.io/filmes-de-familia/guia/en/#filmes). The ones already out on YouTube have the link.
 
 | Group | Films |
 |---|---|

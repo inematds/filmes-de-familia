@@ -17,7 +17,7 @@ ainda não rodaram juntas, do assunto ao filme pronto.
 
 ## 📖 Guia de uso
 
-Guia completo, com os dezesseis filmes inteiros, os cinco formatos, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
+Guia completo, com os dezesseis filmes, os cinco formatos, imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/filmes-de-familia/guia/**
 
 🎬 No YouTube: [O Fio Vermelho](https://www.youtube.com/watch?v=KcZjKSX1uVk) · [No Colo, versão Magnific](https://www.youtube.com/watch?v=3htawXAhC98) · [No Colo, versão Agnes](https://www.youtube.com/watch?v=NqIlMlyqRJE) · [Depois Eu Ligo, versão Magnific](https://www.youtube.com/watch?v=-xKpQa3Bl9M) · [Depois Eu Ligo, versão Agnes](https://www.youtube.com/watch?v=cZVBkYu6dq8) · [Falta Uma, versão bonecos](https://www.youtube.com/watch?v=9jri_jlFlUI) · [O Primeiro Pão, versão Agnes](https://www.youtube.com/watch?v=DNSHClh6MFo) · [O Coração do Alemão](https://www.youtube.com/watch?v=8LL7Mdb39b0) · [O Coração do Alemão, versão longa](https://www.youtube.com/watch?v=gXxPiOOX9QU)
 
@@ -98,7 +98,7 @@ Ninguém fala nos filmes. A imagem, poucas frases na tela e a música contam tud
 
 ## Os outros filmes e os cinco formatos
 
-São dezesseis histórias, em vinte e uma versões. Todas estão no [guia](https://inematds.github.io/filmes-de-familia/guia/#filmes), com o link de cada uma no YouTube.
+São dezesseis histórias, em vinte e uma versões. Todas estão no [guia](https://inematds.github.io/filmes-de-familia/guia/#filmes). As que já saíram no YouTube têm o link.
 
 | Grupo | Filmes |
 |---|---|
