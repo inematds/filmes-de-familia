@@ -157,6 +157,7 @@ This kit helps you turn a topic, or the story of someone who took care of you, i
 - **[Lines and end card](kit/telas.py)**: writes the lines over the scenes and creates the card at the end. If a line doesn't fit on the screen, it stops and tells you.
 - **[Soundtrack](kit/som.py)**: mixes the music you picked with the sound of the scenes, balances the volumes, and creates sounds like rain, sea, and wind.
 - **[Assembler](kit/monta.py)**: puts clips, lines, and soundtrack together into the finished film. It also does a rehearsal with the still drawings, before the clips.
+- **[Puppet engine](motor-claude/README.md)**: makes films with no video generator: Claude codes puppets, scenes, animation and music, and free Blender renders them. Includes scenes from thirteen films.
 
 **What comes with it**
 

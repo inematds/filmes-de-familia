@@ -158,6 +158,7 @@ Este kit serve para transformar um assunto, ou a história de quem cuidou de voc
 - **[Frases e cartão final](kit/telas.py)**: escreve as frases sobre as cenas e cria o cartão do fim. Se uma frase não cabe na tela, para e avisa.
 - **[Trilha de som](kit/som.py)**: junta a música que você escolheu ao som das cenas, acerta os volumes e cria sons como chuva, mar e vento.
 - **[Montador](kit/monta.py)**: junta clipes, frases e trilha no filme pronto. Também faz um ensaio com os desenhos parados, antes dos clipes.
+- **[Motor dos bonecos](motor-claude/README.md)**: faz o filme sem gerador de vídeo: o Claude escreve em código bonecos, cenas, animação e trilha, e o Blender, grátis, desenha. Vem com as cenas de treze filmes.
 
 **O que vem junto**
 

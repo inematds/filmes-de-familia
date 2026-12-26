@@ -157,6 +157,7 @@ Este kit sirve para convertir un tema, o la historia de quien te cuidó, en un c
 - **[Frases y tarjeta final](kit/telas.py)**: escribe las frases sobre las escenas y crea la tarjeta del final. Si una frase no cabe en la pantalla, se detiene y te avisa.
 - **[Banda sonora](kit/som.py)**: une la música que elegiste con el sonido de las escenas, ajusta los volúmenes y crea sonidos como lluvia, mar y viento.
 - **[Montador](kit/monta.py)**: une clips, frases y banda sonora en la película lista. También hace un ensayo con los dibujos quietos, antes de los clips.
+- **[Motor de muñecos](motor-claude/README.md)**: hace la película sin generador de video: Claude programa muñecos, escenas, animación y música, y Blender, gratis, dibuja. Incluye las escenas de trece películas.
 
 **Lo que viene además**
 
