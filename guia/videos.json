@@ -2,8 +2,28 @@
  "versao": 1,
  "videos": [
   {
+   "id": "vg4dvNGSsZA",
+   "titulo": "It was the last time she carried her son. Nobody told him | Emotional AI-made short film",
+   "data": "2026-12-27",
+   "canal": "",
+   "tipo": "exemplo",
+   "formato": "16:9",
+   "idioma": "en",
+   "fonte": "manual"
+  },
+  {
    "id": "S27DlLHsCYM",
    "titulo": "2031: ela esqueceu de mim, mas a mão dela ainda sabia | Curta emocionante sobre o futuro",
+   "data": "2026-12-27",
+   "canal": "",
+   "tipo": "exemplo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  },
+  {
+   "id": "Lw_j9W8bCAk",
+   "titulo": "A tela preta assusta, mas é só pedir em português | O terminal com IA, em animação",
    "data": "2026-12-27",
    "canal": "",
    "tipo": "exemplo",
